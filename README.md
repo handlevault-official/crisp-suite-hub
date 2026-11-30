@@ -1,6 +1,6 @@
-# HandleVault & Crisp Suite
-
 <div align="center">
+
+# `HandleVault & Crisp Suite`
 
 <img src="./assets/handlevault-scene.png" alt="HandleVault & Crisp Suite community scene with Crisp Suite, Crisp Pixel, and Garden of Eden" width="700" />
 
@@ -13,13 +13,13 @@
 
 **Community &amp; App Scene Breakdown**
 
-* **Area 01 — Crisp Suite · EN / TL**
+* **`Area 01 — Crisp Suite · EN / TL`**
   * Bubble A: *"I entered my name, and the envelope opened!"*
   * Bubble B: *"Just one tap for EN / TL, super light to use!"*
-* **Area 02 — Crisp Pixel**
+* **`Area 02 — Crisp Pixel`**
   * Bubble A: *"Edges are pixel-perfect, zero blur!"*
   * Bubble B: *"I exported the sprite, so crisp!"*
-* **Area 03 — Garden of Eden**
+* **`Area 03 — Garden of Eden`**
   * Bubble A: *"My strawberry notebook auto-saved right away!"*
   * Bubble B: *"Backed it up to JSON before switching phones."*
 
