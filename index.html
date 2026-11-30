@@ -11,113 +11,122 @@
   />
   <style>
     :root {
-      --bg: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --border: #e5e7eb;
-      --card: #f9fafb;
-      --accent: #1d4ed8;
+      --bg: #0b0d14;
+      --panel: #131722;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #262c3d;
+      --accent: #f59e0b;
+      --accent-text: #111827;
     }
     * { box-sizing: border-box; }
     body {
+      margin: 0;
+      padding: 32px 18px;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      max-width: 840px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: var(--text);
       background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    header {
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .intro {
+      margin-bottom: 20px;
+    }
+    .intro h1 {
+      margin: 0 0 8px;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+    }
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .scene-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--panel);
+      margin-bottom: 20px;
+    }
+    .scene-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-bottom: 24px;
     }
-    h1 { margin: 0 0 8px; font-size: 2rem; }
-    .tag { color: var(--muted); margin: 0 0 14px; }
-    nav { display: flex; flex-wrap: wrap; gap: 14px; }
-    nav a, a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    nav a:hover, a:hover { text-decoration: underline; }
-    section { margin-bottom: 24px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
       border-radius: 10px;
-      padding: 16px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
     }
-    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.95rem; font-weight: 400; }
-    ul { padding-left: 20px; margin: 8px 0 0; }
-    ul a { font-weight: 400; }
+    .btn:hover {
+      border-color: var(--accent);
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
     .rights {
-      border-left: 3px solid var(--text);
+      border-left: 3px solid var(--accent);
       padding-left: 14px;
-      margin: 24px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
     footer {
-      margin-top: 32px;
-      padding-top: 16px;
+      margin-top: 28px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
-      font-size: 0.9rem;
-      color: #4b5563;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>HandleVault &amp; Crisp Suite</h1>
-    <p class="tag">Unified hub for Crisp Suite, Garden of Eden &amp; HandleVault tools. Open to jobs, sponsorships, viewers &amp; customers.</p>
-    <nav aria-label="Main Navigation">
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-      <a href="#rights">Rights</a>
+  <main class="container">
+    <section class="intro">
+      <h1>HandleVault &amp; Crisp Suite</h1>
+      <p>Proof-of-concept hub for Crisp Suite, Crisp Pixel, and Garden of Eden tools.</p>
+    </section>
+
+    <section class="scene-box">
+      <img
+        src="./handlevault-scene.png"
+        alt="HandleVault and Crisp Suite scene showing Crisp Suite EN/TL, Crisp Pixel, and Garden of Eden"
+      />
+    </section>
+
+    <nav class="links-row" aria-label="Platform Links">
+      <a class="btn primary" href="https://YOUR-VERCEL-URL.vercel.app" target="_blank" rel="noopener noreferrer">
+        Open Vercel
+      </a>
+      <a class="btn" href="https://YOUR-GUMROAD-HANDLE.gumroad.com" target="_blank" rel="noopener noreferrer">
+        Visit Gumroad
+      </a>
+      <a class="btn" href="https://github.com/handlevault" target="_blank" rel="noopener noreferrer">
+        View GitHub
+      </a>
     </nav>
-  </header>
 
-  <main>
-    <section id="projects">
-      <h2>Crisp Suite &amp; HandleVault</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Crisp Suite (EN / TL)</h3>
-          <p>Core suite hub and bilingual workflow module.</p>
-          <a href="https://github.com/handlevault/crisp-suite-en-tl">View on GitHub</a>
-        </article>
-        <article class="card">
-          <h3>Garden of Eden</h3>
-          <p>Project and module under the Crisp Suite ecosystem.</p>
-          <a href="#contact">Inquire / Connect</a>
-        </article>
-        <article class="card">
-          <h3>Crisp Pixel</h3>
-          <p>Lightning-fast, zero-dependency browser tool for crisp 100% nearest-neighbor pixel processing.</p>
-          <a href="#contact">Request Access / Demo</a>
-        </article>
-      </div>
+    <section class="rights">
+      <strong>All Rights Reserved.</strong> Proprietary tools, visuals, and code belong to HandleVault / Crisp Suite.
     </section>
 
-    <section id="contact" class="card">
-      <h2>Links &amp; Contact</h2>
-      <ul>
-        <li><strong>GitHub:</strong> <a href="https://github.com/handlevault">github.com/handlevault</a></li>
-        <li><strong>Instagram:</strong> <a href="https://www.instagram.com/edencrispsuite26/">@edencrispsuite26</a></li>
-        <li><strong>TikTok:</strong> <a href="https://www.tiktok.com/@handlevault.digital">@handlevault.digital</a></li>
-        <li><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1BzebDa9g9/">HandleVault on Facebook</a></li>
-        <li><strong>WhatsApp:</strong> <a href="https://wa.me/message/BSTIZAOJHDBXK1">Chat on WhatsApp</a></li>
-        <li><strong>Email:</strong> handlevault.digital@proton.me</li>
-      </ul>
-    </section>
-
-    <section id="rights" class="rights">
-      <strong>All Rights Reserved.</strong> No open-source license is granted for proprietary tools, source code, or designs without written permission.
-    </section>
+    <footer>&copy; 2026 HandleVault / Crisp Suite. All Rights Reserved.</footer>
   </main>
-
-  <footer>&copy; 2026 HandleVault / Crisp Suite.</footer>
 </body>
 </html>
