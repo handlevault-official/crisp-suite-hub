@@ -1,11 +1,15 @@
-// analytics.js — Reusable loader for HandleVault & Crisp Suite
+// analytics.js — Protected loader for HandleVault & Crisp Suite
 (function () {
+  if (window.__hvAnalyticsInitialized) {
+    return;
+  }
+  window.__hvAnalyticsInitialized = true;
+
   var GA_MEASUREMENT_ID = "G-MD145YHSEB";
   var GTM_CONTAINER_ID = "GTM-NCH45NF3";
 
-  // 1. Load Google Tag Manager (GTM)
-  if (GTM_CONTAINER_ID && !window.__hvGtmLoaded) {
-    window.__hvGtmLoaded = true;
+  // 1. Load Google Tag Manager (GTM) once
+  if (GTM_CONTAINER_ID && !document.querySelector('script[src*="googletagmanager.com/gtm.js"]')) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       "gtm.start": new Date().getTime(),
@@ -18,9 +22,8 @@
     document.head.appendChild(gtmScript);
   }
 
-  // 2. Load Google Analytics 4 (gtag.js)
-  if (GA_MEASUREMENT_ID && !window.__hvGaLoaded) {
-    window.__hvGaLoaded = true;
+  // 2. Load Google Analytics 4 (gtag.js) once
+  if (GA_MEASUREMENT_ID && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
     window.dataLayer = window.dataLayer || [];
     function gtag() {
       window.dataLayer.push(arguments);
@@ -38,7 +41,7 @@
     document.head.appendChild(gaScript);
   }
 
-  // Optional helper for custom events (e.g., outbound clicks or rewards views)
+  // Helper for custom events
   window.hvTrackEvent = function (eventName, params) {
     if (typeof window.gtag === "function" && eventName) {
       window.gtag("event", eventName, params || {});
