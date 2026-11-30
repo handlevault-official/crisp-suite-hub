@@ -78,6 +78,9 @@
       background: var(--panel);
       color: var(--text);
       word-break: break-word;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
     }
     .btn:hover {
       border-color: var(--accent);
@@ -86,6 +89,40 @@
       background: var(--accent);
       color: var(--accent-text);
       border-color: var(--accent);
+    }
+    .error-404-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+    .error-404-box.show {
+      display: block;
+    }
+    .error-404-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .error-404-top strong {
+      font-size: 1rem;
+    }
+    .error-404-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .error-404-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
     }
     .rights {
       margin-top: 24px;
@@ -128,7 +165,6 @@
       <a class="btn" href="https://kuryente-check-zeta.vercel.app" target="_blank" rel="noopener noreferrer">
         Kuryente Check
       </a>
-      <!-- I-check ang eksaktong domain ng Garden of Eden Notebook sa Vercel (walang space sa aktwal na URL) -->
       <a class="btn" href="https://garden-of-eden-notebook.vercel.app" target="_blank" rel="noopener noreferrer">
         Garden of Eden Notebook
       </a>
@@ -148,10 +184,23 @@
       <a class="btn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">
         Ko-fi — handlevaultofficial
       </a>
-      <a class="btn" href="https://github.com/handlevault-official/404" target="_blank" rel="noopener noreferrer">
-        GitHub — 404
-      </a>
+      <button type="button" class="btn" id="toggle-404" aria-expanded="false" aria-controls="panel-404">
+        404
+      </button>
     </nav>
+
+    <section class="error-404-box" id="panel-404" aria-label="404 Preview">
+      <div class="error-404-top">
+        <strong>404 — HandleVault &amp; Crisp Suite</strong>
+      </div>
+      <img
+        src="./assets/404.png"
+        alt="404 visual for HandleVault and Crisp Suite"
+      />
+      <a class="error-404-link" href="https://github.com/handlevault-official/404" target="_blank" rel="noopener noreferrer">
+        Open GitHub Repo — 404
+      </a>
+    </section>
 
     <section class="rights">
       <strong>All Rights Reserved.</strong> Proprietary tools, visuals, and code belong to HandleVault / Crisp Suite.
@@ -159,5 +208,15 @@
 
     <footer>&copy; 2026 HandleVault / Crisp Suite. All Rights Reserved.</footer>
   </main>
+
+  <script>
+    const btn404 = document.getElementById("toggle-404");
+    const panel404 = document.getElementById("panel-404");
+
+    btn404.addEventListener("click", () => {
+      const isOpen = panel404.classList.toggle("show");
+      btn404.setAttribute("aria-expanded", String(isOpen));
+    });
+  </script>
 </body>
 </html>
