@@ -96,6 +96,10 @@
     .btn.eden { border-color: var(--eden); color: var(--eden); }
     .btn.eden:hover, .btn.eden:focus-visible { background: var(--eden); color: #052e16; }
 
+    .app-list { display: grid; gap: 10px; }
+    .app-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .app-row .btn.kofi { width: auto; white-space: nowrap; text-align: center; }
+
     .error-404-box {
       display: none;
       margin-top: 16px;
@@ -120,14 +124,8 @@
       font-size: 0.88rem;
     }
 
-          @media (prefers-reduced-motion: reduce) {
+    @media (prefers-reduced-motion: reduce) {
       .btn { transition: none; }
-    }
-
-    .app-list { display: grid; gap: 10px; }
-    .app-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .app-row .btn.kofi { width: auto; white-space: nowrap; text-align: center; }
-  </style>
     }
   </style>
 </head>
@@ -160,44 +158,36 @@
     </nav>
 
     <h2 id="h-github">GitHub Crisp Apps</h2>
-<div class="app-list" role="list" aria-labelledby="h-github">
-
-  <div class="app-row" role="listitem">
-    <a class="btn suite" href="https://handlevault-official.github.io/repo-shield/" target="_blank" rel="noopener noreferrer">repo-shield · Live Demo</a>
-    <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
-  </div>
-
-  <div class="app-row" role="listitem">
-    <a class="btn suite" href="https://handlevault-official.github.io/crisp-mission-gate/" target="_blank" rel="noopener noreferrer">crisp-mission-gate · Live Demo</a>
-    <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
-  </div>
-
-  <div class="app-row" role="listitem">
-    <a class="btn suite" href="https://handlevault-official.github.io/crisp-proposal-gate/" target="_blank" rel="noopener noreferrer">crisp-proposal-gate · Live Demo</a>
-    <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
-  </div>
-
-  <div class="app-row" role="listitem">
-    <a class="btn suite" href="https://handlevault-official.github.io/crisp-launch-gate/" target="_blank" rel="noopener noreferrer">crisp-launch-gate · Live Demo</a>
-    <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
-  </div>
-
-  <div class="app-row" role="listitem">
-    <a class="btn suite" href="https://handlevault-official.github.io/crisp-milestone-gate/" target="_blank" rel="noopener noreferrer">crisp-milestone-gate · Live Demo</a>
-    <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
-  </div>
-
-  <div class="app-row" role="listitem">
-    <a class="btn eden" href="https://handlevault-official.github.io/crisp-master-gate/" target="_blank" rel="noopener noreferrer">crisp-master-gate · Live Demo</a>
-    <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
-  </div>
-
-  <div class="app-row" role="listitem">
-    <a class="btn pixel" href="https://handlevault-official.github.io/crisp-gate-invite/" target="_blank" rel="noopener noreferrer">crisp-gate-invite · Live Demo</a>
-    <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
-  </div>
-
-</div>
+    <div class="app-list" role="list" aria-labelledby="h-github">
+      <div class="app-row" role="listitem">
+        <a class="btn suite" href="https://handlevault-official.github.io/repo-shield/" target="_blank" rel="noopener noreferrer">repo-shield · Live Demo</a>
+        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn suite" href="https://handlevault-official.github.io/crisp-mission-gate/" target="_blank" rel="noopener noreferrer">crisp-mission-gate · Live Demo</a>
+        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn suite" href="https://handlevault-official.github.io/crisp-proposal-gate/" target="_blank" rel="noopener noreferrer">crisp-proposal-gate · Live Demo</a>
+        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn suite" href="https://handlevault-official.github.io/crisp-launch-gate/" target="_blank" rel="noopener noreferrer">crisp-launch-gate · Live Demo</a>
+        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn suite" href="https://handlevault-official.github.io/crisp-milestone-gate/" target="_blank" rel="noopener noreferrer">crisp-milestone-gate · Live Demo</a>
+        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn eden" href="https://handlevault-official.github.io/crisp-master-gate/" target="_blank" rel="noopener noreferrer">crisp-master-gate · Live Demo</a>
+        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+      </div>
+      <div class="app-row" role="listitem">
+        <a class="btn pixel" href="https://handlevault-official.github.io/crisp-gate-invite/" target="_blank" rel="noopener noreferrer">crisp-gate-invite · Live Demo</a>
+        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+      </div>
+    </div>
 
     <h2 id="h-store">Gumroad, Ko-fi &amp; 404</h2>
     <nav class="links-grid" aria-labelledby="h-store">
@@ -242,5 +232,6 @@
     });
   </script>
 </body>
-        </html>
+</html>
+
         
