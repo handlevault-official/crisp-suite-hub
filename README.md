@@ -13,9 +13,7 @@
 
 **Live View**
 
-* GitHub: [github.com/handlevault-official/handlevault](https://github.com/handlevault-official)
-* Gumroad: [vaultkeeper117.gumroad.com](https://vaultkeeper117.gumroad.com)
-* Ko-fi: [ko-fi.com/handlevaultofficial](https://ko-fi.com/handlevaultofficial)
+* Site: [handlevault-official.github.io/handlevault](https://handlevault-official.github.io/handlevault/)
 
 **Community &amp; App Scene Breakdown**
 
