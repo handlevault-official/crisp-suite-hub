@@ -8,7 +8,7 @@
   <meta name="description" content="HandleVault &amp; Crisp Suite: apps, repositories, store and support links in one hub." />
   <meta property="og:title" content="HandleVault &amp; Crisp Suite" />
   <meta property="og:description" content="Crisp Suite, Crisp Pixel and Garden of Eden apps, repos, store and support links." />
-  <meta property="og:image" content="./assets/handlevault-scene-en.png" />
+  <meta property="og:image" content="./assets/handlevault-store-night.png" />
   <title>HandleVault &amp; Crisp Suite</title>
   <link
     rel="icon"
@@ -26,6 +26,7 @@
       --pixel: #06b6d4;
       --eden: #22c55e;
       --gum: #ec4899;
+      --neon: #ff4fa3;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -42,6 +43,60 @@
     .intro { margin-bottom: 20px; }
     .intro h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }
     .intro p { margin: 0; color: var(--muted); }
+
+    /* ===== Store (night) with flickering OPEN sign ===== */
+    .store {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--panel);
+      margin-bottom: 14px;
+    }
+    .store img { display: block; width: 100%; height: auto; }
+
+    .open-sign {
+      position: absolute;
+      top: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 22px;
+      border: 3px solid var(--neon);
+      border-radius: 12px;
+      background: rgba(26, 16, 36, 0.88);
+      color: #ffe9f4;
+      font-weight: 800;
+      font-size: clamp(1.1rem, 4.6vw, 2rem);
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      text-shadow: 0 0 6px var(--neon), 0 0 14px var(--neon), 0 0 28px var(--neon);
+      box-shadow: 0 0 10px var(--neon), inset 0 0 10px var(--neon);
+      animation: neon-flicker 4.2s infinite;
+    }
+    /* Sign kumukurap-kurap, parang totoong neon na may sira */
+    @keyframes neon-flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 6px var(--neon), 0 0 14px var(--neon), 0 0 28px var(--neon);
+        box-shadow: 0 0 10px var(--neon), inset 0 0 10px var(--neon);
+      }
+      20%, 24%, 55% {
+        opacity: 0.45;
+        text-shadow: none;
+        box-shadow: none;
+      }
+    }
+
+    .store-note {
+      margin: 0 0 24px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .store-note strong { color: var(--text); }
 
     .scene-box,
     .error-404-box {
@@ -130,6 +185,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .btn { transition: none; }
+      .open-sign { animation: none; }
     }
   </style>
 </head>
@@ -139,6 +195,21 @@
       <h1>HandleVault &amp; Crisp Suite</h1>
       <p>Intro hub para sa Crisp Suite, Crisp Pixel, at Garden of Eden apps, support pages, at repositories.</p>
     </header>
+
+    <section class="store" aria-label="HandleVault store, open 24/7">
+      <img
+        src="./assets/handlevault-store-night.png"
+        alt="HandleVault store at night with glowing OPEN and 24/7 neon signs"
+        width="1280"
+        height="640"
+        data-fallback="store-fallback"
+      />
+      <div class="open-sign" role="status">OPEN</div>
+      <p class="img-fallback" id="store-fallback">Image not available.</p>
+    </section>
+    <p class="store-note">
+      <strong>Bukas 24/7</strong> ang mga web apps. Ang mga reply sa messages at support ay <strong>tuwing Sabado lang</strong>.
+    </p>
 
     <section class="scene-box" aria-label="HandleVault scene">
       <img
