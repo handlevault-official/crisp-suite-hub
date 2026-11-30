@@ -25,6 +25,7 @@
       --suite: #f59e0b;
       --pixel: #06b6d4;
       --eden: #22c55e;
+      --gum: #ec4899;
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
@@ -96,9 +97,12 @@
     .btn.eden { border-color: var(--eden); color: var(--eden); }
     .btn.eden:hover, .btn.eden:focus-visible { background: var(--eden); color: #052e16; }
 
+    .btn.gum { border-color: var(--gum); color: var(--gum); }
+    .btn.gum:hover, .btn.gum:focus-visible { background: var(--gum); color: #2a0615; }
+
     .app-list { display: grid; gap: 10px; }
     .app-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .app-row .btn.kofi { width: auto; white-space: nowrap; text-align: center; }
+    .app-row .btn.buy { width: auto; white-space: nowrap; text-align: center; }
 
     .error-404-box {
       display: none;
@@ -161,33 +165,34 @@
     <div class="app-list" role="list" aria-labelledby="h-github">
       <div class="app-row" role="listitem">
         <a class="btn suite" href="https://handlevault-official.github.io/crisp-mission-gate/" target="_blank" rel="noopener noreferrer">crisp-mission-gate · Live Demo</a>
-        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
       </div>
       <div class="app-row" role="listitem">
         <a class="btn suite" href="https://handlevault-official.github.io/crisp-proposal-gate/" target="_blank" rel="noopener noreferrer">crisp-proposal-gate · Live Demo</a>
-        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
       </div>
       <div class="app-row" role="listitem">
         <a class="btn suite" href="https://handlevault-official.github.io/crisp-launch-gate/" target="_blank" rel="noopener noreferrer">crisp-launch-gate · Live Demo</a>
-        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
       </div>
       <div class="app-row" role="listitem">
         <a class="btn suite" href="https://handlevault-official.github.io/crisp-milestone-gate/" target="_blank" rel="noopener noreferrer">crisp-milestone-gate · Live Demo</a>
-        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
       </div>
       <div class="app-row" role="listitem">
         <a class="btn eden" href="https://handlevault-official.github.io/crisp-master-gate/" target="_blank" rel="noopener noreferrer">crisp-master-gate · Live Demo</a>
-        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
       </div>
       <div class="app-row" role="listitem">
         <a class="btn pixel" href="https://handlevault-official.github.io/crisp-gate-invite/" target="_blank" rel="noopener noreferrer">crisp-gate-invite · Live Demo</a>
-        <a class="btn eden kofi" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi</a>
+        <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
       </div>
     </div>
 
-    <h2 id="h-store">Gumroad &amp; 404</h2>
+    <h2 id="h-store">Gumroad, Ko-fi &amp; 404</h2>
     <nav class="links-grid" aria-labelledby="h-store">
       <a class="btn suite" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad — vaultkeeper117</a>
+      <a class="btn eden" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi — handlevaultofficial</a>
       <button type="button" class="btn pixel" id="toggle-404" aria-expanded="false" aria-controls="panel-404">404 page preview</button>
     </nav>
 
@@ -228,5 +233,3 @@
   </script>
 </body>
 </html>
-
-        
