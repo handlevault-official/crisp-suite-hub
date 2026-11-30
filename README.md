@@ -1,26 +1,26 @@
 # HandleVault & Crisp Suite
 
-![Crisp Suite & HandleVault Community Scene](assets/suite-scene.png)
+![HandleVault & Crisp Suite Community Scene](handlevault-scene.png)
 
 <details>
-<summary><strong>Tingnan ang ganap, contact at rights</strong> • I-click para buksan</summary>
+<summary><strong>View activity, contact & rights</strong> • Click to expand</summary>
 
 ## Community & App Scene Breakdown
 
-**Bubble 01 — Crisp Suite (EN / TL)**
+**Area 01 — Crisp Suite · EN / TL**
 
-* **Sitwasyon:** User na nag-aayos ng bilingual workflow at malinis na documentation/messaging sa English at Tagalog.
-* **Paano ina-apply:** Ginagamit ang Crisp Suite para mabilis at pare-pareho ang output sa araw-araw na gawain.
+* **Bubble A:** *"I entered my name, and the envelope opened!"*
+* **Bubble B:** *"Just one tap for EN / TL, super light to use!"*
 
-**Bubble 02 — Crisp Pixel**
+**Area 02 — Crisp Pixel**
 
-* **Sitwasyon:** Creator o designer na nagpoproseso ng pixel visuals nang walang aberya at hindi lumalabo ang edges.
-* **Paano ina-apply:** Direktang ina-apply sa browser workflow para sa crisp 100% nearest-neighbor result.
+* **Bubble A:** *"Edges are pixel-perfect, zero blur!"*
+* **Bubble B:** *"I exported the sprite, so crisp!"*
 
-**Bubble 03 — Garden of Eden**
+**Area 03 — Garden of Eden**
 
-* **Sitwasyon:** Community at project space sa ilalim ng Crisp Suite ecosystem para sa mga ganap, updates, at koneksyon.
-* **Paano ina-apply:** Pinag-uugnay ang mga proyekto, viewers, sponsors, at inquiries sa iisang direksyon.
+* **Bubble A:** *"My strawberry notebook auto-saved right away!"*
+* **Bubble B:** *"Backed it up to JSON before switching phones."*
 
 ## Contact
 
