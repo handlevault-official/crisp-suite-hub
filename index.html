@@ -120,8 +120,14 @@
       font-size: 0.88rem;
     }
 
-    @media (prefers-reduced-motion: reduce) {
+          @media (prefers-reduced-motion: reduce) {
       .btn { transition: none; }
+    }
+
+    .app-list { display: grid; gap: 10px; }
+    .app-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .app-row .btn.kofi { width: auto; white-space: nowrap; text-align: center; }
+  </style>
     }
   </style>
 </head>
@@ -130,9 +136,6 @@
     <header class="intro">
       <h1>HandleVault &amp; Crisp Suite</h1>
       <p>Intro hub para sa Crisp Suite, Crisp Pixel, at Garden of Eden apps, support pages, at repositories.</p>
-           .app-list { display: grid; gap: 10px; }
-    .app-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .app-row .btn.kofi { width: auto; white-space: nowrap; text-align: center; }
     </header>
 
     <section class="scene-box" aria-label="HandleVault scene">
