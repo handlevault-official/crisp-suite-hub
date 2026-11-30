@@ -2,7 +2,9 @@
 
 # `HandleVault & Crisp Suite`
 
-<img src="./assets/handlevault-store-night.png" alt="HandleVault & Crisp Suite community scene with Crisp Suite, Crisp Pixel, and Garden of Eden" width="700" />
+<img src="./assets/handlevault-store-night.gif" alt="HandleVault store at night with a flickering OPEN neon sign, open 24/7" width="700" />
+
+<sub><b>Bukas 24/7</b> ang mga web apps · Reply sa messages: <b>tuwing Sabado lang</b></sub>
 
 </div>
 
