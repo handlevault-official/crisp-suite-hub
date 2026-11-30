@@ -7,9 +7,15 @@
 </div>
 
 <details>
-<summary><strong>View activity, contact &amp; rights</strong> — Click to expand</summary>
+<summary><strong>View live view, activity, contact &amp; rights</strong> — Click to expand</summary>
 
 <br>
+
+**Live View**
+
+* GitHub: [github.com/handlevault-official/handlevault](https://github.com/handlevault-official)
+* Gumroad: [vaultkeeper117.gumroad.com](https://vaultkeeper117.gumroad.com)
+* Ko-fi: [ko-fi.com/handlevaultofficial](https://ko-fi.com/handlevaultofficial)
 
 **Community &amp; App Scene Breakdown**
 
