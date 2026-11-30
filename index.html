@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0d14" />
+  <meta name="description" content="HandleVault &amp; Crisp Suite: apps, repositories, store and support links in one hub." />
+  <meta property="og:title" content="HandleVault &amp; Crisp Suite" />
+  <meta property="og:description" content="Crisp Suite, Crisp Pixel and Garden of Eden apps, repos, store and support links." />
+  <meta property="og:image" content="./assets/handlevault-scene-en.png" />
   <title>HandleVault &amp; Crisp Suite</title>
   <link
     rel="icon"
@@ -21,114 +27,86 @@
       --eden: #22c55e;
     }
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      padding: 32px 18px;
+      padding: 32px 18px 40px;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-    .intro {
-      margin-bottom: 20px;
-    }
-    .intro h1 {
-      margin: 0 0 8px;
-      font-size: 1.85rem;
-      letter-spacing: -0.02em;
-    }
-    .intro p {
-      margin: 0;
-      color: var(--muted);
-    }
-    .scene-box {
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .intro { margin-bottom: 20px; }
+    .intro h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .intro p { margin: 0; color: var(--muted); }
+
+    .scene-box,
+    .error-404-box {
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
       background: var(--panel);
-      margin-bottom: 24px;
     }
-    .scene-box img {
-      display: block;
-      width: 100%;
-      height: auto;
+    .scene-box { margin-bottom: 24px; }
+    .scene-box img,
+    .error-404-box img { display: block; width: 100%; height: auto; }
+
+    .img-fallback {
+      display: none;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
-    h2 {
-      font-size: 1.1rem;
-      margin: 24px 0 12px;
-      color: var(--text);
-    }
+
+    h2 { font-size: 1.1rem; margin: 28px 0 12px; }
+
     .links-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 10px;
-      margin-bottom: 18px;
     }
+
     .btn {
       display: block;
+      width: 100%;
       padding: 11px 14px;
       border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
-      word-break: break-word;
-      cursor: pointer;
+      text-decoration: none;
       text-align: left;
       font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
-    .btn:hover {
-      border-color: var(--text);
-    }
-    .btn.suite {
-      border-color: var(--suite);
-      color: var(--suite);
-    }
-    .btn.suite:hover {
-      background: var(--suite);
-      color: #111827;
-    }
-    .btn.pixel {
-      border-color: var(--pixel);
-      color: var(--pixel);
-    }
-    .btn.pixel:hover {
-      background: var(--pixel);
-      color: #041f26;
-    }
-    .btn.eden {
-      border-color: var(--eden);
-      color: var(--eden);
-    }
-    .btn.eden:hover {
-      background: var(--eden);
-      color: #052e16;
-    }
+    .btn:hover { border-color: var(--text); }
+    .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+    .btn.suite { border-color: var(--suite); color: var(--suite); }
+    .btn.suite:hover, .btn.suite:focus-visible { background: var(--suite); color: #111827; }
+    .btn.pixel { border-color: var(--pixel); color: var(--pixel); }
+    .btn.pixel:hover, .btn.pixel:focus-visible { background: var(--pixel); color: #041f26; }
+    .btn.eden { border-color: var(--eden); color: var(--eden); }
+    .btn.eden:hover, .btn.eden:focus-visible { background: var(--eden); color: #052e16; }
+
     .error-404-box {
       display: none;
       margin-top: 16px;
       padding: 12px;
-      border: 1px solid var(--pixel);
-      border-radius: 14px;
-      background: var(--panel);
+      border-color: var(--pixel);
     }
-    .error-404-box.show {
-      display: block;
-    }
-    .error-404-box img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-    }
+    .error-404-box.show { display: block; }
+    .error-404-box img { border-radius: 10px; }
+
     .rights {
-      margin-top: 24px;
+      margin-top: 28px;
       border-left: 3px solid var(--eden);
       padding-left: 14px;
       color: var(--muted);
@@ -141,75 +119,66 @@
       color: var(--muted);
       font-size: 0.88rem;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
   </style>
 </head>
 <body>
   <main class="container">
-    <section class="intro">
+    <header class="intro">
       <h1>HandleVault &amp; Crisp Suite</h1>
       <p>Intro hub para sa Crisp Suite, Crisp Pixel, at Garden of Eden apps, support pages, at repositories.</p>
-    </section>
+    </header>
 
-    <section class="scene-box">
+    <section class="scene-box" aria-label="HandleVault scene">
       <img
         src="./assets/handlevault-scene-en.png"
         alt="HandleVault and Crisp Suite scene showing Crisp Suite EN/TL, Crisp Pixel, and Garden of Eden"
+        width="1280"
+        height="640"
+        data-fallback="scene-fallback"
       />
+      <p class="img-fallback" id="scene-fallback">Image not available.</p>
     </section>
 
-    <h2>Vercel Apps</h2>
-    <nav class="links-grid" aria-label="Vercel Apps">
-      <a class="btn suite" href="https://arawan-petsa-peligro.vercel.app" target="_blank" rel="noopener noreferrer">
-        Arawan Petsa Peligro
-      </a>
-      <a class="btn suite" href="https://planners-daily-reset-planner.vercel.app" target="_blank" rel="noopener noreferrer">
-        Daily Reset Planner
-      </a>
-      <a class="btn pixel" href="https://kuryente-check-zeta.vercel.app" target="_blank" rel="noopener noreferrer">
-        Kuryente Check
-      </a>
-      <a class="btn eden" href="https://garden-of-eden-notebook.vercel.app" target="_blank" rel="noopener noreferrer">
-        Garden of Eden Notebook
-      </a>
-      <a class="btn pixel" href="https://delusional-invite-studio.vercel.app" target="_blank" rel="noopener noreferrer">
-        Delusional Invite Studio
-      </a>
-      <a class="btn pixel" href="https://reimagined-couscous-gold.vercel.app" target="_blank" rel="noopener noreferrer">
-        Reimagined Couscous
-      </a>
+    <h2 id="h-vercel">Vercel Apps</h2>
+    <nav class="links-grid" aria-labelledby="h-vercel">
+      <a class="btn suite" href="https://arawan-petsa-peligro.vercel.app" target="_blank" rel="noopener noreferrer">Arawan Petsa Peligro</a>
+      <a class="btn suite" href="https://planners-daily-reset-planner.vercel.app" target="_blank" rel="noopener noreferrer">Daily Reset Planner</a>
+      <a class="btn pixel" href="https://kuryente-check-zeta.vercel.app" target="_blank" rel="noopener noreferrer">Kuryente Check</a>
+      <a class="btn eden" href="https://garden-of-eden-notebook.vercel.app" target="_blank" rel="noopener noreferrer">Garden of Eden Notebook</a>
+      <a class="btn pixel" href="https://delusional-invite-studio.vercel.app" target="_blank" rel="noopener noreferrer">Delusional Invite Studio</a>
+      <a class="btn pixel" href="https://reimagined-couscous-gold.vercel.app" target="_blank" rel="noopener noreferrer">Reimagined Couscous</a>
     </nav>
 
-    <!-- I-uncomment kapag na-verify na ang exact repo names at public visibility sa GitHub:
-    <h2>GitHub Crisp Apps</h2>
-    <nav class="links-grid" aria-label="GitHub Crisp Apps">
-      <a class="btn suite" href="https://github.io/handlevault-official/repo-shield" target="_blank" rel="noopener noreferrer">repo-shield</a>
-      <a class="btn suite" href="https://github.io/handlevault-official/crisp-mission-gate" target="_blank" rel="noopener noreferrer">crisp-mission-gate</a>
-      <a class="btn suite" href="https://github.io/handlevault-official/crisp-proposal-gate" target="_blank" rel="noopener noreferrer">crisp-proposal-gate</a>
-      <a class="btn suite" href="https://github.io/handlevault-official/crisp-launch-gate" target="_blank" rel="noopener noreferrer">crisp-launch-gate</a>
-      <a class="btn suite" href="https://github.io/handlevault-official/crisp-milestone-gate" target="_blank" rel="noopener noreferrer">crisp-milestone-gate</a>
-      <a class="btn eden" href="https://github.io/handlevault-official/crisp-master-gate" target="_blank" rel="noopener noreferrer">crisp-master-gate</a>
-      <a class="btn pixel" href="https://github.io/handlevault-official/crisp-gate-invite" target="_blank" rel="noopener noreferrer">crisp-gate-invite</a>
-    </nav>
-    -->
-
-    <h2>Gumroad, Ko-fi &amp; 404</h2>
-    <nav class="links-grid" aria-label="Store, Support and 404">
-      <a class="btn suite" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">
-        Gumroad — vaultkeeper117
-      </a>
-      <a class="btn eden" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">
-        Ko-fi — handlevaultofficial
-      </a>
-      <button type="button" class="btn pixel" id="toggle-404" aria-expanded="false" aria-controls="panel-404">
-        404
-      </button>
+    <h2 id="h-github">GitHub Crisp Apps</h2>
+    <nav class="links-grid" aria-labelledby="h-github">
+      <a class="btn suite" href="https://github.com/handlevault-official/repo-shield" target="_blank" rel="noopener noreferrer">repo-shield</a>
+      <a class="btn suite" href="https://github.com/handlevault-official/crisp-mission-gate" target="_blank" rel="noopener noreferrer">crisp-mission-gate</a>
+      <a class="btn suite" href="https://github.com/handlevault-official/crisp-proposal-gate" target="_blank" rel="noopener noreferrer">crisp-proposal-gate</a>
+      <a class="btn suite" href="https://github.com/handlevault-official/crisp-launch-gate" target="_blank" rel="noopener noreferrer">crisp-launch-gate</a>
+      <a class="btn suite" href="https://github.com/handlevault-official/crisp-milestone-gate" target="_blank" rel="noopener noreferrer">crisp-milestone-gate</a>
+      <a class="btn eden" href="https://github.com/handlevault-official/crisp-master-gate" target="_blank" rel="noopener noreferrer">crisp-master-gate</a>
+      <a class="btn pixel" href="https://github.com/handlevault-official/crisp-gate-invite" target="_blank" rel="noopener noreferrer">crisp-gate-invite</a>
     </nav>
 
-    <section class="error-404-box" id="panel-404" aria-label="404 Image">
+    <h2 id="h-store">Gumroad, Ko-fi &amp; 404</h2>
+    <nav class="links-grid" aria-labelledby="h-store">
+      <a class="btn suite" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad — vaultkeeper117</a>
+      <a class="btn eden" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi — handlevaultofficial</a>
+      <button type="button" class="btn pixel" id="toggle-404" aria-expanded="false" aria-controls="panel-404">404 page preview</button>
+    </nav>
+
+    <section class="error-404-box" id="panel-404" aria-label="404 page preview">
       <img
         src="./assets/404.png"
-        alt="404.png"
+        alt="HandleVault 404 page illustration"
+        loading="lazy"
+        data-fallback="img404-fallback"
       />
+      <p class="img-fallback" id="img404-fallback">Image not available.</p>
     </section>
 
     <section class="rights">
@@ -226,6 +195,15 @@
     btn404.addEventListener("click", () => {
       const isOpen = panel404.classList.toggle("show");
       btn404.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // Show a text fallback if an image file is missing from /assets
+    document.querySelectorAll("img[data-fallback]").forEach((img) => {
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+        const note = document.getElementById(img.dataset.fallback);
+        if (note) note.style.display = "block";
+      });
     });
   </script>
 </body>
