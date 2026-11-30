@@ -1,3 +1,9 @@
+<div align="center">
+
+<img src="./handlevault-banner.png" alt="HandleVault Digital: Crisp Suite mother repository" width="100%" />
+
+</div> 
+  
  # Crisp Suite & HandleVault
 
 **Crisp Suite** • **Garden of Eden** • **HandleVault**
