@@ -29,7 +29,7 @@
       line-height: 1.6;
     }
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
     }
     .intro {
@@ -49,29 +49,35 @@
       border-radius: 14px;
       overflow: hidden;
       background: var(--panel);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
     .scene-box img {
       display: block;
       width: 100%;
       height: auto;
     }
-    .links-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
+    h2 {
+      font-size: 1.1rem;
+      margin: 24px 0 12px;
+      color: var(--text);
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
     }
     .btn {
-      display: inline-block;
-      padding: 11px 18px;
+      display: block;
+      padding: 11px 14px;
       border-radius: 10px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
+      word-break: break-word;
     }
     .btn:hover {
       border-color: var(--accent);
@@ -82,13 +88,14 @@
       border-color: var(--accent);
     }
     .rights {
+      margin-top: 24px;
       border-left: 3px solid var(--accent);
       padding-left: 14px;
       color: var(--muted);
       font-size: 0.92rem;
     }
     footer {
-      margin-top: 28px;
+      margin-top: 24px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
       color: var(--muted);
@@ -100,7 +107,7 @@
   <main class="container">
     <section class="intro">
       <h1>HandleVault &amp; Crisp Suite</h1>
-      <p>Proof-of-concept hub for Crisp Suite, Crisp Pixel, and Garden of Eden tools.</p>
+      <p>Intro hub para sa Crisp Suite, Crisp Pixel, at Garden of Eden apps, support pages, at repositories.</p>
     </section>
 
     <section class="scene-box">
@@ -110,15 +117,39 @@
       />
     </section>
 
-    <nav class="links-row" aria-label="Platform Links">
-      <a class="btn primary" href="https://YOUR-VERCEL-URL.vercel.app" target="_blank" rel="noopener noreferrer">
-        Open Vercel
+    <h2>Vercel Apps</h2>
+    <nav class="links-grid" aria-label="Vercel Apps">
+      <a class="btn primary" href="https://arawan-petsa-peligro.vercel.app" target="_blank" rel="noopener noreferrer">
+        Arawan Petsa Peligro
       </a>
-      <a class="btn" href="https://YOUR-GUMROAD-HANDLE.gumroad.com" target="_blank" rel="noopener noreferrer">
-        Visit Gumroad
+      <a class="btn" href="https://planners-daily-reset-planner.vercel.app" target="_blank" rel="noopener noreferrer">
+        Daily Reset Planner
+      </a>
+      <a class="btn" href="https://kuryente-check-zeta.vercel.app" target="_blank" rel="noopener noreferrer">
+        Kuryente Check
+      </a>
+      <!-- I-check ang eksaktong domain ng Garden of Eden Notebook sa Vercel (walang space sa aktwal na URL) -->
+      <a class="btn" href="https://garden-of-eden-notebook.vercel.app" target="_blank" rel="noopener noreferrer">
+        Garden of Eden Notebook
+      </a>
+      <a class="btn" href="https://delusional-invite-studion.vercel.app" target="_blank" rel="noopener noreferrer">
+        Delusional Invite Studio
+      </a>
+      <a class="btn" href="https://reimagined-couscous.vercel.app" target="_blank" rel="noopener noreferrer">
+        Reimagined Couscous
+      </a>
+    </nav>
+
+    <h2>Gumroad, Ko-fi &amp; GitHub</h2>
+    <nav class="links-grid" aria-label="Store, Support and Code">
+      <a class="btn primary" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">
+        Gumroad — vaultkeeper117
+      </a>
+      <a class="btn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">
+        Ko-fi — handlevaultofficial
       </a>
       <a class="btn" href="https://github.com/handlevault" target="_blank" rel="noopener noreferrer">
-        View GitHub
+        GitHub — handlevault
       </a>
     </nav>
 
