@@ -2,7 +2,7 @@
 
 # `HandleVault & Crisp Suite`
 
-<img src="./assets/handlevault-scene-en.png" alt="HandleVault & Crisp Suite community scene with Crisp Suite, Crisp Pixel, and Garden of Eden" width="700" />
+<img src="./assets/handlevault-store-night.png" alt="HandleVault & Crisp Suite community scene with Crisp Suite, Crisp Pixel, and Garden of Eden" width="700" />
 
 </div>
 
