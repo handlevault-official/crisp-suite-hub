@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HandleVault &amp; Garden of Eden</title>
+  <title>HandleVault &amp; Crisp Suite</title>
   <link
     rel="icon"
     type="image/svg+xml"
@@ -16,8 +16,9 @@
       --text: #f9fafb;
       --muted: #9ca3af;
       --border: #262c3d;
-      --accent: #22c55e;
-      --accent-text: #052e16;
+      --suite: #f59e0b;
+      --pixel: #06b6d4;
+      --eden: #22c55e;
     }
     * { box-sizing: border-box; }
     body {
@@ -78,55 +79,37 @@
       background: var(--panel);
       color: var(--text);
       word-break: break-word;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
     }
     .btn:hover {
-      border-color: var(--accent);
+      border-color: var(--text);
     }
-    .btn.primary {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
+    .btn.suite {
+      border-color: var(--suite);
+      color: var(--suite);
     }
-    .error-404-box {
-      display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--panel);
+    .btn.suite:hover {
+      background: var(--suite);
+      color: #111827;
     }
-    .error-404-box.show {
-      display: block;
+    .btn.pixel {
+      border-color: var(--pixel);
+      color: var(--pixel);
     }
-    .error-404-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
+    .btn.pixel:hover {
+      background: var(--pixel);
+      color: #041f26;
     }
-    .error-404-top strong {
-      font-size: 1rem;
+    .btn.eden {
+      border-color: var(--eden);
+      color: var(--eden);
     }
-    .error-404-box img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-      margin-bottom: 12px;
-    }
-    .error-404-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
+    .btn.eden:hover {
+      background: var(--eden);
+      color: #052e16;
     }
     .rights {
       margin-top: 24px;
-      border-left: 3px solid var(--accent);
+      border-left: 3px solid var(--eden);
       padding-left: 14px;
       color: var(--muted);
       font-size: 0.92rem;
@@ -156,51 +139,38 @@
 
     <h2>Vercel Apps</h2>
     <nav class="links-grid" aria-label="Vercel Apps">
-      <a class="btn primary" href="https://arawan-petsa-peligro.vercel.app" target="_blank" rel="noopener noreferrer">
+      <a class="btn suite" href="https://arawan-petsa-peligro.vercel.app" target="_blank" rel="noopener noreferrer">
         Arawan Petsa Peligro
       </a>
-      <a class="btn" href="https://planners-daily-reset-planner.vercel.app" target="_blank" rel="noopener noreferrer">
+      <a class="btn suite" href="https://planners-daily-reset-planner.vercel.app" target="_blank" rel="noopener noreferrer">
         Daily Reset Planner
       </a>
-      <a class="btn" href="https://kuryente-check-zeta.vercel.app" target="_blank" rel="noopener noreferrer">
+      <a class="btn pixel" href="https://kuryente-check-zeta.vercel.app" target="_blank" rel="noopener noreferrer">
         Kuryente Check
       </a>
-      <a class="btn" href="https://garden-of-eden-notebook.vercel.app" target="_blank" rel="noopener noreferrer">
+      <a class="btn eden" href="https://garden-of-eden-notebook.vercel.app" target="_blank" rel="noopener noreferrer">
         Garden of Eden Notebook
       </a>
-      <a class="btn" href="https://delusional-invite-studio.vercel.app" target="_blank" rel="noopener noreferrer">
+      <a class="btn pixel" href="https://delusional-invite-studio.vercel.app" target="_blank" rel="noopener noreferrer">
         Delusional Invite Studio
       </a>
-      <a class="btn" href="https://reimagined-couscous-gold.vercel.app" target="_blank" rel="noopener noreferrer">
+      <a class="btn pixel" href="https://reimagined-couscous-gold.vercel.app" target="_blank" rel="noopener noreferrer">
         Reimagined Couscous
       </a>
     </nav>
 
     <h2>Gumroad, Ko-fi &amp; GitHub</h2>
     <nav class="links-grid" aria-label="Store, Support and Code">
-      <a class="btn primary" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">
+      <a class="btn suite" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">
         Gumroad — vaultkeeper117
       </a>
-      <a class="btn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">
+      <a class="btn eden" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">
         Ko-fi — handlevaultofficial
       </a>
-      <button type="button" class="btn" id="toggle-404" aria-expanded="false" aria-controls="panel-404">
-        404
-      </button>
-    </nav>
-
-    <section class="error-404-box" id="panel-404" aria-label="404 Preview">
-      <div class="error-404-top">
-        <strong>404 — HandleVault &amp; Crisp Suite</strong>
-      </div>
-      <img
-        src="./assets/404.png"
-        alt="404 visual for HandleVault and Crisp Suite"
-      />
-      <a class="error-404-link" href="https://github.com/handlevault-official/404" target="_blank" rel="noopener noreferrer">
-        Open GitHub Repo — 404
+      <a class="btn pixel" href="https://github.com/handlevault-official/404" target="_blank" rel="noopener noreferrer">
+        GitHub — 404
       </a>
-    </section>
+    </nav>
 
     <section class="rights">
       <strong>All Rights Reserved.</strong> Proprietary tools, visuals, and code belong to HandleVault / Crisp Suite.
@@ -208,15 +178,5 @@
 
     <footer>&copy; 2026 HandleVault / Crisp Suite. All Rights Reserved.</footer>
   </main>
-
-  <script>
-    const btn404 = document.getElementById("toggle-404");
-    const panel404 = document.getElementById("panel-404");
-
-    btn404.addEventListener("click", () => {
-      const isOpen = panel404.classList.toggle("show");
-      btn404.setAttribute("aria-expanded", String(isOpen));
-    });
-  </script>
 </body>
 </html>
