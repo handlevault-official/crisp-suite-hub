@@ -79,6 +79,9 @@
       background: var(--panel);
       color: var(--text);
       word-break: break-word;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
     }
     .btn:hover {
       border-color: var(--text);
@@ -106,6 +109,23 @@
     .btn.eden:hover {
       background: var(--eden);
       color: #052e16;
+    }
+    .error-404-box {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border: 1px solid var(--pixel);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+    .error-404-box.show {
+      display: block;
+    }
+    .error-404-box img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
     }
     .rights {
       margin-top: 24px;
@@ -167,10 +187,17 @@
       <a class="btn eden" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">
         Ko-fi — handlevaultofficial
       </a>
-      <a class="btn pixel" href="https://github.com/handlevault-official/404" target="_blank" rel="noopener noreferrer">
-        GitHub — 404
-      </a>
+      <button type="button" class="btn pixel" id="toggle-404" aria-expanded="false" aria-controls="panel-404">
+        404
+      </button>
     </nav>
+
+    <section class="error-404-box" id="panel-404" aria-label="404 Image">
+      <img
+        src="./assets/404.png"
+        alt="404.png"
+      />
+    </section>
 
     <section class="rights">
       <strong>All Rights Reserved.</strong> Proprietary tools, visuals, and code belong to HandleVault / Crisp Suite.
@@ -178,5 +205,15 @@
 
     <footer>&copy; 2026 HandleVault / Crisp Suite. All Rights Reserved.</footer>
   </main>
+
+  <script>
+    const btn404 = document.getElementById("toggle-404");
+    const panel404 = document.getElementById("panel-404");
+
+    btn404.addEventListener("click", () => {
+      const isOpen = panel404.classList.toggle("show");
+      btn404.setAttribute("aria-expanded", String(isOpen));
+    });
+  </script>
 </body>
 </html>
