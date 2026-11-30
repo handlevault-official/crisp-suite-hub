@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./handlevault-banner.png" alt="HandleVault Digital: Crisp Suite mother repository" width="100%" />
+<img src="./assets/handlevault-banner.png" alt="HandleVault Digital: Crisp Suite mother repository" width="100%" />
 
 # Crisp Suite & HandleVault
 
