@@ -8,7 +8,7 @@
 
 Open to **job opportunities**, **sponsorships**, **viewers**, and **customers**.
 
-[🌐 All Projects](https://handlevault-official.github.io/handlevault/) · [☕ Ko-fi](https://ko-fi.com/handlevaultofficial) · [🛍️ Gumroad](https://vaultkeeper117.gumroad.com) · [💻 GitHub](https://github.com/handlevault-official)
+[☕ Ko-fi](https://ko-fi.com/handlevaultofficial) · [🛍️ Gumroad](https://vaultkeeper117.gumroad.com)
 
 </div>
 
