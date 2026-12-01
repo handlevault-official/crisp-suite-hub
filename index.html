@@ -185,7 +185,7 @@
       .open-sign { animation: none; }
     }
 
-    /* ===== Pokemon / Game-Style Front Desk & Room Screen ===== */
+    /* ===== Pokemon / Game-Style Front Desk, Store, Bag, Apps & Room Screen ===== */
     .sr { margin: 34px 0 10px; border: 2px solid var(--border); border-radius: 16px; padding: 18px; background: var(--panel); }
     .sr h2 { margin: 0 0 6px; }
     .sr h3 { margin: 14px 0 8px; font-size: 1rem; }
@@ -202,6 +202,7 @@
     .sr-btn.gold { background: var(--suite); border-color: var(--suite); color: #111827; }
     .sr-btn.sel { outline: 2px solid var(--eden); }
     .sr a.sr-btn:visited { color: var(--text); }
+    .sr-tag { align-self: flex-start; font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: var(--pixel); border: 1px solid var(--pixel); border-radius: 999px; padding: 1px 8px; }
 
     .pk-desk {
       border: 2px solid #38bdf8;
@@ -232,7 +233,7 @@
     }
     .pk-counter-hotspots {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -275,6 +276,52 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .rpg-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0d1220;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    .rpg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .rpg-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #141b2d;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rpg-card b { font-size: .94rem; }
+    .rpg-card p { margin: 0; color: var(--muted); font-size: .84rem; flex: 1; }
+    .rpg-bag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .rpg-bag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--suite);
+      border-radius: 999px;
+      padding: 5px 10px;
+      background: #1b2236;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .rpg-bag-pill.equipped {
+      border-color: var(--eden);
+      background: #122822;
     }
 
     .pk-room-screen {
@@ -403,13 +450,13 @@
       </div>
     </div>
 
-    <!-- ===== STUDY CENTER FRONT DESK (single instance inside HandleVault) ===== -->
+    <!-- ===== STUDY CENTER FRONT DESK, RPG STORE, BAG & APPS (single instance) ===== -->
     <section class="sr" id="study" aria-labelledby="sr-title">
       <h2 id="sr-title">Study Center — Front Desk</h2>
       <p class="sr-muted">Game-style reception desk inside HandleVault. Digital utility only — not an investment or co-op, and no returns, shares, or profit-sharing.</p>
       <div class="sr-chips" id="srChips" aria-label="Status"></div>
 
-            <div class="sr-weekend" id="srWeekend" hidden>
+      <div class="sr-weekend" id="srWeekend" hidden>
         <svg viewBox="-24 10 688 440" role="img" aria-label="Sesame, a gray cat, asleep on a cushion">
           <title>Sesame, a gray cat, asleep on a cushion</title>
           <ellipse cx="322" cy="396" rx="338" ry="40" fill="#14102a" opacity=".45"/>
@@ -452,10 +499,11 @@
       </div>
       <p class="sr-muted" id="srWeekdayNote" hidden>Every Saturday–Sunday (Asia/Manila) the developer is on vacation and auto-filter mode is on, with Sesame on duty. The study front desk stays open. <button type="button" class="sr-btn" id="srPreview" style="padding:3px 10px;font-size:.78rem">Preview weekend mode</button></p>
 
+      <!-- CLICKABLE FRONT DESK STAGE -->
       <div class="pk-desk" id="pkDesk">
         <div class="pk-top">
           <span class="pk-badge" id="pkLocation">FRONT DESK · RECEPTION</span>
-          <span class="sr-muted" style="margin:0">Picked item: <strong id="pkPickedLabel">None</strong> · Room: <strong id="pkRoomLabel">Closed</strong></span>
+          <span class="sr-muted" style="margin:0">Bag equipped: <strong id="pkPickedLabel">None</strong> · Room: <strong id="pkRoomLabel">Closed</strong></span>
         </div>
 
         <div class="pk-counter-hotspots" role="group" aria-label="Clickable front desk options">
@@ -464,21 +512,44 @@
             <small>Ask about access, quota &amp; rules</small>
           </button>
           <button type="button" class="pk-spot" id="spotStore">
-            ▶ Desk Store Shelf
-            <small>Choose study packs for your room</small>
+            ▶ Store &amp; Apps Bag
+            <small>Put store items &amp; apps in Bag</small>
           </button>
           <button type="button" class="pk-spot" id="spotRooms">
             ▶ Select &amp; Open Room
-            <small>Pick &amp; open room right here</small>
+            <small>Enter room with your Bag</small>
           </button>
         </div>
 
         <div class="pk-dialogue" aria-live="polite">
           <div class="pk-speaker" id="pkSpeaker">DESK CLERK</div>
-          <p class="pk-text" id="pkText">Welcome to the Study Center! Click a desk option above or pick an action below to inquire, choose a store item, or open a room.</p>
+          <p class="pk-text" id="pkText">Welcome to the Study Center! Click a desk option above to inquire, pack your Bag with store items or apps, or open a room.</p>
           <div class="pk-menu" id="pkMenu"></div>
         </div>
 
+        <!-- RPG STORE + APPS + BAG -->
+        <div class="rpg-box" id="rpgFrontStore">
+          <div class="pk-top">
+            <span class="pk-badge">24/7 STORE, APPS &amp; BAG</span>
+            <span class="sr-muted" style="margin:0">Equipped in Bag: <strong id="rpgEquippedLabel">None</strong></span>
+          </div>
+
+          <h3>Your Bag (Items &amp; Apps)</h3>
+          <div class="rpg-bag-list" id="rpgBagList">
+            <span class="sr-muted">Your bag is empty. Add a store item or app below.</span>
+          </div>
+
+          <h3>Front Store Shelf (24/7)</h3>
+          <div class="rpg-grid" id="rpgStoreGrid"></div>
+
+          <h3>Hub Apps (Put Into Bag For Your Room)</h3>
+          <div class="rpg-grid" id="rpgAppsGrid"></div>
+
+          <h3>Rooms (Enter With Your Bag)</h3>
+          <div class="rpg-grid" id="rpgRoomGrid"></div>
+        </div>
+
+        <!-- OPENED ROOM SCREEN -->
         <div class="pk-room-screen" id="pkRoomScreen" hidden>
           <div class="pk-room-bar">
             <div>
@@ -619,10 +690,20 @@
         { id: "room-4", name: "Room D · Night Desk", focus: 30, brk: 5, blurb: "Calm study room for late sessions." }
       ],
       storeItems: [
-        { title: "Study checklist pack", tag: "DIGITAL", blurb: "Checklists for weekly study & review.", href: "https://vaultkeeper117.gumroad.com" },
-        { title: "Exam prep sheets", tag: "PRINTABLE", blurb: "Review sheets for key topics & terms.", href: "https://vaultkeeper117.gumroad.com" },
-        { title: "Digital study planner", tag: "DIGITAL", blurb: "Planner pages for daily study blocks.", href: "https://vaultkeeper117.gumroad.com" },
-        { title: "Focus guide", tag: "GUIDE", blurb: "Guide for steady focus sessions.", href: "https://vaultkeeper117.gumroad.com" }
+        { title: "Study Checklist Pack", tag: "BAG ITEM", blurb: "Checklists for weekly study and review.", href: "https://vaultkeeper117.gumroad.com" },
+        { title: "Exam Prep Sheets", tag: "BAG ITEM", blurb: "Review sheets for key topics and terms.", href: "https://vaultkeeper117.gumroad.com" },
+        { title: "Digital Study Planner", tag: "BAG ITEM", blurb: "Planner pages for daily study blocks.", href: "https://vaultkeeper117.gumroad.com" },
+        { title: "Focus Guide", tag: "GUIDE", blurb: "Guide for steady focus sessions.", href: "https://vaultkeeper117.gumroad.com" }
+      ],
+      bagApps: [
+        { title: "Arawan Petsa Peligro", tag: "VERCEL APP", blurb: "Date & schedule check utility.", href: "https://arawan-petsa-peligro.vercel.app" },
+        { title: "Daily Reset Planner", tag: "VERCEL APP", blurb: "Daily reset planner utility.", href: "https://planners-daily-reset-planner.vercel.app" },
+        { title: "Kuryente Check", tag: "VERCEL APP", blurb: "Power & utility check tool.", href: "https://kuryente-check-zeta.vercel.app" },
+        { title: "Garden of Eden Notebook", tag: "VERCEL APP", blurb: "Study notebook & entry space.", href: "https://garden-of-eden-notebook.vercel.app" },
+        { title: "Delusional Invite Studio", tag: "VERCEL APP", blurb: "Creative invite studio utility.", href: "https://delusional-invite-studio.vercel.app" },
+        { title: "Reimagined Couscous", tag: "VERCEL APP", blurb: "Crisp Pixel interactive app.", href: "https://reimagined-couscous-gold.vercel.app" },
+        { title: "crisp-mission-gate", tag: "GITHUB APP", blurb: "Mission gate live demo.", href: "https://handlevault-official.github.io/crisp-mission-gate/" },
+        { title: "crisp-master-gate", tag: "GITHUB APP", blurb: "Master gate live demo.", href: "https://handlevault-official.github.io/crisp-master-gate/" }
       ]
     };
   </script>
@@ -682,7 +763,7 @@
       function fmtHMS(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); }
       function fmtLong(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); s -= d * 86400; return (d ? d + "d " : "") + pad(Math.floor(s / 3600)) + "h " + pad(Math.floor(s % 3600 / 60)) + "m"; }
 
-      var KEY_STATE = "hv_pk_state_v1", KEY_DATA = "hv_pk_data_v1", KEY_SET = "hv_pk_set_v1", KEY_MEM = "hv_study_member";
+      var KEY_STATE = "hv_pk_state_v1", KEY_DATA = "hv_pk_data_v1", KEY_SET = "hv_pk_set_v1", KEY_MEM = "hv_study_member", BAG_KEY = "hv_rpg_bag_v1";
       var ACTION_LABEL = { start: "focus session", save: "save", export: "export" };
       function seal(o) { return sha256(JSON.stringify([o.day, o.used.start, o.used.save, o.used.export, o.sessions, o.flag]) + CFG.integritySalt); }
       function freshState() { return { day: dayKey(), used: { start: 0, save: 0, export: 0 }, sessions: 0, flag: 0 }; }
@@ -712,6 +793,21 @@
         st.used[a] += 1; saveState(); renderQuota(); $("srNotice").hidden = true; return true;
       }
 
+      function loadBag() {
+        var r = ssGet(BAG_KEY);
+        if (r) { try { return Object.assign({ items: [], equipped: "" }, JSON.parse(r)); } catch (e) {} }
+        return { items: [], equipped: "" };
+      }
+      function saveBag(b) { ssSet(BAG_KEY, JSON.stringify(b)); }
+      function addToBag(title) {
+        var b = loadBag();
+        if (b.items.indexOf(title) === -1) b.items.push(title);
+        if (!b.equipped) b.equipped = title;
+        saveBag(b);
+        renderBagAndShelves();
+        updateDeskHeader();
+      }
+
       var T = { phase: "idle", running: false, endAt: 0, remain: 0, total: 0, ctx: null };
       function loadJSON(k, d) { try { var r = lsGet(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
       function getSettings() { return Object.assign({}, CFG.defaults, loadJSON(KEY_SET, {})); }
@@ -719,7 +815,7 @@
       function getDeskData() {
         var d = ssGet("hv_pk_draft_v1");
         if (d) { try { return JSON.parse(d); } catch (e) {} }
-        return Object.assign({ roomId: "", pickedItem: "", items: [], notes: "" }, loadJSON(KEY_DATA, {}));
+        return Object.assign({ roomId: "", items: [], notes: "" }, loadJSON(KEY_DATA, {}));
       }
       function saveDraft(d) { ssSet("hv_pk_draft_v1", JSON.stringify(d)); }
 
@@ -767,9 +863,11 @@
 
       function updateDeskHeader() {
         var d = getDeskData();
+        var bag = loadBag();
         var rm = CFG.rooms.find(function (x) { return x.id === d.roomId; });
-        $("pkPickedLabel").textContent = d.pickedItem || "None";
+        $("pkPickedLabel").textContent = bag.equipped || "None";
         $("pkRoomLabel").textContent = rm ? rm.name : "Closed";
+        $("rpgEquippedLabel").textContent = bag.equipped || "None";
       }
 
       function setSpotActive(spotId) {
@@ -783,6 +881,7 @@
         var rm = CFG.rooms.find(function (x) { return x.id === roomId; });
         if (!rm) return;
         var d = getDeskData();
+        var bag = loadBag();
         d.roomId = rm.id;
         saveDraft(d);
         var s = getSettings();
@@ -794,10 +893,12 @@
         setSpotActive("spotRooms");
         $("pkLocation").textContent = "ROOM OPEN · " + rm.name.toUpperCase();
         $("pkSpeaker").textContent = "FRONT DESK";
-        $("pkText").textContent = rm.name + " is now open right here in your desk screen" + (d.pickedItem ? " with [" + d.pickedItem + "] ready." : ".");
+        $("pkText").textContent = rm.name + " is open right here" + (bag.equipped ? " with [" + bag.equipped + "] equipped from your Bag." : ".");
         $("pkRoomScreen").hidden = false;
         $("pkRoomTitle").textContent = rm.name;
-        $("pkRoomDesc").textContent = rm.blurb + (d.pickedItem ? " · Equipped: " + d.pickedItem : "");
+        $("pkRoomDesc").textContent = rm.blurb +
+          (bag.equipped ? " · Equipped: " + bag.equipped : "") +
+          (bag.items.length ? " · Bag contents: " + bag.items.join(", ") : "");
         syncFormInputs(); renderList(); updateDeskHeader(); paintTimer();
       }
 
@@ -805,7 +906,7 @@
         setSpotActive("spotInquire");
         $("pkLocation").textContent = "FRONT DESK · INQUIRY";
         $("pkSpeaker").textContent = "DESK CLERK";
-        $("pkText").textContent = "What would you like to ask at the front desk?";
+        $("pkText").textContent = "Ask at the front desk, pack your Bag with store items or apps, or choose a room to open:";
         $("pkMenu").innerHTML =
           '<button type="button" class="sr-btn" data-ask="quota">Free runs &amp; 00:00 reset</button>' +
           '<button type="button" class="sr-btn" data-ask="kofi">Ko-fi terms ($2–$199)</button>' +
@@ -825,49 +926,107 @@
         $("goSelectRoomFromInq").addEventListener("click", renderRoomMenu);
       }
 
-      function renderStoreMenu() {
-        var d = getDeskData();
-        setSpotActive("spotStore");
-        $("pkLocation").textContent = "FRONT DESK · STORE SHELF";
-        $("pkSpeaker").textContent = "STORE CLERK";
-        $("pkText").textContent = "Click a pack below to pick it for your room, or open its Gumroad page:";
-        $("pkMenu").innerHTML = CFG.storeItems.map(function (it) {
-          var isPicked = d.pickedItem === it.title;
-          return '<button type="button" class="sr-btn ' + (isPicked ? "gold sel" : "") + '" data-pick="' + esc(it.title) + '">' +
-            (isPicked ? "★ " : "") + esc(it.title) + ' (' + esc(it.tag) + ')</button>' +
-            '<a class="sr-btn" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer">Open</a>';
-        }).join("") + '<button type="button" class="sr-btn primary" id="goRoomsAfterStore">Next: Pick &amp; Open Room →</button>';
-
-        document.querySelectorAll("[data-pick]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var cur = getDeskData();
-            cur.pickedItem = b.dataset.pick;
-            saveDraft(cur);
-            updateDeskHeader();
-            renderStoreMenu();
-            $("pkSpeaker").textContent = "STORE CLERK";
-            $("pkText").textContent = "Picked [" + b.dataset.pick + "] for your room! Now click 'Next: Pick & Open Room' or use the Room spot above.";
-          });
-        });
-        $("goRoomsAfterStore").addEventListener("click", renderRoomMenu);
-      }
-
       function renderRoomMenu() {
         var d = getDeskData();
         setSpotActive("spotRooms");
         $("pkLocation").textContent = "FRONT DESK · ROOM SELECTION";
         $("pkSpeaker").textContent = "DESK CLERK";
-        $("pkText").textContent = "Select a room below to open it directly on this desk screen:";
+        $("pkText").textContent = "Select a room below to open it right here with your Bag:";
         $("pkMenu").innerHTML = CFG.rooms.map(function (rm) {
           var active = d.roomId === rm.id;
           return '<button type="button" class="sr-btn ' + (active ? "gold sel" : "primary") + '" data-openroom="' + esc(rm.id) + '">' +
             esc(rm.name) + ' (' + rm.focus + '/' + rm.brk + 'm)</button>';
         }).join("");
-
         document.querySelectorAll("[data-openroom]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            openRoomInDesk(b.dataset.openroom);
+          b.addEventListener("click", function () { openRoomInDesk(b.dataset.openroom); });
+        });
+      }
+
+      function renderBagAndShelves() {
+        var bag = loadBag();
+        var d = getDeskData();
+
+        if (!bag.items.length) {
+          $("rpgBagList").innerHTML = '<span class="sr-muted">Your bag is empty. Add a store item or app below.</span>';
+        } else {
+          $("rpgBagList").innerHTML = bag.items.map(function (name) {
+            var isEq = bag.equipped === name;
+            return '<span class="rpg-bag-pill ' + (isEq ? "equipped" : "") + '">' +
+              '<span>' + esc(name) + '</span>' +
+              '<button type="button" class="sr-btn" style="padding:3px 8px;font-size:.75rem" data-equipbag="' + esc(name) + '">' + (isEq ? "Equipped" : "Equip") + '</button>' +
+              '<button type="button" class="sr-x" data-dropbag="' + esc(name) + '" aria-label="Remove">×</button>' +
+            '</span>';
+          }).join("");
+        }
+
+        $("rpgStoreGrid").innerHTML = CFG.storeItems.map(function (it) {
+          var inBag = bag.items.indexOf(it.title) !== -1;
+          return '<div class="rpg-card">' +
+            '<span class="sr-tag">' + esc(it.tag) + '</span>' +
+            '<b>' + esc(it.title) + '</b>' +
+            '<p>' + esc(it.blurb) + '</p>' +
+            '<div class="sr-row" style="margin:0">' +
+              '<button type="button" class="sr-btn primary" data-putbag="' + esc(it.title) + '">' + (inBag ? "In Bag" : "Put in Bag") + '</button>' +
+              '<a class="sr-btn" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer">Store</a>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        $("rpgAppsGrid").innerHTML = CFG.bagApps.map(function (ap) {
+          var inBag = bag.items.indexOf(ap.title) !== -1;
+          return '<div class="rpg-card">' +
+            '<span class="sr-tag">' + esc(ap.tag) + '</span>' +
+            '<b>' + esc(ap.title) + '</b>' +
+            '<p>' + esc(ap.blurb) + '</p>' +
+            '<div class="sr-row" style="margin:0">' +
+              '<button type="button" class="sr-btn primary" data-putbag="' + esc(ap.title) + '">' + (inBag ? "In Bag" : "Put in Bag") + '</button>' +
+              '<a class="sr-btn" href="' + esc(ap.href) + '" target="_blank" rel="noopener noreferrer">Launch</a>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        $("rpgRoomGrid").innerHTML = CFG.rooms.map(function (rm) {
+          var active = d.roomId === rm.id;
+          return '<div class="rpg-card">' +
+            '<span class="sr-tag">' + rm.focus + ' / ' + rm.brk + ' MIN</span>' +
+            '<b>' + esc(rm.name) + '</b>' +
+            '<p>' + esc(rm.blurb) + '</p>' +
+            '<button type="button" class="sr-btn ' + (active ? "gold sel" : "primary") + '" data-openroom="' + esc(rm.id) + '">' + (active ? "Active Room" : "Enter Room") + '</button>' +
+          '</div>';
+        }).join("");
+
+        document.querySelectorAll("[data-putbag]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            addToBag(btn.dataset.putbag);
+            $("pkSpeaker").textContent = "BAG";
+            $("pkText").textContent = "Added [" + btn.dataset.putbag + "] to your Bag!";
           });
+        });
+
+        document.querySelectorAll("[data-equipbag]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var b = loadBag();
+            b.equipped = btn.dataset.equipbag;
+            saveBag(b);
+            renderBagAndShelves();
+            updateDeskHeader();
+          });
+        });
+
+        document.querySelectorAll("[data-dropbag]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var b = loadBag();
+            var name = btn.dataset.dropbag;
+            b.items = b.items.filter(function (x) { return x !== name; });
+            if (b.equipped === name) b.equipped = b.items[0] || "";
+            saveBag(b);
+            renderBagAndShelves();
+            updateDeskHeader();
+          });
+        });
+
+        document.querySelectorAll("#rpgRoomGrid [data-openroom]").forEach(function (btn) {
+          btn.addEventListener("click", function () { openRoomInDesk(btn.dataset.openroom); });
         });
       }
 
@@ -902,7 +1061,15 @@
 
       function bindDeskAndRoom() {
         $("spotInquire").addEventListener("click", renderInquireMenu);
-        $("spotStore").addEventListener("click", renderStoreMenu);
+        $("spotStore").addEventListener("click", function () {
+          setSpotActive("spotStore");
+          $("pkLocation").textContent = "FRONT DESK · STORE & APPS BAG";
+          $("pkSpeaker").textContent = "STORE CLERK";
+          $("pkText").textContent = "Pick store items or hub apps below to put them in your Bag before entering a room.";
+          $("pkMenu").innerHTML = '<button type="button" class="sr-btn primary" id="jumpRoomFromSpot">Enter a room now →</button>';
+          $("jumpRoomFromSpot").addEventListener("click", renderRoomMenu);
+          $("rpgFrontStore").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
         $("spotRooms").addEventListener("click", renderRoomMenu);
         $("pkCloseRoom").addEventListener("click", function () {
           if (T.running) { showNotice("Pause or reset the timer before returning to the front desk."); return; }
@@ -943,11 +1110,12 @@
         });
         $("srExport").addEventListener("click", function () {
           if (!consume("export")) return;
-          var d = getDeskData(), rm = CFG.rooms.find(function (x) { return x.id === d.roomId; });
+          var d = getDeskData(), bag = loadBag(), rm = CFG.rooms.find(function (x) { return x.id === d.roomId; });
           var lines = [
             "HandleVault Study Front Desk",
             "Opened Room: " + (rm ? rm.name : "None"),
-            "Picked Store Item: " + (d.pickedItem || "None"),
+            "Equipped Bag Item/App: " + (bag.equipped || "None"),
+            "Bag Contents: " + (bag.items.length ? bag.items.join(", ") : "Empty"),
             "Date (Asia/Manila): " + new Date(localMs()).toISOString().slice(0, 10),
             "",
             "Room Checklist:"
@@ -1011,7 +1179,7 @@
       $("srLeaveBtn").addEventListener("click", function () { try { localStorage.removeItem(KEY_MEM); } catch (e) {} renderQuota(); $("srCodeMsg").textContent = "Code removed from this device."; });
       $("srPreview").addEventListener("click", function () { previewWeekend = true; renderWeekend(); });
 
-      renderChips(); updateDeskHeader(); renderInquireMenu(); syncFormInputs(); renderPresets(); renderList(); renderTerms(); renderQuota(); renderWeekend();
+      renderChips(); renderBagAndShelves(); updateDeskHeader(); renderInquireMenu(); syncFormInputs(); renderPresets(); renderList(); renderTerms(); renderQuota(); renderWeekend();
       bindDeskAndRoom(); paintTimer(); tickClock(); setInterval(tickClock, 1000);
     })();
   </script>
