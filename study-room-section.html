@@ -1,0 +1,475 @@
+<style>
+/* ===== Study Room & Focus Timer (inside HandleVault) ===== */
+.sr { margin: 34px 0 10px; border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: var(--panel); }
+.sr h2 { margin: 0 0 6px; }
+.sr h3 { margin: 18px 0 8px; font-size: 1rem; }
+.sr-muted { color: var(--muted); font-size: .9rem; margin: 0 0 10px; }
+.sr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.sr-chip { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); font-size: .78rem; font-weight: 700; color: var(--muted); }
+.sr-chip.ok { color: var(--eden); border-color: var(--eden); }
+.sr-chip.gold { color: var(--suite); border-color: var(--suite); }
+.sr button, .sr input, .sr select, .sr textarea { font: inherit; }
+.sr-btn { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: #1a2030; color: var(--text); font-weight: 700; font-size: .88rem; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+.sr-btn:hover { border-color: var(--pixel); }
+.sr-btn:disabled { opacity: .55; cursor: default; }
+.sr-btn.primary { background: var(--pixel); border-color: var(--pixel); color: #041f26; }
+.sr-btn.gold { background: var(--suite); border-color: var(--suite); color: #111827; }
+.sr-btn.on { outline: 2px solid var(--eden); }
+.sr a.sr-btn:visited { color: var(--text); }
+.sr-rooms { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.sr-rooms .sr-btn[aria-selected="true"] { background: var(--suite); border-color: var(--suite); color: #111827; }
+.sr-store { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.sr-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #0f1320; display: flex; flex-direction: column; gap: 6px; }
+.sr-item b { font-size: .95rem; }
+.sr-item p { margin: 0; color: var(--muted); font-size: .85rem; flex: 1; }
+.sr-tag { align-self: flex-start; font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: var(--pixel); border: 1px solid var(--pixel); border-radius: 999px; padding: 1px 8px; }
+.sr-room { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #0f1320; }
+.sr-room[data-mode="night"] { background: #0b0b0d; border-color: #24262b; color: #b9bcc3; }
+.sr-room[data-mode="night"] .sr-time { color: #c7c9cf; text-shadow: none; }
+.sr-room[data-mode="night"] .sr-btn, .sr-room[data-mode="night"] input, .sr-room[data-mode="night"] select, .sr-room[data-mode="night"] textarea { background: #131418; color: #b9bcc3; border-color: #2a2c33; }
+.sr-room[data-mode="night"] .sr-btn.primary { background: #3b3f49; border-color: #3b3f49; color: #dfe1e6; }
+.sr-room[data-mode="contrast"] { background: #000; border-color: #fff; color: #fff; }
+.sr-room[data-mode="contrast"] .sr-time { color: #fff; }
+.sr-room[data-mode="contrast"] .sr-btn, .sr-room[data-mode="contrast"] input, .sr-room[data-mode="contrast"] select, .sr-room[data-mode="contrast"] textarea { background: #000; color: #fff; border-color: #fff; }
+.sr-room[data-mode="contrast"] .sr-btn.primary { background: #fff; color: #000; }
+.sr-room h3 { margin-top: 0; font-size: 1.1rem; }
+.sr-phase { font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.sr-time { font-size: 3.4rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--pixel); margin: 2px 0 10px; }
+.sr-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.sr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.sr label { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+.sr input[type="number"], .sr input[type="text"], .sr select, .sr textarea { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: #1a2030; color: var(--text); }
+.sr textarea { min-height: 90px; resize: vertical; }
+.sr details { border-top: 1px solid var(--border); padding: 8px 0; margin-top: 12px; }
+.sr summary { cursor: pointer; font-weight: 700; }
+.sr-list { list-style: none; padding: 0; margin: 8px 0; }
+.sr-list li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.sr-list li.done span { text-decoration: line-through; color: var(--muted); }
+.sr-list span { flex: 1; overflow-wrap: anywhere; }
+.sr-x { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
+.sr-quota { margin-top: 16px; border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #0f1320; }
+.sr-q { display: flex; align-items: center; gap: 10px; margin: 4px 0; font-size: .9rem; }
+.sr-q i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--eden); margin-right: 3px; }
+.sr-q i.full { background: var(--eden); }
+.sr-reset { font-weight: 800; color: var(--suite); font-variant-numeric: tabular-nums; }
+.sr-notice { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--suite); background: rgba(245,158,11,.08); font-size: .9rem; }
+.sr-notice[hidden] { display: none; }
+.sr-weekend { margin: 14px 0; display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 14px; align-items: center; border: 1px solid #3b3573; border-radius: 14px; padding: 12px; background: linear-gradient(180deg, #1c1736, #151229); }
+.sr-weekend[hidden] { display: none; }
+.sr-weekend svg { width: 100%; height: auto; display: block; }
+.sr-weekend h3 { margin: 0 0 4px; }
+@media (max-width: 520px) { .sr-weekend { grid-template-columns: 1fr; } .sr-time { font-size: 2.8rem; } }
+.sv-breathe { transform-origin: 320px 380px; animation: sv-breathe 4s ease-in-out infinite; }
+@keyframes sv-breathe { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.012,1.035); } }
+.sv-z { opacity: 0; animation: sv-floatz 4.5s ease-in-out infinite; }
+.sv-z2 { animation-delay: 1.5s; } .sv-z3 { animation-delay: 3s; }
+@keyframes sv-floatz { 0% { opacity: 0; transform: translate(0,12px); } 20% { opacity: .95; } 100% { opacity: 0; transform: translate(28px,-64px); } }
+@media (prefers-reduced-motion: reduce) { .sv-breathe, .sv-z { animation: none; } .sv-z { opacity: .8; } }
+</style>
+
+<!-- ===== STUDY ROOM & FOCUS TIMER (inside HandleVault) ===== -->
+<section class="sr" id="study" aria-labelledby="sr-title">
+  <h2 id="sr-title">Study Room &amp; Focus Timer</h2>
+  <p class="sr-muted">A digital utility for focused study. Not an investment, not a co-op, and there are no returns, shares or profit-sharing.</p>
+  <div class="sr-chips" id="srChips" aria-label="Status"></div>
+
+  <div class="sr-weekend" id="srWeekend" hidden>
+    <svg viewBox="-24 10 688 440" role="img" aria-label="Sesame, a gray cat, asleep on a cushion"><title>Sesame, a gray cat, asleep on a cushion</title>
+<ellipse cx="322" cy="396" rx="338" ry="40" fill="#14102a" opacity=".45"/>
+<ellipse cx="320" cy="376" rx="334" ry="54" fill="#aaa4d8"/>
+<ellipse cx="320" cy="366" rx="318" ry="42" fill="#c4bff0"/>
+
+<g class="sv-breathe">
+  <path d="M 470 300 C 530 350 390 392 250 376 C 190 370 160 352 136 336" fill="none" stroke="#8d939b" stroke-width="42" stroke-linecap="round"/>
+  <ellipse cx="320" cy="272" rx="240" ry="120" fill="#9aa0a8"/>
+  <ellipse cx="462" cy="280" rx="84" ry="86" fill="#939aa2"/>
+  <ellipse cx="330" cy="322" rx="170" ry="48" fill="#bcc1c8" opacity=".85"/>
+  <path d="M 262 168 Q 276 198 262 226 M 330 158 Q 344 190 330 222 M 398 168 Q 410 198 398 226" fill="none" stroke="#7a8089" stroke-width="14" stroke-linecap="round" opacity=".85"/>
+  <path d="M 470 300 C 530 350 390 392 250 376 C 214 372 190 364 170 354" fill="none" stroke="#8d939b" stroke-width="42" stroke-linecap="round"/>
+  <path d="M 470 300 C 520 336 460 364 420 372" fill="none" stroke="#6f757d" stroke-width="42" stroke-linecap="round" opacity=".0"/>
+  <path d="M 118 248 L 128 168 Q 132 160 140 164 L 192 210 Z" fill="#a3a9b1"/>
+  <path d="M 282 248 L 272 168 Q 268 160 260 164 L 208 210 Z" fill="#a3a9b1"/>
+  <path d="M 134 230 L 138 186 L 170 214 Z" fill="#d9a9b4"/>
+  <path d="M 266 230 L 262 186 L 230 214 Z" fill="#d9a9b4"/>
+  <ellipse cx="200" cy="286" rx="98" ry="84" fill="#a3a9b1"/>
+  <path d="M 190 222 L 190 242 M 168 228 L 172 244 M 212 228 L 208 244" stroke="#7a8089" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <ellipse cx="150" cy="320" rx="18" ry="10" fill="#d9a9b4" opacity=".35"/>
+  <ellipse cx="250" cy="320" rx="18" ry="10" fill="#d9a9b4" opacity=".35"/>
+  <path d="M 148 292 Q 164 306 180 292" fill="none" stroke="#3c4148" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 220 292 Q 236 306 252 292" fill="none" stroke="#3c4148" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 192 314 L 208 314 L 200 324 Z" fill="#d49aa8"/>
+  <path d="M 200 324 Q 194 334 186 332 M 200 324 Q 206 334 214 332" fill="none" stroke="#5f656d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 138 320 L 94 310 M 138 328 L 94 332 M 262 320 L 306 310 M 262 328 L 306 332" stroke="#e2e5e8" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+  <ellipse cx="152" cy="356" rx="36" ry="20" fill="#c3c8ce"/>
+  <ellipse cx="226" cy="360" rx="36" ry="20" fill="#c3c8ce"/>
+</g>
+
+<g >
+  <text class="sv-z sv-z1" x="236" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="46" fill="#cfd8ff">z</text>
+  <text class="sv-z sv-z2" x="262" y="136" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="60" fill="#bfc9ff">Z</text>
+  <text class="sv-z sv-z3" x="296" y="96" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="76" fill="#aebaff">Z</text>
+</g></svg>
+    <div>
+      <h3 id="srWeekendTitle">Weekend vacation</h3>
+      <p class="sr-muted" id="srWeekendText"></p>
+      <p style="margin:0"><span class="sr-chip ok">Auto-filter mode: ON</span> <span class="sr-chip gold">Weekend <span id="srWeekendCd">--</span></span></p>
+    </div>
+  </div>
+  <p class="sr-muted" id="srWeekdayNote" hidden>Every Saturday–Sunday (Asia/Manila) the developer is on vacation and auto-filter mode is on, with Sesame on duty. The study rooms stay open. <button type="button" class="sr-btn" id="srPreview" style="padding:3px 10px;font-size:.78rem">Preview weekend mode</button></p>
+
+  <h3>Front Study Room</h3>
+  <p class="sr-muted">Pick a room, or browse the mini store for study checklists, planners, exam prep sheets and focus guides.</p>
+  <div class="sr-rooms" id="srNav" role="tablist" aria-label="Study rooms"></div>
+  <div class="sr-store" id="srStore" aria-label="Mini store"></div>
+
+  <div class="sr-room" id="srRoom" role="tabpanel" aria-live="off"></div>
+  <div class="sr-notice" id="srNotice" role="status" hidden></div>
+
+  <div class="sr-quota" id="srQuota">
+    <h3 style="margin-top:0">Your access</h3>
+    <div id="srQuotaRows"></div>
+    <p class="sr-muted" style="margin:8px 0 0">Reset due in <span class="sr-reset" id="srCountdown">--:--:--</span> <span id="srResetLabel">(00:00 Asia/Manila)</span></p>
+    <details>
+      <summary>Ko-fi member access</summary>
+      <p class="sr-muted">Members have continuous access and priority refresh, so counters and status update right away instead of waiting for the daily reset.</p>
+      <div class="sr-row">
+        <input type="text" id="srCode" placeholder="Member access code" autocomplete="off" aria-label="Member access code" style="max-width:260px" />
+        <button type="button" class="sr-btn primary" id="srCodeBtn">Unlock</button>
+        <button type="button" class="sr-btn" id="srRefreshBtn" hidden>Priority refresh</button>
+        <button type="button" class="sr-btn" id="srLeaveBtn" hidden>Remove code from this device</button>
+      </div>
+      <p class="sr-muted" id="srCodeMsg" role="status"></p>
+      <a class="sr-btn gold" id="srJoin" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Become a member on Ko-fi</a>
+    </details>
+    <details>
+      <summary>Quota and membership terms</summary>
+      <ul class="sr-muted" id="srTerms" style="margin:8px 0 0;padding-left:18px"></ul>
+    </details>
+  </div>
+  <p class="sr-muted" id="srService" style="margin:12px 0 0"></p>
+</section>
+<!-- ===== end STUDY ROOM ===== -->
+
+<script>
+// ===== STUDY ROOM CONFIG (controlled by the developer) =====
+// Edit this block only. Everything below it reads from here.
+const STUDY_CONFIG = {
+  timezone: "Asia/Manila",          // display label; Manila has no daylight saving, offset is fixed
+  utcOffsetHours: 8,
+  freeQuota: { start: 3, save: 3, export: 2 },   // free runs per action, per Asia/Manila day (resets 00:00)
+  weekendDays: [6, 0],              // Saturday and Sunday (0 = Sunday)
+  monthlyUniqueIpCeiling: 99990000, // stated service ceiling (99.99M unique IPs per month); not measured by this page
+  integritySalt: "handlevault-study-v1-CHANGE-ME", // used for the SHA-256 seal on the daily counters
+  // SHA-256 hashes of valid Ko-fi member access codes. Never put the codes themselves here.
+  // Make a hash: open the browser console on this page and run  hvSha256("THE-CODE")
+  memberCodeHashes: [],
+  kofiUrl: "https://ko-fi.com/handlevaultofficial",
+  gumroadUrl: "https://vaultkeeper117.gumroad.com",
+  membership: { minUsd: 2, maxUsd: 199, kofiCapUsd: 100, splitPayment: true, refunds: false },
+  // Mini store: digital utility items only. Replace each href with the item's own Gumroad/Ko-fi link.
+  storeItems: [
+    { title: "Study checklist pack", tag: "DIGITAL", blurb: "Step-by-step checklists for planning a study week and reviewing before a test.", href: "https://vaultkeeper117.gumroad.com" },
+    { title: "Exam prep sheets", tag: "PRINTABLE", blurb: "Printable review sheets: topics, key terms, and a countdown to exam day.", href: "https://vaultkeeper117.gumroad.com" },
+    { title: "Digital study planner", tag: "DIGITAL", blurb: "Undated planner pages for classes, deadlines, and daily focus blocks.", href: "https://vaultkeeper117.gumroad.com" },
+    { title: "Focus guide", tag: "GUIDE", blurb: "A short guide to Pomodoro sprints, deep work blocks, and calm night sessions.", href: "https://vaultkeeper117.gumroad.com" }
+  ]
+};
+</script>
+<script>
+(function () {
+  "use strict";
+  var CFG = STUDY_CONFIG;
+  var $ = function (id) { return document.getElementById(id); };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  // ---------- SHA-256 (sync, works on http/https/file) ----------
+  var PR = []; for (var c = 2; PR.length < 64; c++) { if (PR.every(function (p) { return c % p; })) PR.push(c); }
+  var K = PR.map(function (p) { return Math.floor((Math.cbrt(p) % 1) * 4294967296) | 0; });
+  var H0 = PR.slice(0, 8).map(function (p) { return Math.floor((Math.sqrt(p) % 1) * 4294967296) | 0; });
+  function rr(n, x) { return (x >>> n) | (x << (32 - n)); }
+  function sha256(msg) {
+    var bytes = new TextEncoder().encode(msg), l = bytes.length, one = l + 1;
+    var pad = (one % 64 <= 56) ? (56 - one % 64) : (120 - one % 64), total = one + pad + 8;
+    var buf = new Uint8Array(total); buf.set(bytes); buf[l] = 0x80;
+    var dv = new DataView(buf.buffer); dv.setUint32(total - 8, Math.floor(l * 8 / 4294967296)); dv.setUint32(total - 4, (l * 8) >>> 0);
+    var h = H0.slice();
+    for (var i = 0; i < total; i += 64) {
+      var w = new Int32Array(64);
+      for (var t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4);
+      for (t = 16; t < 64; t++) {
+        var s0 = rr(7, w[t - 15]) ^ rr(18, w[t - 15]) ^ (w[t - 15] >>> 3), s1 = rr(17, w[t - 2]) ^ rr(19, w[t - 2]) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      var a = h[0], b = h[1], cc = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = rr(6, e) ^ rr(11, e) ^ rr(25, e), ch = (e & f) ^ (~e & g), t1 = (hh + S1 + ch + K[t] + w[t]) | 0;
+        var S0 = rr(2, a) ^ rr(13, a) ^ rr(22, a), mj = (a & b) ^ (a & cc) ^ (b & cc), t2 = (S0 + mj) | 0;
+        hh = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
+      }
+      h = [(h[0] + a) | 0, (h[1] + b) | 0, (h[2] + cc) | 0, (h[3] + d) | 0, (h[4] + e) | 0, (h[5] + f) | 0, (h[6] + g) | 0, (h[7] + hh) | 0];
+    }
+    return h.map(function (x) { return (x >>> 0).toString(16).padStart(8, "0"); }).join("");
+  }
+  window.hvSha256 = sha256;
+
+  // ---------- Asia/Manila time (fixed UTC+8, no daylight saving) ----------
+  var MS_DAY = 86400000, OFF = CFG.utcOffsetHours * 3600000;
+  var qs = new URLSearchParams(location.search);
+  var previewWeekend = qs.get("weekend") === "1";
+  function localMs() { return Date.now() + OFF; }
+  function dayKey() { return Math.floor(localMs() / MS_DAY); }
+  function msToReset() { return (dayKey() + 1) * MS_DAY - localMs(); }
+  function isRealWeekend() { return CFG.weekendDays.indexOf(new Date(localMs()).getUTCDay()) !== -1; }
+  function msToWeekendFlip() {
+    var t = localMs(), start = Math.floor(t / MS_DAY) * MS_DAY, cur = isRealWeekend();
+    for (var i = 1; i <= 8; i++) { if ((CFG.weekendDays.indexOf(new Date(start + i * MS_DAY).getUTCDay()) !== -1) !== cur) return start + i * MS_DAY - t; }
+    return 0;
+  }
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function fmtHMS(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); }
+  function fmtLong(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); s -= d * 86400; return (d ? d + "d " : "") + pad(Math.floor(s / 3600)) + "h " + pad(Math.floor(s % 3600 / 60)) + "m"; }
+
+  // ---------- daily quota with SHA-256 seal (developer-controlled salt) ----------
+  var KEY_STATE = "hv_study_state_v1", KEY_DATA = "hv_study_data_v1", KEY_SET = "hv_study_settings_v1", KEY_MEM = "hv_study_member";
+  var ACTION_LABEL = { start: "focus session", save: "save", export: "export" };
+  function seal(o) { return sha256(JSON.stringify([o.day, o.used.start, o.used.save, o.used.export, o.sessions, o.flag]) + CFG.integritySalt); }
+  function freshState() { return { day: dayKey(), used: { start: 0, save: 0, export: 0 }, sessions: 0, flag: 0 }; }
+  function loadState() {
+    var raw = lsGet(KEY_STATE), o = null, bad = false;
+    if (raw) {
+      try { o = JSON.parse(raw); } catch (e) { bad = true; }
+      if (!bad && (!o || !o.used || o.seal !== seal(o))) bad = true;
+    }
+    if (bad) { o = freshState(); o.used = { start: CFG.freeQuota.start, save: CFG.freeQuota.save, export: CFG.freeQuota.export }; o.flag = 1; }
+    else if (!o || o.day !== dayKey()) { o = freshState(); }
+    o.seal = seal(o); lsSet(KEY_STATE, JSON.stringify(o));
+    return o;
+  }
+  var st = loadState();
+  function saveState() { st.seal = seal(st); lsSet(KEY_STATE, JSON.stringify(st)); }
+  function isMember() { var h = lsGet(KEY_MEM); return !!h && CFG.memberCodeHashes.indexOf(h) !== -1; }
+  function left(a) { return Math.max(0, CFG.freeQuota[a] - st.used[a]); }
+  function showNotice(html) { var n = $("srNotice"); n.innerHTML = html; n.hidden = false; }
+  function consume(a) {
+    if (isMember()) return true;
+    if (st.used[a] >= CFG.freeQuota[a]) {
+      showNotice("Today's free " + ACTION_LABEL[a] + " runs are used up. Reset due in <strong class=\"sr-reset\">" + fmtHMS(msToReset()) + "</strong> (00:00 " + esc(CFG.timezone) + "). Everything else on the site still works. " +
+        (st.flag ? "We could not verify today's counter, so free runs resume at the next reset. " : "") +
+        "<a href=\"" + esc(CFG.kofiUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\">Ko-fi members have continuous access.</a>");
+      return false;
+    }
+    st.used[a] += 1; saveState(); renderQuota(); $("srNotice").hidden = true; return true;
+  }
+
+  // ---------- rooms ----------
+  var ROOMS = {
+    pomodoro: { name: "Pomodoro / Sprint Room", short: "Pomodoro / Sprint", blurb: "Short focus sprints with quick breaks. Count your sessions as you go.", def: { focus: 25, brk: 5, lng: 15, every: 4, mode: "standard" }, presets: [[25, 5], [15, 3], [50, 10]], list: null, notes: false },
+    deep: { name: "Deep Work / Quiet Room", short: "Deep Work / Quiet", blurb: "Longer focus blocks for hard problems, with a goal checklist.", def: { focus: 50, brk: 10, lng: 20, every: 3, mode: "standard" }, presets: [[50, 10], [90, 15], [120, 20]], list: "Tasks and goals", notes: false },
+    exam: { name: "Review & Exam Prep Room", short: "Review & Exam Prep", blurb: "Work through your topic checklist and keep study notes beside the timer.", def: { focus: 40, brk: 10, lng: 20, every: 3, mode: "standard" }, presets: [[40, 10], [30, 5], [60, 10]], list: "Topics to review", notes: true },
+    night: { name: "Night Owl Room", short: "Night Owl", blurb: "A calm, low-glare view for late study sessions.", def: { focus: 30, brk: 5, lng: 15, every: 4, mode: "night" }, presets: [[30, 5], [45, 10], [20, 5]], list: "Tonight's goals", notes: false }
+  };
+  var ORDER = ["pomodoro", "deep", "exam", "night"];
+  var cur = "pomodoro";
+  var T = { phase: "idle", running: false, endAt: 0, remain: 0, total: 0, timerId: 0, ctx: null };
+
+  function loadJSON(k, d) { try { var r = lsGet(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+  function settings(room) { var all = loadJSON(KEY_SET, {}); return Object.assign({}, ROOMS[room].def, { sound: false }, all[room] || {}); }
+  function saveSettings(room, s) { var all = loadJSON(KEY_SET, {}); all[room] = s; lsSet(KEY_SET, JSON.stringify(all)); }
+  function roomData(room) {
+    var d = ssGet("hv_study_draft_" + room);
+    if (d) { try { return JSON.parse(d); } catch (e) {} }
+    var all = loadJSON(KEY_DATA, {}); return all[room] || { items: [], notes: "" };
+  }
+  function draft(room, data) { ssSet("hv_study_draft_" + room, JSON.stringify(data)); }
+
+  function beep() {
+    try {
+      var s = settings(cur); if (!s.sound) return;
+      T.ctx = T.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = T.ctx.createOscillator(), g = T.ctx.createGain();
+      o.frequency.value = 660; g.gain.value = 0.08; o.connect(g); g.connect(T.ctx.destination); o.start(); o.stop(T.ctx.currentTime + 0.35);
+    } catch (e) {}
+  }
+  function mmss(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
+  function paintTimer() {
+    var t = $("srTime"); if (!t) return;
+    var ms = T.running ? Math.max(0, T.endAt - Date.now()) : (T.phase === "idle" ? settings(cur).focus * 60000 : T.remain);
+    t.textContent = mmss(ms);
+    $("srPhase").textContent = T.phase === "idle" ? "Ready" : (T.phase === "focus" ? "Focus" : "Break") + (T.running ? "" : " (paused)");
+    var b = $("srStart"); b.textContent = T.running ? "Pause" : (T.phase === "idle" ? "Start focus" : "Resume");
+    var cnt = $("srSessions"); if (cnt) cnt.textContent = st.sessions;
+    document.title = T.running ? mmss(ms) + " · Study Room" : document.title.replace(/^\d\d:\d\d · Study Room$/, "HandleVault & Crisp Suite");
+  }
+  function tick() {
+    if (!T.running) return;
+    if (Date.now() >= T.endAt) {
+      beep();
+      if (T.phase === "focus") {
+        st.sessions += 1; saveState();
+        var s = settings(cur), long = st.sessions % s.every === 0, mins = long ? s.lng : s.brk;
+        T.phase = "break"; T.total = mins * 60000; T.endAt = Date.now() + T.total; T.running = true;
+      } else { T.phase = "idle"; T.running = false; T.remain = 0; }
+      renderQuota();
+    }
+    paintTimer();
+  }
+  setInterval(tick, 250);
+
+  function onStart() {
+    if (T.running) { T.remain = Math.max(0, T.endAt - Date.now()); T.running = false; paintTimer(); return; }
+    if (T.phase === "idle") {
+      if (!consume("start")) return;
+      var s = settings(cur); T.phase = "focus"; T.total = s.focus * 60000; T.endAt = Date.now() + T.total; T.running = true;
+    } else { T.endAt = Date.now() + T.remain; T.running = true; }
+    paintTimer();
+  }
+  function onReset() { T.phase = "idle"; T.running = false; T.remain = 0; paintTimer(); }
+
+  function checklistHTML(room, label) {
+    var d = roomData(room), rows = d.items.map(function (it, i) {
+      return '<li class="' + (it.done ? "done" : "") + '"><input type="checkbox" data-i="' + i + '" ' + (it.done ? "checked" : "") + ' aria-label="Done"><span>' + esc(it.t) + '</span><button type="button" class="sr-x" data-x="' + i + '" aria-label="Remove">×</button></li>';
+    }).join("");
+    return '<h3 style="font-size:1rem;margin-top:16px">' + esc(label) + '</h3><div class="sr-row"><input type="text" id="srItem" placeholder="Add an item and press Enter" aria-label="New item" style="flex:1;min-width:160px"><button type="button" class="sr-btn" id="srAdd">Add</button></div><ul class="sr-list" id="srList">' + (rows || '<li><span class="sr-muted">Nothing yet.</span></li>') + '</ul>';
+  }
+  function renderRoom(room) {
+    cur = room; var R = ROOMS[room], s = settings(room);
+    var el = $("srRoom"); el.setAttribute("data-mode", s.mode);
+    var presets = R.presets.map(function (p) { return '<button type="button" class="sr-btn" data-p="' + p[0] + "," + p[1] + '">' + p[0] + " / " + p[1] + " min</button>"; }).join("");
+    var d = roomData(room);
+    el.innerHTML =
+      '<h3>' + esc(R.name) + '</h3><p class="sr-muted">' + esc(R.blurb) + '</p>' +
+      '<div class="sr-phase" id="srPhase">Ready</div><div class="sr-time" id="srTime" role="timer">--:--</div>' +
+      '<div class="sr-row"><button type="button" class="sr-btn primary" id="srStart">Start focus</button><button type="button" class="sr-btn" id="srReset">Reset</button><span class="sr-muted">Sessions today: <strong id="srSessions">' + st.sessions + '</strong></span></div>' +
+      '<div class="sr-row">' + presets + '</div>' +
+      (R.list ? checklistHTML(room, R.list) : "") +
+      (R.notes ? '<h3 style="font-size:1rem;margin-top:16px">Study notes</h3><textarea id="srNotes" placeholder="Key points, formulas, questions to revisit" aria-label="Study notes">' + esc(d.notes || "") + '</textarea>' : "") +
+      (R.list || R.notes ? '<div class="sr-row"><button type="button" class="sr-btn" id="srSave">Save to this device</button><button type="button" class="sr-btn" id="srExport">Export as text</button><span class="sr-muted" id="srSaveMsg">Edits are kept while this tab is open. Save to keep them.</span></div>' : "") +
+      '<details><summary>Room settings</summary><div class="sr-grid" style="margin-top:10px">' +
+      '<div><label for="srFocus">Focus (min)</label><input type="number" id="srFocus" min="1" max="180" value="' + s.focus + '"></div>' +
+      '<div><label for="srBrk">Break (min)</label><input type="number" id="srBrk" min="1" max="60" value="' + s.brk + '"></div>' +
+      '<div><label for="srLng">Long break (min)</label><input type="number" id="srLng" min="1" max="90" value="' + s.lng + '"></div>' +
+      '<div><label for="srEvery">Long break every</label><input type="number" id="srEvery" min="2" max="8" value="' + s.every + '"></div>' +
+      '<div><label for="srMode">Display mode</label><select id="srMode"><option value="standard">Standard</option><option value="night">Low-glare (night)</option><option value="contrast">High contrast</option></select></div>' +
+      '<div><label for="srSound">Sound</label><select id="srSound"><option value="0">Off</option><option value="1">Beep at phase end</option></select></div>' +
+      '</div><div class="sr-row"><button type="button" class="sr-btn primary" id="srApply">Apply settings</button><span class="sr-muted" id="srSetMsg"></span></div></details>';
+    $("srMode").value = s.mode; $("srSound").value = s.sound ? "1" : "0";
+    document.querySelectorAll("#srNav .sr-btn").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.room === room)); });
+    bindRoom(room); paintTimer();
+  }
+  function bindRoom(room) {
+    $("srStart").addEventListener("click", onStart);
+    $("srReset").addEventListener("click", onReset);
+    document.querySelectorAll("[data-p]").forEach(function (b) { b.addEventListener("click", function () {
+      if (T.running) { $("srSetMsg") && ($("srSetMsg").textContent = ""); showNotice("Pause or reset the timer before changing presets."); return; }
+      var p = b.dataset.p.split(","), s = settings(room); s.focus = +p[0]; s.brk = +p[1]; saveSettings(room, s); renderRoom(room);
+    }); });
+    $("srApply").addEventListener("click", function () {
+      if (T.running) { showNotice("Pause or reset the timer before changing settings."); return; }
+      var s = settings(room), n = function (id, lo, hi, d) { var v = parseInt($(id).value, 10); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
+      s.focus = n("srFocus", 1, 180, s.focus); s.brk = n("srBrk", 1, 60, s.brk); s.lng = n("srLng", 1, 90, s.lng); s.every = n("srEvery", 2, 8, s.every);
+      s.mode = $("srMode").value; s.sound = $("srSound").value === "1"; saveSettings(room, s);
+      renderRoom(room); $("srSetMsg").textContent = "Saved.";
+    });
+    var R = ROOMS[room];
+    if (R.list) {
+      var add = function () { var v = $("srItem").value.trim(); if (!v) return; var d = roomData(room); d.items.push({ t: v.slice(0, 160), done: false }); draft(room, d); renderRoom(room); $("srItem").focus(); };
+      $("srAdd").addEventListener("click", add);
+      $("srItem").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } });
+      $("srList").addEventListener("click", function (e) {
+        var d = roomData(room);
+        if (e.target.dataset.x !== undefined) { d.items.splice(+e.target.dataset.x, 1); draft(room, d); renderRoom(room); }
+        else if (e.target.dataset.i !== undefined) { d.items[+e.target.dataset.i].done = e.target.checked; draft(room, d); renderRoom(room); }
+      });
+    }
+    if (R.notes) $("srNotes").addEventListener("input", function () { var d = roomData(room); d.notes = $("srNotes").value; draft(room, d); });
+    if ($("srSave")) {
+      $("srSave").addEventListener("click", function () {
+        if (!consume("save")) return;
+        var all = loadJSON(KEY_DATA, {}), d = roomData(room); all[room] = d; lsSet(KEY_DATA, JSON.stringify(all));
+        $("srSaveMsg").textContent = "Saved to this device.";
+      });
+      $("srExport").addEventListener("click", function () {
+        if (!consume("export")) return;
+        var d = roomData(room), lines = [ROOMS[room].name, "Date (Asia/Manila): " + new Date(localMs()).toISOString().slice(0, 10), ""];
+        if (R.list) { lines.push(R.list + ":"); d.items.forEach(function (it) { lines.push((it.done ? "[x] " : "[ ] ") + it.t); }); lines.push(""); }
+        if (R.notes) { lines.push("Notes:"); lines.push(d.notes || ""); }
+        var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain" }));
+        a.download = "study-" + room + ".txt"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        $("srSaveMsg").textContent = "Exported.";
+      });
+    }
+  }
+
+  // ---------- store, nav, status ----------
+  function renderNav() {
+    $("srNav").innerHTML = ORDER.map(function (r) { return '<button type="button" class="sr-btn" role="tab" data-room="' + r + '" aria-selected="false">' + esc(ROOMS[r].short) + '</button>'; }).join("");
+    document.querySelectorAll("#srNav .sr-btn").forEach(function (b) { b.addEventListener("click", function () {
+      if (T.running && b.dataset.room !== cur) { showNotice("Pause or reset the timer before switching rooms."); return; }
+      $("srNotice").hidden = true; T.phase = "idle"; T.remain = 0; renderRoom(b.dataset.room);
+    }); });
+  }
+  function renderStore() {
+    $("srStore").innerHTML = CFG.storeItems.map(function (it) {
+      return '<div class="sr-item"><span class="sr-tag">' + esc(it.tag) + '</span><b>' + esc(it.title) + '</b><p>' + esc(it.blurb) + '</p><a class="sr-btn" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer">View on Gumroad</a></div>';
+    }).join("");
+  }
+  function renderQuota() {
+    var m = isMember(), rows = "";
+    ["start", "save", "export"].forEach(function (a) {
+      var dots = ""; for (var i = 0; i < CFG.freeQuota[a]; i++) dots += '<i class="' + (i < left(a) ? "full" : "") + '"></i>';
+      rows += '<div class="sr-q"><span style="min-width:150px">' + { start: "Focus sessions", save: "Saves", export: "Exports" }[a] + '</span>' + (m ? '<strong>Unlimited</strong>' : dots + '<span>' + left(a) + " left today</span>") + '</div>';
+    });
+    $("srQuotaRows").innerHTML = rows;
+    $("srRefreshBtn").hidden = !m; $("srLeaveBtn").hidden = !m;
+    var plan = $("srPlanChip"); if (plan) { plan.textContent = m ? "Member: continuous access" : "Free plan"; plan.className = "sr-chip " + (m ? "ok" : "gold"); }
+    var cnt = $("srSessions"); if (cnt) cnt.textContent = st.sessions;
+  }
+  function renderChips() {
+    $("srChips").innerHTML = '<span class="sr-chip ok">Open 24/7</span><span class="sr-chip">Resets 00:00 ' + esc(CFG.timezone) + '</span><span class="sr-chip gold" id="srPlanChip">Free plan</span>';
+  }
+  function renderTerms() {
+    var M = CFG.membership, q = CFG.freeQuota;
+    $("srTerms").innerHTML =
+      "<li>Free: " + q.start + " focus sessions, " + q.save + " saves and " + q.export + " exports per day. Counters reset at 00:00 " + esc(CFG.timezone) + ". There is no site-wide lock; only the action that used its runs waits for the reset.</li>" +
+      "<li>Ko-fi membership: $" + M.minUsd + " minimum to $" + M.maxUsd + " maximum. Ko-fi's payment cap is $" + M.kofiCapUsd + (M.splitPayment ? ", so larger amounts are paid as split payments" : "") + ". All payments are final" + (M.refunds ? "" : " (no refunds)") + ".</li>" +
+      "<li>Members get continuous access and priority refresh.</li>" +
+      "<li>This is a digital utility only. It is not an investment or a co-op, and it pays no returns, shares or profits.</li>" +
+      "<li>Daily counters are sealed with SHA-256 and member codes are checked against a SHA-256 list that only the developer controls.</li>";
+    $("srJoin").href = CFG.kofiUrl;
+    $("srService").textContent = "Available 24/7. Stated capacity ceiling: " + (CFG.monthlyUniqueIpCeiling / 1e6).toFixed(2) + "M unique IPs per month.";
+  }
+  function renderWeekend() {
+    var real = isRealWeekend(), show = real || previewWeekend;
+    $("srWeekend").hidden = !show; $("srWeekdayNote").hidden = show;
+    if (show) {
+      $("srWeekendTitle").textContent = "Weekend vacation: Sesame is on duty";
+      $("srWeekendText").textContent = "The developer is on vacation Saturday–Sunday (" + CFG.timezone + "). Auto-filter mode handles messages while Sesame naps. The study rooms stay open 24/7.";
+      var ms = real ? msToWeekendFlip() : 2 * MS_DAY; $("srWeekendCd").textContent = (real ? "ends in " : "preview ") + (real ? fmtLong(ms) : "");
+    }
+  }
+  function tickClock() {
+    if (st.day !== dayKey()) { st = loadState(); renderQuota(); $("srNotice").hidden = true; }
+    $("srCountdown").textContent = fmtHMS(msToReset());
+    renderWeekend();
+  }
+
+  // ---------- member access ----------
+  $("srCodeBtn").addEventListener("click", function () {
+    var v = $("srCode").value.trim();
+    if (!v) { $("srCodeMsg").textContent = "Enter your member access code."; return; }
+    var h = sha256(v);
+    if (CFG.memberCodeHashes.indexOf(h) !== -1) { lsSet(KEY_MEM, h); $("srCode").value = ""; $("srCodeMsg").textContent = "Member access unlocked on this device. Thank you!"; $("srNotice").hidden = true; renderQuota(); }
+    else { $("srCodeMsg").textContent = "That code was not recognized. After joining on Ko-fi, ask the developer for your code."; }
+  });
+  $("srRefreshBtn").addEventListener("click", function () { st = loadState(); renderQuota(); $("srCodeMsg").textContent = "Refreshed at " + new Date().toLocaleTimeString() + "."; });
+  $("srLeaveBtn").addEventListener("click", function () { try { localStorage.removeItem(KEY_MEM); } catch (e) {} renderQuota(); $("srCodeMsg").textContent = "Code removed from this device."; });
+  $("srPreview").addEventListener("click", function () { previewWeekend = true; renderWeekend(); });
+
+  renderChips(); renderNav(); renderStore(); renderTerms(); renderQuota(); renderWeekend(); renderRoom("pomodoro");
+  tickClock(); setInterval(tickClock, 1000);
+})();
+</script>
