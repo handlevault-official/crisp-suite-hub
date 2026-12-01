@@ -1,5 +1,5 @@
 <style>
-/* ===== Study Room & Focus Timer (inside HandleVault) ===== */
+/* ===== Virtual Study Server & Front Study Store ===== */
 .sr { margin: 34px 0 10px; border: 1px solid var(--border); border-radius: 16px; padding: 18px; background: var(--panel); }
 .sr h2 { margin: 0 0 6px; }
 .sr h3 { margin: 18px 0 8px; font-size: 1rem; }
@@ -14,25 +14,14 @@
 .sr-btn:disabled { opacity: .55; cursor: default; }
 .sr-btn.primary { background: var(--pixel); border-color: var(--pixel); color: #041f26; }
 .sr-btn.gold { background: var(--suite); border-color: var(--suite); color: #111827; }
-.sr-btn.on { outline: 2px solid var(--eden); }
 .sr a.sr-btn:visited { color: var(--text); }
-.sr-rooms { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
-.sr-rooms .sr-btn[aria-selected="true"] { background: var(--suite); border-color: var(--suite); color: #111827; }
 .sr-store { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
 .sr-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: #0f1320; display: flex; flex-direction: column; gap: 6px; }
 .sr-item b { font-size: .95rem; }
 .sr-item p { margin: 0; color: var(--muted); font-size: .85rem; flex: 1; }
 .sr-tag { align-self: flex-start; font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: var(--pixel); border: 1px solid var(--pixel); border-radius: 999px; padding: 1px 8px; }
-.sr-room { margin-top: 14px; border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #0f1320; }
-.sr-room[data-mode="night"] { background: #0b0b0d; border-color: #24262b; color: #b9bcc3; }
-.sr-room[data-mode="night"] .sr-time { color: #c7c9cf; text-shadow: none; }
-.sr-room[data-mode="night"] .sr-btn, .sr-room[data-mode="night"] input, .sr-room[data-mode="night"] select, .sr-room[data-mode="night"] textarea { background: #131418; color: #b9bcc3; border-color: #2a2c33; }
-.sr-room[data-mode="night"] .sr-btn.primary { background: #3b3f49; border-color: #3b3f49; color: #dfe1e6; }
-.sr-room[data-mode="contrast"] { background: #000; border-color: #fff; color: #fff; }
-.sr-room[data-mode="contrast"] .sr-time { color: #fff; }
-.sr-room[data-mode="contrast"] .sr-btn, .sr-room[data-mode="contrast"] input, .sr-room[data-mode="contrast"] select, .sr-room[data-mode="contrast"] textarea { background: #000; color: #fff; border-color: #fff; }
-.sr-room[data-mode="contrast"] .sr-btn.primary { background: #fff; color: #000; }
-.sr-room h3 { margin-top: 0; font-size: 1.1rem; }
+.sr-server { margin-top: 16px; border: 1px solid var(--border); border-radius: 14px; padding: 16px; background: #0f1320; }
+.sr-server h3 { margin-top: 0; font-size: 1.1rem; }
 .sr-phase { font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .sr-time { font-size: 3.4rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--pixel); margin: 2px 0 10px; }
 .sr-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
@@ -67,10 +56,10 @@
 @media (prefers-reduced-motion: reduce) { .sv-breathe, .sv-z { animation: none; } .sv-z { opacity: .8; } }
 </style>
 
-<!-- ===== STUDY ROOM & FOCUS TIMER (inside HandleVault) ===== -->
+<!-- ===== VIRTUAL STUDY SERVER & FRONT STUDY STORE (inside HandleVault) ===== -->
 <section class="sr" id="study" aria-labelledby="sr-title">
-  <h2 id="sr-title">Study Room &amp; Focus Timer</h2>
-  <p class="sr-muted">A digital utility for focused study. Not an investment, not a co-op, and there are no returns, shares or profit-sharing.</p>
+  <h2 id="sr-title">Virtual Study Server</h2>
+  <p class="sr-muted">A single digital study utility and front store. Not an investment, not a co-op, and there are no returns, shares or profit-sharing.</p>
   <div class="sr-chips" id="srChips" aria-label="Status"></div>
 
   <div class="sr-weekend" id="srWeekend" hidden>
@@ -115,14 +104,56 @@
       <p style="margin:0"><span class="sr-chip ok">Auto-filter mode: ON</span> <span class="sr-chip gold">Weekend <span id="srWeekendCd">--</span></span></p>
     </div>
   </div>
-  <p class="sr-muted" id="srWeekdayNote" hidden>Every Saturday–Sunday (Asia/Manila) the developer is on vacation and auto-filter mode is on, with Sesame on duty. The study rooms stay open. <button type="button" class="sr-btn" id="srPreview" style="padding:3px 10px;font-size:.78rem">Preview weekend mode</button></p>
+  <p class="sr-muted" id="srWeekdayNote" hidden>Every Saturday–Sunday (Asia/Manila) the developer is on vacation and auto-filter mode is on, with Sesame on duty. The virtual study server stays open. <button type="button" class="sr-btn" id="srPreview" style="padding:3px 10px;font-size:.78rem">Preview weekend mode</button></p>
 
-  <h3>Front Study Room</h3>
-  <p class="sr-muted">Pick a room, or browse the mini store for study checklists, planners, exam prep sheets and focus guides.</p>
-  <div class="sr-rooms" id="srNav" role="tablist" aria-label="Study rooms"></div>
-  <div class="sr-store" id="srStore" aria-label="Mini store"></div>
+  <h3>Front Study Store</h3>
+  <p class="sr-muted">Browse practical study checklists, planners, exam prep sheets and focus guides right in front of the study server.</p>
+  <div class="sr-store" id="srStore" aria-label="Front study store"></div>
 
-  <div class="sr-room" id="srRoom" role="tabpanel" aria-live="off"></div>
+  <div class="sr-server" id="srServer">
+    <h3>Active Study Desk</h3>
+    <p class="sr-muted">One shared focus timer, checklist, and study scratchpad in a clean, distraction-free view.</p>
+    <div class="sr-phase" id="srPhase">Ready</div>
+    <div class="sr-time" id="srTime" role="timer">--:--</div>
+    <div class="sr-row">
+      <button type="button" class="sr-btn primary" id="srStart">Start focus</button>
+      <button type="button" class="sr-btn" id="srReset">Reset</button>
+      <span class="sr-muted">Sessions today: <strong id="srSessions">0</strong></span>
+    </div>
+    <div class="sr-row" id="srPresets"></div>
+
+    <h3 style="font-size:1rem;margin-top:16px">Tasks and topics</h3>
+    <div class="sr-row">
+      <input type="text" id="srItem" placeholder="Add a study task or topic and press Enter" aria-label="New item" style="flex:1;min-width:160px">
+      <button type="button" class="sr-btn" id="srAdd">Add</button>
+    </div>
+    <ul class="sr-list" id="srList"></ul>
+
+    <h3 style="font-size:1rem;margin-top:16px">Study notes</h3>
+    <textarea id="srNotes" placeholder="Key points, formulas, questions to revisit" aria-label="Study notes"></textarea>
+
+    <div class="sr-row">
+      <button type="button" class="sr-btn" id="srSave">Save to this device</button>
+      <button type="button" class="sr-btn" id="srExport">Export as text</button>
+      <span class="sr-muted" id="srSaveMsg">Edits stay while this tab is open. Save to keep them.</span>
+    </div>
+
+    <details>
+      <summary>Timer settings</summary>
+      <div class="sr-grid" style="margin-top:10px">
+        <div><label for="srFocus">Focus (min)</label><input type="number" id="srFocus" min="1" max="180" value="25"></div>
+        <div><label for="srBrk">Break (min)</label><input type="number" id="srBrk" min="1" max="60" value="5"></div>
+        <div><label for="srLng">Long break (min)</label><input type="number" id="srLng" min="1" max="90" value="15"></div>
+        <div><label for="srEvery">Long break every</label><input type="number" id="srEvery" min="2" max="8" value="4"></div>
+        <div><label for="srSound">Sound</label><select id="srSound"><option value="0">Off</option><option value="1">Beep at phase end</option></select></div>
+      </div>
+      <div class="sr-row">
+        <button type="button" class="sr-btn primary" id="srApply">Apply settings</button>
+        <span class="sr-muted" id="srSetMsg"></span>
+      </div>
+    </details>
+  </div>
+
   <div class="sr-notice" id="srNotice" role="status" hidden></div>
 
   <div class="sr-quota" id="srQuota">
@@ -148,10 +179,10 @@
   </div>
   <p class="sr-muted" id="srService" style="margin:12px 0 0"></p>
 </section>
-<!-- ===== end STUDY ROOM ===== -->
+<!-- ===== end VIRTUAL STUDY SERVER ===== -->
 
 <script>
-// ===== STUDY ROOM CONFIG (controlled by the developer) =====
+// ===== STUDY SERVER CONFIG (controlled by the developer) =====
 // Edit this block only. Everything below it reads from here.
 const STUDY_CONFIG = {
   timezone: "Asia/Manila",          // display label; Manila has no daylight saving, offset is fixed
@@ -166,12 +197,14 @@ const STUDY_CONFIG = {
   kofiUrl: "https://ko-fi.com/handlevaultofficial",
   gumroadUrl: "https://vaultkeeper117.gumroad.com",
   membership: { minUsd: 2, maxUsd: 199, kofiCapUsd: 100, splitPayment: true, refunds: false },
-  // Mini store: digital utility items only. Replace each href with the item's own Gumroad/Ko-fi link.
+  defaults: { focus: 25, brk: 5, lng: 15, every: 4, sound: false },
+  presets: [[25, 5], [45, 10], [50, 10]],
+  // Front study store: digital utility items only. Replace each href with the item's own Gumroad/Ko-fi link.
   storeItems: [
     { title: "Study checklist pack", tag: "DIGITAL", blurb: "Step-by-step checklists for planning a study week and reviewing before a test.", href: "https://vaultkeeper117.gumroad.com" },
     { title: "Exam prep sheets", tag: "PRINTABLE", blurb: "Printable review sheets: topics, key terms, and a countdown to exam day.", href: "https://vaultkeeper117.gumroad.com" },
     { title: "Digital study planner", tag: "DIGITAL", blurb: "Undated planner pages for classes, deadlines, and daily focus blocks.", href: "https://vaultkeeper117.gumroad.com" },
-    { title: "Focus guide", tag: "GUIDE", blurb: "A short guide to Pomodoro sprints, deep work blocks, and calm night sessions.", href: "https://vaultkeeper117.gumroad.com" }
+    { title: "Focus guide", tag: "GUIDE", blurb: "A short guide to focus sprints, deep work blocks, and calm study habits.", href: "https://vaultkeeper117.gumroad.com" }
   ]
 };
 </script>
@@ -234,7 +267,7 @@ const STUDY_CONFIG = {
   function fmtLong(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); s -= d * 86400; return (d ? d + "d " : "") + pad(Math.floor(s / 3600)) + "h " + pad(Math.floor(s % 3600 / 60)) + "m"; }
 
   // ---------- daily quota with SHA-256 seal (developer-controlled salt) ----------
-  var KEY_STATE = "hv_study_state_v1", KEY_DATA = "hv_study_data_v1", KEY_SET = "hv_study_settings_v1", KEY_MEM = "hv_study_member";
+  var KEY_STATE = "hv_study_server_state_v1", KEY_DATA = "hv_study_server_data_v1", KEY_SET = "hv_study_server_settings_v1", KEY_MEM = "hv_study_member";
   var ACTION_LABEL = { start: "focus session", save: "save", export: "export" };
   function seal(o) { return sha256(JSON.stringify([o.day, o.used.start, o.used.save, o.used.export, o.sessions, o.flag]) + CFG.integritySalt); }
   function freshState() { return { day: dayKey(), used: { start: 0, save: 0, export: 0 }, sessions: 0, flag: 0 }; }
@@ -250,7 +283,7 @@ const STUDY_CONFIG = {
     return o;
   }
   var st = loadState();
-  function saveState() { st.seal = seal(st); lsSet(KEY_STATE, JSON.stringify(st)); }
+  function saveState() { st.seal = seal(st); lsSet(KEY_STATE, JSON.stringify(o)); }
   function isMember() { var h = lsGet(KEY_MEM); return !!h && CFG.memberCodeHashes.indexOf(h) !== -1; }
   function left(a) { return Math.max(0, CFG.freeQuota[a] - st.used[a]); }
   function showNotice(html) { var n = $("srNotice"); n.innerHTML = html; n.hidden = false; }
@@ -265,30 +298,21 @@ const STUDY_CONFIG = {
     st.used[a] += 1; saveState(); renderQuota(); $("srNotice").hidden = true; return true;
   }
 
-  // ---------- rooms ----------
-  var ROOMS = {
-    pomodoro: { name: "Pomodoro / Sprint Room", short: "Pomodoro / Sprint", blurb: "Short focus sprints with quick breaks. Count your sessions as you go.", def: { focus: 25, brk: 5, lng: 15, every: 4, mode: "standard" }, presets: [[25, 5], [15, 3], [50, 10]], list: null, notes: false },
-    deep: { name: "Deep Work / Quiet Room", short: "Deep Work / Quiet", blurb: "Longer focus blocks for hard problems, with a goal checklist.", def: { focus: 50, brk: 10, lng: 20, every: 3, mode: "standard" }, presets: [[50, 10], [90, 15], [120, 20]], list: "Tasks and goals", notes: false },
-    exam: { name: "Review & Exam Prep Room", short: "Review & Exam Prep", blurb: "Work through your topic checklist and keep study notes beside the timer.", def: { focus: 40, brk: 10, lng: 20, every: 3, mode: "standard" }, presets: [[40, 10], [30, 5], [60, 10]], list: "Topics to review", notes: true },
-    night: { name: "Night Owl Room", short: "Night Owl", blurb: "A calm, low-glare view for late study sessions.", def: { focus: 30, brk: 5, lng: 15, every: 4, mode: "night" }, presets: [[30, 5], [45, 10], [20, 5]], list: "Tonight's goals", notes: false }
-  };
-  var ORDER = ["pomodoro", "deep", "exam", "night"];
-  var cur = "pomodoro";
-  var T = { phase: "idle", running: false, endAt: 0, remain: 0, total: 0, timerId: 0, ctx: null };
-
+  // ---------- single virtual study server ----------
+  var T = { phase: "idle", running: false, endAt: 0, remain: 0, total: 0, ctx: null };
   function loadJSON(k, d) { try { var r = lsGet(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
-  function settings(room) { var all = loadJSON(KEY_SET, {}); return Object.assign({}, ROOMS[room].def, { sound: false }, all[room] || {}); }
-  function saveSettings(room, s) { var all = loadJSON(KEY_SET, {}); all[room] = s; lsSet(KEY_SET, JSON.stringify(all)); }
-  function roomData(room) {
-    var d = ssGet("hv_study_draft_" + room);
+  function getSettings() { return Object.assign({}, CFG.defaults, loadJSON(KEY_SET, {})); }
+  function saveSettings(s) { lsSet(KEY_SET, JSON.stringify(s)); }
+  function getDeskData() {
+    var d = ssGet("hv_study_server_draft_v1");
     if (d) { try { return JSON.parse(d); } catch (e) {} }
-    var all = loadJSON(KEY_DATA, {}); return all[room] || { items: [], notes: "" };
+    return loadJSON(KEY_DATA, { items: [], notes: "" });
   }
-  function draft(room, data) { ssSet("hv_study_draft_" + room, JSON.stringify(data)); }
+  function saveDraft(d) { ssSet("hv_study_server_draft_v1", JSON.stringify(d)); }
 
   function beep() {
     try {
-      var s = settings(cur); if (!s.sound) return;
+      var s = getSettings(); if (!s.sound) return;
       T.ctx = T.ctx || new (window.AudioContext || window.webkitAudioContext)();
       var o = T.ctx.createOscillator(), g = T.ctx.createGain();
       o.frequency.value = 660; g.gain.value = 0.08; o.connect(g); g.connect(T.ctx.destination); o.start(); o.stop(T.ctx.currentTime + 0.35);
@@ -297,12 +321,12 @@ const STUDY_CONFIG = {
   function mmss(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
   function paintTimer() {
     var t = $("srTime"); if (!t) return;
-    var ms = T.running ? Math.max(0, T.endAt - Date.now()) : (T.phase === "idle" ? settings(cur).focus * 60000 : T.remain);
+    var ms = T.running ? Math.max(0, T.endAt - Date.now()) : (T.phase === "idle" ? getSettings().focus * 60000 : T.remain);
     t.textContent = mmss(ms);
     $("srPhase").textContent = T.phase === "idle" ? "Ready" : (T.phase === "focus" ? "Focus" : "Break") + (T.running ? "" : " (paused)");
-    var b = $("srStart"); b.textContent = T.running ? "Pause" : (T.phase === "idle" ? "Start focus" : "Resume");
-    var cnt = $("srSessions"); if (cnt) cnt.textContent = st.sessions;
-    document.title = T.running ? mmss(ms) + " · Study Room" : document.title.replace(/^\d\d:\d\d · Study Room$/, "HandleVault & Crisp Suite");
+    $("srStart").textContent = T.running ? "Pause" : (T.phase === "idle" ? "Start focus" : "Resume");
+    $("srSessions").textContent = st.sessions;
+    document.title = T.running ? mmss(ms) + " · Study Server" : document.title.replace(/^\d\d:\d\d · Study Server$/, "HandleVault & Crisp Suite");
   }
   function tick() {
     if (!T.running) return;
@@ -310,7 +334,7 @@ const STUDY_CONFIG = {
       beep();
       if (T.phase === "focus") {
         st.sessions += 1; saveState();
-        var s = settings(cur), long = st.sessions % s.every === 0, mins = long ? s.lng : s.brk;
+        var s = getSettings(), isLong = st.sessions % s.every === 0, mins = isLong ? s.lng : s.brk;
         T.phase = "break"; T.total = mins * 60000; T.endAt = Date.now() + T.total; T.running = true;
       } else { T.phase = "idle"; T.running = false; T.remain = 0; }
       renderQuota();
@@ -323,95 +347,84 @@ const STUDY_CONFIG = {
     if (T.running) { T.remain = Math.max(0, T.endAt - Date.now()); T.running = false; paintTimer(); return; }
     if (T.phase === "idle") {
       if (!consume("start")) return;
-      var s = settings(cur); T.phase = "focus"; T.total = s.focus * 60000; T.endAt = Date.now() + T.total; T.running = true;
+      var s = getSettings(); T.phase = "focus"; T.total = s.focus * 60000; T.endAt = Date.now() + T.total; T.running = true;
     } else { T.endAt = Date.now() + T.remain; T.running = true; }
     paintTimer();
   }
   function onReset() { T.phase = "idle"; T.running = false; T.remain = 0; paintTimer(); }
 
-  function checklistHTML(room, label) {
-    var d = roomData(room), rows = d.items.map(function (it, i) {
+  function renderList() {
+    var d = getDeskData();
+    $("srList").innerHTML = d.items.length ? d.items.map(function (it, i) {
       return '<li class="' + (it.done ? "done" : "") + '"><input type="checkbox" data-i="' + i + '" ' + (it.done ? "checked" : "") + ' aria-label="Done"><span>' + esc(it.t) + '</span><button type="button" class="sr-x" data-x="' + i + '" aria-label="Remove">×</button></li>';
+    }).join("") : '<li><span class="sr-muted">No tasks or topics added yet.</span></li>';
+  }
+  function syncFormInputs() {
+    var s = getSettings(), d = getDeskData();
+    $("srFocus").value = s.focus;
+    $("srBrk").value = s.brk;
+    $("srLng").value = s.lng;
+    $("srEvery").value = s.every;
+    $("srSound").value = s.sound ? "1" : "0";
+    $("srNotes").value = d.notes || "";
+  }
+  function renderPresets() {
+    $("srPresets").innerHTML = CFG.presets.map(function (p) {
+      return '<button type="button" class="sr-btn" data-p="' + p[0] + "," + p[1] + '">' + p[0] + " / " + p[1] + " min</button>";
     }).join("");
-    return '<h3 style="font-size:1rem;margin-top:16px">' + esc(label) + '</h3><div class="sr-row"><input type="text" id="srItem" placeholder="Add an item and press Enter" aria-label="New item" style="flex:1;min-width:160px"><button type="button" class="sr-btn" id="srAdd">Add</button></div><ul class="sr-list" id="srList">' + (rows || '<li><span class="sr-muted">Nothing yet.</span></li>') + '</ul>';
+    document.querySelectorAll("#srPresets [data-p]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (T.running) { showNotice("Pause or reset the timer before changing presets."); return; }
+        var p = b.dataset.p.split(","), s = getSettings();
+        s.focus = +p[0]; s.brk = +p[1]; saveSettings(s); syncFormInputs(); paintTimer();
+        $("srSetMsg").textContent = "Preset applied.";
+      });
+    });
   }
-  function renderRoom(room) {
-    cur = room; var R = ROOMS[room], s = settings(room);
-    var el = $("srRoom"); el.setAttribute("data-mode", s.mode);
-    var presets = R.presets.map(function (p) { return '<button type="button" class="sr-btn" data-p="' + p[0] + "," + p[1] + '">' + p[0] + " / " + p[1] + " min</button>"; }).join("");
-    var d = roomData(room);
-    el.innerHTML =
-      '<h3>' + esc(R.name) + '</h3><p class="sr-muted">' + esc(R.blurb) + '</p>' +
-      '<div class="sr-phase" id="srPhase">Ready</div><div class="sr-time" id="srTime" role="timer">--:--</div>' +
-      '<div class="sr-row"><button type="button" class="sr-btn primary" id="srStart">Start focus</button><button type="button" class="sr-btn" id="srReset">Reset</button><span class="sr-muted">Sessions today: <strong id="srSessions">' + st.sessions + '</strong></span></div>' +
-      '<div class="sr-row">' + presets + '</div>' +
-      (R.list ? checklistHTML(room, R.list) : "") +
-      (R.notes ? '<h3 style="font-size:1rem;margin-top:16px">Study notes</h3><textarea id="srNotes" placeholder="Key points, formulas, questions to revisit" aria-label="Study notes">' + esc(d.notes || "") + '</textarea>' : "") +
-      (R.list || R.notes ? '<div class="sr-row"><button type="button" class="sr-btn" id="srSave">Save to this device</button><button type="button" class="sr-btn" id="srExport">Export as text</button><span class="sr-muted" id="srSaveMsg">Edits are kept while this tab is open. Save to keep them.</span></div>' : "") +
-      '<details><summary>Room settings</summary><div class="sr-grid" style="margin-top:10px">' +
-      '<div><label for="srFocus">Focus (min)</label><input type="number" id="srFocus" min="1" max="180" value="' + s.focus + '"></div>' +
-      '<div><label for="srBrk">Break (min)</label><input type="number" id="srBrk" min="1" max="60" value="' + s.brk + '"></div>' +
-      '<div><label for="srLng">Long break (min)</label><input type="number" id="srLng" min="1" max="90" value="' + s.lng + '"></div>' +
-      '<div><label for="srEvery">Long break every</label><input type="number" id="srEvery" min="2" max="8" value="' + s.every + '"></div>' +
-      '<div><label for="srMode">Display mode</label><select id="srMode"><option value="standard">Standard</option><option value="night">Low-glare (night)</option><option value="contrast">High contrast</option></select></div>' +
-      '<div><label for="srSound">Sound</label><select id="srSound"><option value="0">Off</option><option value="1">Beep at phase end</option></select></div>' +
-      '</div><div class="sr-row"><button type="button" class="sr-btn primary" id="srApply">Apply settings</button><span class="sr-muted" id="srSetMsg"></span></div></details>';
-    $("srMode").value = s.mode; $("srSound").value = s.sound ? "1" : "0";
-    document.querySelectorAll("#srNav .sr-btn").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.room === room)); });
-    bindRoom(room); paintTimer();
-  }
-  function bindRoom(room) {
+  function bindServer() {
     $("srStart").addEventListener("click", onStart);
     $("srReset").addEventListener("click", onReset);
-    document.querySelectorAll("[data-p]").forEach(function (b) { b.addEventListener("click", function () {
-      if (T.running) { $("srSetMsg") && ($("srSetMsg").textContent = ""); showNotice("Pause or reset the timer before changing presets."); return; }
-      var p = b.dataset.p.split(","), s = settings(room); s.focus = +p[0]; s.brk = +p[1]; saveSettings(room, s); renderRoom(room);
-    }); });
     $("srApply").addEventListener("click", function () {
       if (T.running) { showNotice("Pause or reset the timer before changing settings."); return; }
-      var s = settings(room), n = function (id, lo, hi, d) { var v = parseInt($(id).value, 10); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
-      s.focus = n("srFocus", 1, 180, s.focus); s.brk = n("srBrk", 1, 60, s.brk); s.lng = n("srLng", 1, 90, s.lng); s.every = n("srEvery", 2, 8, s.every);
-      s.mode = $("srMode").value; s.sound = $("srSound").value === "1"; saveSettings(room, s);
-      renderRoom(room); $("srSetMsg").textContent = "Saved.";
+      var s = getSettings(), n = function (id, lo, hi, d) { var v = parseInt($(id).value, 10); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
+      s.focus = n("srFocus", 1, 180, s.focus);
+      s.brk = n("srBrk", 1, 60, s.brk);
+      s.lng = n("srLng", 1, 90, s.lng);
+      s.every = n("srEvery", 2, 8, s.every);
+      s.sound = $("srSound").value === "1";
+      saveSettings(s); syncFormInputs(); paintTimer();
+      $("srSetMsg").textContent = "Saved.";
     });
-    var R = ROOMS[room];
-    if (R.list) {
-      var add = function () { var v = $("srItem").value.trim(); if (!v) return; var d = roomData(room); d.items.push({ t: v.slice(0, 160), done: false }); draft(room, d); renderRoom(room); $("srItem").focus(); };
-      $("srAdd").addEventListener("click", add);
-      $("srItem").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } });
-      $("srList").addEventListener("click", function (e) {
-        var d = roomData(room);
-        if (e.target.dataset.x !== undefined) { d.items.splice(+e.target.dataset.x, 1); draft(room, d); renderRoom(room); }
-        else if (e.target.dataset.i !== undefined) { d.items[+e.target.dataset.i].done = e.target.checked; draft(room, d); renderRoom(room); }
-      });
-    }
-    if (R.notes) $("srNotes").addEventListener("input", function () { var d = roomData(room); d.notes = $("srNotes").value; draft(room, d); });
-    if ($("srSave")) {
-      $("srSave").addEventListener("click", function () {
-        if (!consume("save")) return;
-        var all = loadJSON(KEY_DATA, {}), d = roomData(room); all[room] = d; lsSet(KEY_DATA, JSON.stringify(all));
-        $("srSaveMsg").textContent = "Saved to this device.";
-      });
-      $("srExport").addEventListener("click", function () {
-        if (!consume("export")) return;
-        var d = roomData(room), lines = [ROOMS[room].name, "Date (Asia/Manila): " + new Date(localMs()).toISOString().slice(0, 10), ""];
-        if (R.list) { lines.push(R.list + ":"); d.items.forEach(function (it) { lines.push((it.done ? "[x] " : "[ ] ") + it.t); }); lines.push(""); }
-        if (R.notes) { lines.push("Notes:"); lines.push(d.notes || ""); }
-        var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain" }));
-        a.download = "study-" + room + ".txt"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        $("srSaveMsg").textContent = "Exported.";
-      });
-    }
+    var add = function () {
+      var v = $("srItem").value.trim(); if (!v) return;
+      var d = getDeskData(); d.items.push({ t: v.slice(0, 160), done: false });
+      saveDraft(d); $("srItem").value = ""; renderList(); $("srItem").focus();
+    };
+    $("srAdd").addEventListener("click", add);
+    $("srItem").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } });
+    $("srList").addEventListener("click", function (e) {
+      var d = getDeskData();
+      if (e.target.dataset.x !== undefined) { d.items.splice(+e.target.dataset.x, 1); saveDraft(d); renderList(); }
+      else if (e.target.dataset.i !== undefined) { d.items[+e.target.dataset.i].done = e.target.checked; saveDraft(d); renderList(); }
+    });
+    $("srNotes").addEventListener("input", function () { var d = getDeskData(); d.notes = $("srNotes").value; saveDraft(d); });
+    $("srSave").addEventListener("click", function () {
+      if (!consume("save")) return;
+      lsSet(KEY_DATA, JSON.stringify(getDeskData()));
+      $("srSaveMsg").textContent = "Saved to this device.";
+    });
+    $("srExport").addEventListener("click", function () {
+      if (!consume("export")) return;
+      var d = getDeskData(), lines = ["Virtual Study Server", "Date (Asia/Manila): " + new Date(localMs()).toISOString().slice(0, 10), "", "Tasks and topics:"];
+      d.items.forEach(function (it) { lines.push((it.done ? "[x] " : "[ ] ") + it.t); });
+      lines.push("", "Notes:", d.notes || "");
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain" }));
+      a.download = "study-server.txt"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      $("srSaveMsg").textContent = "Exported.";
+    });
   }
 
-  // ---------- store, nav, status ----------
-  function renderNav() {
-    $("srNav").innerHTML = ORDER.map(function (r) { return '<button type="button" class="sr-btn" role="tab" data-room="' + r + '" aria-selected="false">' + esc(ROOMS[r].short) + '</button>'; }).join("");
-    document.querySelectorAll("#srNav .sr-btn").forEach(function (b) { b.addEventListener("click", function () {
-      if (T.running && b.dataset.room !== cur) { showNotice("Pause or reset the timer before switching rooms."); return; }
-      $("srNotice").hidden = true; T.phase = "idle"; T.remain = 0; renderRoom(b.dataset.room);
-    }); });
-  }
+  // ---------- front store, status, quota ----------
   function renderStore() {
     $("srStore").innerHTML = CFG.storeItems.map(function (it) {
       return '<div class="sr-item"><span class="sr-tag">' + esc(it.tag) + '</span><b>' + esc(it.title) + '</b><p>' + esc(it.blurb) + '</p><a class="sr-btn" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer">View on Gumroad</a></div>';
@@ -426,7 +439,7 @@ const STUDY_CONFIG = {
     $("srQuotaRows").innerHTML = rows;
     $("srRefreshBtn").hidden = !m; $("srLeaveBtn").hidden = !m;
     var plan = $("srPlanChip"); if (plan) { plan.textContent = m ? "Member: continuous access" : "Free plan"; plan.className = "sr-chip " + (m ? "ok" : "gold"); }
-    var cnt = $("srSessions"); if (cnt) cnt.textContent = st.sessions;
+    $("srSessions").textContent = st.sessions;
   }
   function renderChips() {
     $("srChips").innerHTML = '<span class="sr-chip ok">Open 24/7</span><span class="sr-chip">Resets 00:00 ' + esc(CFG.timezone) + '</span><span class="sr-chip gold" id="srPlanChip">Free plan</span>';
@@ -447,7 +460,7 @@ const STUDY_CONFIG = {
     $("srWeekend").hidden = !show; $("srWeekdayNote").hidden = show;
     if (show) {
       $("srWeekendTitle").textContent = "Weekend vacation: Sesame is on duty";
-      $("srWeekendText").textContent = "The developer is on vacation Saturday–Sunday (" + CFG.timezone + "). Auto-filter mode handles messages while Sesame naps. The study rooms stay open 24/7.";
+      $("srWeekendText").textContent = "The developer is on vacation Saturday–Sunday (" + CFG.timezone + "). Auto-filter mode handles messages while Sesame naps. The virtual study server stays open 24/7.";
       var ms = real ? msToWeekendFlip() : 2 * MS_DAY; $("srWeekendCd").textContent = (real ? "ends in " : "preview ") + (real ? fmtLong(ms) : "");
     }
   }
@@ -469,7 +482,7 @@ const STUDY_CONFIG = {
   $("srLeaveBtn").addEventListener("click", function () { try { localStorage.removeItem(KEY_MEM); } catch (e) {} renderQuota(); $("srCodeMsg").textContent = "Code removed from this device."; });
   $("srPreview").addEventListener("click", function () { previewWeekend = true; renderWeekend(); });
 
-  renderChips(); renderNav(); renderStore(); renderTerms(); renderQuota(); renderWeekend(); renderRoom("pomodoro");
-  tickClock(); setInterval(tickClock, 1000);
+  renderChips(); renderStore(); renderPresets(); syncFormInputs(); renderList(); renderTerms(); renderQuota(); renderWeekend();
+  bindServer(); paintTimer(); tickClock(); setInterval(tickClock, 1000);
 })();
 </script>
