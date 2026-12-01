@@ -498,58 +498,33 @@
   </div>
 
   <div class="lobby-scene-readout" aria-live="polite">
+<section class="scene-box" id="hvInteractiveLobbyScene" aria-label="RPG lobby scene">
+  <img
+    src="./assets/handlevault-scene-en.png"
+    alt="HandleVault RPG lobby scene"
+    width="1280"
+    height="640"
+    data-fallback="scene-fallback"
+  />
+  <p class="img-fallback" id="scene-fallback">Image not available.</p>
+
+  <div class="lobby-overlay-bar" id="lobbyHiddenMenu" hidden>
+    <button type="button" class="lobby-spot-btn is-selected" data-lobby-spot="shelf">1. Store Shelf &amp; Bag</button>
+    <button type="button" class="lobby-spot-btn" data-lobby-spot="desk">2. Front Desk</button>
+    <button type="button" class="lobby-spot-btn" data-lobby-spot="rooms">3. Room Doors</button>
+    <button type="button" class="lobby-spot-btn" data-lobby-spot="sesame">4. Sesame's Corner</button>
+    <button type="button" class="lobby-spot-btn" id="lobbyHideBtn">Hide</button>
+  </div>
+
+  <div class="lobby-scene-readout" id="lobbyReadoutBox" hidden aria-live="polite">
     <p id="lobbySceneText"><strong>Lobby Shelf:</strong> Put items into your Bag and equip one before opening a room.</p>
     <a class="sr-btn primary" id="lobbySceneAction" href="#rpgFrontStore">Go to Store &amp; Bag ↓</a>
   </div>
+
+  <div class="lobby-overlay-bar">
+    <button type="button" class="lobby-spot-btn" id="lobbyOpenBtn">Lobby Spots</button>
+  </div>
 </section>
-
-<script>
-(function () {
-  "use strict";
-  var box = document.getElementById("hvInteractiveLobbyScene");
-  if (!box) return;
-
-  var btns = box.querySelectorAll("[data-lobby-spot]");
-  var textEl = document.getElementById("lobbySceneText");
-  var actionEl = document.getElementById("lobbySceneAction");
-
-  var spots = {
-    shelf: {
-      msg: "<strong>Lobby Shelf:</strong> Put items into your Bag and equip one before opening a room.",
-      label: "Go to Store & Bag ↓",
-      href: "#rpgFrontStore"
-    },
-    desk: {
-      msg: "<strong>Front Desk:</strong> Check free daily runs, 00:00 Asia/Manila reset, or Ko-fi member access ($2–$199).",
-      label: "Go to Front Desk ↓",
-      href: "#pkDesk"
-    },
-    rooms: {
-      msg: "<strong>Room Doors:</strong> Open a study room with your timer, checklist, notes, save, and export.",
-      label: "Pick & Open Room ↓",
-      href: "#pkDesk"
-    },
-    sesame: {
-      msg: "<strong>Sesame's Corner:</strong> Open 24/7; on Saturday–Sunday (Asia/Manila) developer rest & auto-filter mode runs with gray cat Sesame.",
-      label: "View Desk Status ↓",
-      href: "#study"
-    }
-  };
-
-  btns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var key = btn.dataset.lobbySpot;
-      var info = spots[key];
-      if (!info) return;
-      btns.forEach(function (b) { b.classList.toggle("is-selected", b === btn); });
-      textEl.innerHTML = info.msg;
-      actionEl.textContent = info.label;
-      actionEl.setAttribute("href", info.href);
-    });
-  });
-})();
-</script>
-    
 
     <!-- ===== 1. STORE SHOPPING + BAG -> 2. LOBBY FRONT DESK -> 3. ROOMS ===== -->
     <section class="sr" id="study" aria-labelledby="sr-title">
