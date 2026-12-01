@@ -45,7 +45,6 @@
     .intro h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }
     .intro p { margin: 0; color: var(--muted); }
 
-    /* ===== Store (night) with flickering OPEN sign ===== */
     .store {
       position: relative;
       border: 1px solid var(--border);
@@ -74,7 +73,6 @@
       box-shadow: 0 0 10px var(--neon), inset 0 0 10px var(--neon);
       animation: neon-flicker 4.2s infinite;
     }
-    /* Sign kumukurap-kurap, parang totoong neon na may sira */
     @keyframes neon-flicker {
       0%, 18%, 22%, 25%, 53%, 57%, 100% {
         opacity: 1;
@@ -152,7 +150,6 @@
     .btn.pixel:hover, .btn.pixel:focus-visible { background: var(--pixel); color: #041f26; }
     .btn.eden { border-color: var(--eden); color: var(--eden); }
     .btn.eden:hover, .btn.eden:focus-visible { background: var(--eden); color: #052e16; }
-
     .btn.gum { border-color: var(--gum); color: var(--gum); }
     .btn.gum:hover, .btn.gum:focus-visible { background: var(--gum); color: #2a0615; }
 
@@ -259,11 +256,13 @@
         <a class="btn pixel" href="https://handlevault-official.github.io/crisp-gate-invite/" target="_blank" rel="noopener noreferrer">crisp-gate-invite · Live Demo</a>
         <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
       </div>
-      
-    <h2 id="h-store">Ko-fi &amp; 404</h2>
+    </div>
+
+    <h2 id="h-store">Rewards, Ko-fi &amp; 404</h2>
     <nav class="links-grid" aria-labelledby="h-store">
+      <a class="btn pixel" href="./rewards.html">Rewards &amp; Perks</a>
       <a class="btn eden" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi — handlevaultofficial</a>
-      <a class="btn suite" href="https://handlevault-official.github.io/store-shield-bot/" target="_blank" rel="noopener noreferrer">404 · store-shield-bot</a>
+      <a class="btn suite" href="https://handlevault-official.github.io/store-shield-bot/" target="_blank" rel="noopener noreferrer">store-shield-bot · Q&amp;A</a>
       <button type="button" class="btn pixel" id="toggle-404" aria-expanded="false" aria-controls="panel-404">404 page preview</button>
     </nav>
 
@@ -293,7 +292,6 @@
       btn404.setAttribute("aria-expanded", String(isOpen));
     });
 
-    // Show a text fallback if an image file is missing from /assets
     document.querySelectorAll("img[data-fallback]").forEach((img) => {
       img.addEventListener("error", () => {
         img.style.display = "none";
