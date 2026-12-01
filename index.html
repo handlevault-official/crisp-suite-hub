@@ -185,6 +185,49 @@
       .open-sign { animation: none; }
     }
 
+    .lobby-overlay-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #0e1320;
+  border-top: 1px solid var(--border);
+}
+.lobby-spot-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid #38bdf8;
+  background: #142038;
+  color: #e0f2fe;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lobby-spot-btn:hover,
+.lobby-spot-btn.is-selected {
+  background: var(--pixel);
+  border-color: var(--pixel);
+  color: #041f26;
+}
+.lobby-scene-readout {
+  padding: 12px 14px;
+  background: #0b101b;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.lobby-scene-readout p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  flex: 1;
+  min-width: 220px;
+}
+    
     /* ===== Store Shopping + Bag -> Lobby Front Desk -> Rooms ===== */
     .sr { margin: 28px 0 10px; border: 2px solid var(--border); border-radius: 16px; padding: 18px; background: var(--panel); }
     .sr h2 { margin: 0 0 6px; }
