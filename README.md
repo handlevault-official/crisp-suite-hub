@@ -1,6 +1,6 @@
 # HandleVault × Crisp Suite
 
-![HandleVault 24/7 Night Store](./assets/handlevault-store-night.gif)
+![HandleVault 24/7 Night Store](./assets/handlevault-store-night.png)
 
 <p align="center">
   <svg width="100%" height="76" viewBox="0 0 920 76" role="img" aria-label="Flashing Neon Hub Announcement">
@@ -18,7 +18,7 @@
       <animate attributeName="opacity" values="1;0.45;1;0.6;1" dur="1.4s" repeatCount="indefinite" />
     </rect>
     <text x="460" y="31" text-anchor="middle" fill="#67e8f9" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="800" letter-spacing="1.2">
-      ✦ FLASHING NEON NOTICE · OPEN 24/7 DIGITAL UTILITY (NO INVESTMENT / NO CO-OP / NO SITE LOCK) ✦
+      ✦ OPEN 24/7 · DIGITAL UTILITY ONLY (NO INVESTMENT / NO CO-OP / NO SITE LOCK) ✦
       <animate attributeName="opacity" values="1;0.25;1;0.5;1" dur="1.3s" repeatCount="indefinite" />
     </text>
     <text x="460" y="55" text-anchor="middle" fill="#ffd58a" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">
@@ -28,11 +28,10 @@
   </svg>
 </p>
 
-
 ## Hub & Lobby Highlights
 - **Interactive Lobby & Sections:** Store Shelf & Bag (separate from Interactive Apps), Front Desk, Room Doors (timer, checklist, notes, save, export), and Sesame's Corner.
 - **Daily Free Quota & Reset:** 3 focus sessions, 3 saves, and 2 exports per day, resetting at `00:00 Asia/Manila` (`Reset due in...`) with no global site lock or ban screen.
 - **Ko-fi Membership:** `$2–$199` (`$100` Ko-fi cap with split payment when applicable; final / no refunds) for continuous access and priority refresh.
 - **Weekend Mode (Sesame):** Saturday–Sunday (`Asia/Manila`) developer vacation and auto-filter mode with gray cat Sesame.
 - **Capacity & Local Integrity:** 99.99M unique IPs/month stated capacity ceiling and local `SHA-256` integrity seal.
-  -
+- 
