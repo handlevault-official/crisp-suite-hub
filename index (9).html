@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clean">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HandleVault × Crisp Suite — Lobby, Study Room, Store &amp; Apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<!-- Google Tag Manager -->
+<script>
+  var GA_MEASUREMENT_ID = "G-MD145YHSEB";
+  var GTM_CONTAINER_ID = "GTM-NCH45NF3";
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer',GTM_CONTAINER_ID);
+</script>
+<!-- End Google Tag Manager -->
+
+<style>
+:root{
+  --page:#EFE6DC;
+  --chrome:#FFFFFF;
+  --chrome-ink:#3B2F2A;
+  --line:#E4D6C8;
+  --muted-chrome:#7D6A5F;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* Explicit Separate Theme Modes: Clean Light Theme vs. Sesame Dark Theme */
+:root[data-theme="dark"]{
+  --page:#17131E;
+  --chrome:#231D2E;
+  --chrome-ink:#F4ECFA;
+  --line:#3D3252;
+  --muted-chrome:#BFB2D4;
+  color-scheme:dark;
+}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--page);
+  color:var(--chrome-ink);
+  font-family:"DM Sans",system-ui,sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:14px 12px 72px;
+  transition:background .25s ease, color .25s ease;
+}
+main{width:100%;max-width:460px}
+
+/* Top Pill Navigation + Clean / Dark Theme Switcher */
+.top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+}
+.theme-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  background:var(--chrome);
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:4px;
+}
+.theme-toggle button{
+  border:0;
+  background:transparent;
+  color:var(--chrome-ink);
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+  padding:6px 11px;
+  border-radius:99px;
+  cursor:pointer;
+}
+.theme-toggle button[aria-pressed="true"]{
+  background:#3B2F2A;
+  color:#FBF5EE;
+}
+:root[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{
+  background:#FFE9A8;
+  color:#1E1729;
+}
+.stars-pill{
+  background:var(--chrome);
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:6px 12px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.nav{
+  display:flex;
+  gap:5px;
+  background:var(--chrome);
+  border:1px solid var(--line);
+  border-radius:99px;
+  padding:5px;
+  margin-bottom:12px;
+}
+.nav a{
+  flex:1;
+  text-align:center;
+  padding:9px 6px;
+  border-radius:99px;
+  font-size:13px;
+  font-weight:500;
+  text-decoration:none;
+  color:var(--chrome-ink);
+}
+.nav a[aria-current="page"]{
+  background:#3B2F2A;
+  color:#FBF5EE;
+}
+:root[data-theme="dark"] .nav a[aria-current="page"]{
+  background:#F4ECFA;
+  color:#1E1729;
+}
+
+/* Room Containers */
+.room{
+  display:none;
+  border-radius:28px;
+  padding:20px 18px 28px;
+  min-height:76vh;
+  background:var(--bg);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+.room.on{display:block}
+
+/* Clean Light Rooms */
+.lobby{--bg:#FBF5EE;--ink:#3B2F2A;--mut:#7D6A5F;--card:#FFFFFF;--soft:#F2E6DA;--acc:#3B2F2A}
+.study{--bg:#F3F6EF;--ink:#26332A;--mut:#5F6F63;--acc:#3F6B4B;--soft:#DCE8DC;--card:#FFFFFF}
+.store{--bg:#FFF7F4;--ink:#4A2A22;--mut:#8A6A60;--acc:#B24E37;--soft:#F8D9D0;--card:#FFFFFF}
+.apps-room{--bg:#F7F8F6;--ink:#1F2A22;--mut:#5C6B60;--acc:#2F5E3E;--soft:#E2ECE4;--card:#FFFFFF}
+
+/* Dedicated Sesame Dark Corner */
+.sesame-dark{
+  --bg:#1E1729;
+  --ink:#F4ECFA;
+  --mut:#C4B5D9;
+  --acc:#FFE9A8;
+  --soft:#2F2540;
+  --card:#281F37;
+}
+
+/* When Global Dark Mode is toggled on, adapt cards cleanly without clutter */
+:root[data-theme="dark"] .lobby{--bg:#211B18;--ink:#F4E9DF;--mut:#C5B4A6;--card:#2C2420;--soft:#3A302B;--acc:#E8A587}
+:root[data-theme="dark"] .study{--bg:#19211C;--ink:#E8F2EA;--mut:#A9BDB0;--card:#222D26;--soft:#2E3D34;--acc:#8FBF9A}
+:root[data-theme="dark"] .store{--bg:#241917;--ink:#F9EAE6;--mut:#C9ACA5;--card:#30211E;--soft:#422E2A;--acc:#F0957D}
+:root[data-theme="dark"] .apps-room{--bg:#181D1A;--ink:#EDF3EE;--mut:#A6B5AA;--card:#222924;--soft:#2E3831;--acc:#8FBF9A}
+
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0;letter-spacing:.2px}
+h1{font-size:34px;line-height:1.1}
+h2{font-size:29px;line-height:1.1}
+p{margin:0}
+.mut{color:var(--mut);font-size:14px}
+.small{font-size:12px}
+
+/* Lobby Hello & Companion TV Preview */
+.hello{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.bub{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:9px 12px;
+  font-size:13px;
+  line-height:1.35;
+  color:var(--ink);
+  flex:1;
+}
+.tv-mini{
+  margin:14px 0 18px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:10px;
+}
+.tv-mini img{
+  width:100%;
+  height:190px;
+  object-fit:contain;
+  border-radius:14px;
+  background:#161124;
+  display:block;
+}
+.tv-mini-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:8px;
+  font-size:12px;
+  color:var(--mut);
+}
+.mini-btn{
+  border:0;
+  background:var(--soft);
+  color:var(--ink);
+  font:inherit;
+  font-size:12px;
+  font-weight:500;
+  padding:5px 10px;
+  border-radius:99px;
+  cursor:pointer;
+}
+
+/* Arched Doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 14px}
+.door{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:4px;
+  min-height:195px;
+  padding:16px 14px;
+  border-radius:110px 110px 18px 18px;
+  text-decoration:none;
+}
+.door b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:23px;line-height:1.1}
+.door span{font-size:13px}
+.door svg{margin-bottom:6px}
+
+/* Sesame Night Card */
+.night{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#241B2E;
+  color:#F3ECFA;
+  border-radius:20px;
+  padding:14px;
+  text-decoration:none;
+  position:relative;
+  overflow:hidden;
+}
+.night small{display:block;color:#C9BBDD;font-size:12px}
+.night i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFE9A8}
+
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{
+  font-size:13px;
+  padding:7px 12px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  color:var(--ink);
+  text-decoration:none;
+  background:var(--card);
+}
+
+/* Study Room */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:14px}
+.top a{color:var(--acc);text-decoration:none;font-weight:500}
+.card{background:var(--card);border-radius:24px;padding:18px;text-align:center}
+.ring{
+  width:150px;height:150px;border-radius:50%;
+  margin:0 auto 14px;
+  display:grid;place-items:center;
+  background:conic-gradient(var(--acc) var(--p,0%),var(--soft) 0);
+}
+.ring div{
+  width:122px;height:122px;border-radius:50%;
+  background:var(--card);
+  display:grid;place-items:center;
+  font-family:"DM Serif Display",Georgia,serif;
+  font-size:38px;
+}
+.btn{
+  border:0;
+  background:var(--acc);
+  color:#fff;
+  font:inherit;
+  font-weight:500;
+  font-size:14px;
+  padding:11px 20px;
+  border-radius:99px;
+  cursor:pointer;
+}
+:root[data-theme="dark"] .btn{color:#18161A}
+.sesame-dark .btn{color:#1E1729}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.seg{display:flex;gap:6px;margin:16px 0 10px;flex-wrap:wrap}
+.seg button{
+  border:0;
+  font:inherit;
+  font-size:13px;
+  font-weight:500;
+  padding:8px 13px;
+  border-radius:99px;
+  background:var(--soft);
+  color:var(--ink);
+  cursor:pointer;
+}
+.seg button[aria-selected="true"]{background:var(--acc);color:#fff}
+:root[data-theme="dark"] .seg button[aria-selected="true"]{color:#18161A}
+
+.panel{background:var(--card);border-radius:18px;padding:14px;font-size:14px;min-height:110px}
+.panel label{display:flex;gap:10px;align-items:center;padding:6px 0}
+.panel input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.panel textarea,.panel input[type=text]{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:9px 11px;
+  font:inherit;
+  font-size:14px;
+  color:var(--ink);
+  background:transparent;
+  margin-top:6px;
+}
+.panel textarea{min-height:74px;resize:vertical}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.row .btn{flex:1;padding:10px 10px}
+.pace{display:inline-block;margin-top:12px;font-size:12px;background:var(--soft);color:var(--ink);padding:7px 12px;border-radius:99px}
+.tip{display:flex;gap:10px;align-items:center;margin-top:16px}
+
+/* Flashcard Box */
+.fc-card{
+  background:var(--soft);
+  border-radius:16px;
+  padding:16px;
+  min-height:92px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+  margin-bottom:10px;
+}
+
+/* Store & Barbie Closet Masonry */
+.filters{display:flex;gap:8px;overflow-x:auto;margin:14px 0}
+.filters button{
+  flex:none;border:0;font:inherit;font-size:13px;
+  padding:8px 14px;border-radius:99px;
+  background:var(--soft);color:var(--ink);cursor:pointer;
+}
+.filters button[aria-pressed="true"]{background:var(--acc);color:#fff}
+:root[data-theme="dark"] .filters button[aria-pressed="true"]{color:#18161A}
+
+.mason{columns:2;column-gap:12px}
+.tile{
+  break-inside:avoid;
+  border-radius:20px;
+  padding:12px;
+  margin-bottom:12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+}
+.tile b{font-size:15px;font-weight:500}
+.tile em{font-style:normal;font-size:12px;opacity:.85}
+.tile .get{
+  align-self:flex-start;
+  background:#fff;
+  color:#4A2A22;
+  border:0;
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+  padding:6px 14px;
+  border-radius:99px;
+  cursor:pointer;
+}
+.shape{border-radius:16px;background:rgba(255,255,255,.55);display:grid;place-items:center}
+
+.vip-box{
+  background:var(--card);
+  border:1px dashed var(--acc);
+  border-radius:18px;
+  padding:12px;
+  margin-bottom:14px;
+}
+
+/* Clean Apps List */
+.app-grid{display:grid;gap:10px;margin-top:12px}
+.app-item{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.app-item strong{display:block;font-size:15px;font-weight:500}
+.app-item span{font-size:12px;color:var(--mut)}
+.app-open{
+  text-decoration:none;
+  background:var(--soft);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+  padding:7px 12px;
+  border-radius:99px;
+  flex:none;
+}
+
+/* Sesame Dark Lounge Cards */
+.sesame-card{
+  background:var(--card);
+  border:1px solid #3D3252;
+  border-radius:20px;
+  padding:14px;
+  margin-top:12px;
+}
+
+.bag{
+  position:fixed;
+  right:16px;
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  background:#B24E37;
+  color:#fff;
+  border:0;
+  font:inherit;
+  font-weight:500;
+  font-size:14px;
+  padding:12px 18px;
+  border-radius:99px;
+  box-shadow:0 6px 18px rgba(80,30,20,.3);
+  display:none;
+  cursor:pointer;
+}
+body.in-store .bag{display:block}
+
+.toast{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  background:#26332A;
+  color:#fff;
+  font-size:14px;
+  padding:10px 16px;
+  border-radius:99px;
+  opacity:0;
+  transition:opacity .2s;
+  pointer-events:none;
+  z-index:20;
+}
+.toast.on{opacity:1}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #E8836B;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <!-- Separate Clean Theme vs. Dark Theme Toggle Bar -->
+  <div class="top-bar">
+    <div class="theme-toggle" role="group" aria-label="Theme switcher">
+      <button type="button" id="themeCleanBtn" aria-pressed="true">☀️ Clean Theme</button>
+      <button type="button" id="themeDarkBtn" aria-pressed="false">🌙 Dark Theme</button>
+    </div>
+    <span class="stars-pill" id="starsDisplay">⭐ 15 Stars</span>
+  </div>
+
+  <!-- Rounded Pill Room Navigation -->
+  <nav class="nav" aria-label="Rooms">
+    <a href="#lobby" data-v="lobby">Lobby</a>
+    <a href="#study" data-v="study">Study room</a>
+    <a href="#store" data-v="store">Store</a>
+    <a href="#apps" data-v="apps">Apps</a>
+    <a href="#sesame" data-v="sesame">Sesame</a>
+  </nav>
+
+  <!-- 1. LOBBY -->
+  <section class="room lobby on" id="v-lobby" aria-label="Lobby">
+    <div class="hello">
+      <svg width="52" height="52" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="29" r="20" fill="#fff" stroke="#EBD6C9" stroke-width="2"/><circle cx="20" cy="29" r="2.6" fill="#3B2F2A"/><circle cx="34" cy="29" r="2.6" fill="#3B2F2A"/><ellipse cx="15" cy="34" rx="4" ry="2.5" fill="#FFB59A"/><ellipse cx="39" cy="34" rx="4" ry="2.5" fill="#FFB59A"/><path d="M23 35q4 3 8 0" stroke="#3B2F2A" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 12l8 4-8 4zM29 16l-8 0M13 12v8" fill="#F4A07F"/><circle cx="14" cy="16" r="3" fill="#E8825A"/></svg>
+      <p class="bub" id="mochiBubble">Pick a door. I’ll hold your coffee while you review.</p>
+    </div>
+
+    <h1>Where to today?</h1>
+    <p class="mut" style="margin-top:6px">One door at a time. Clean focus, separate dark lounge.</p>
+
+    <!-- Mochi Companion TV Card -->
+    <div class="tv-mini">
+      <img id="lobbyGif" src="./assets/mochi-gif1-two-frame-app-filter-inspector.gif" alt="Mochi companion preview" onerror="this.style.display='none'">
+      <div class="tv-mini-bar">
+        <span id="gifCaption">CH-01 · Apps &amp; Study Hub</span>
+        <button type="button" class="mini-btn" id="switchGifBtn">Next clip ↻</button>
+      </div>
+    </div>
+
+    <div class="doors">
+      <a class="door" href="#study" style="background:#DCE8DC;color:#26402C">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>
+        <b>Study room</b>
+        <span>Timer, tasks, flashcards</span>
+      </a>
+      <a class="door" href="#store" style="background:#F8D9D0;color:#6E2F22">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+        <b>Store</b>
+        <span>Closet, decor &amp; bag</span>
+      </a>
+    </div>
+
+    <!-- Dedicated Dark Sesame Card -->
+    <a class="night" href="#sesame" id="openSesameDarkLink">
+      <i style="left:62%;top:14px"></i><i style="left:78%;top:30px"></i><i style="left:90%;top:12px"></i>
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="24" r="16" fill="#B9B9C6"/><path d="M14 23q3-3 6 0M24 23q3-3 6 0" stroke="#2A2233" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19 30q3 2 6 0" stroke="#2A2233" stroke-width="2" fill="none" stroke-linecap="round"/><text x="33" y="12" font-size="11" fill="#FFE9A8" font-family="DM Sans,sans-serif">z</text></svg>
+      <span>
+        <b style="font-weight:500">Sesame’s weekend corner</b>
+        <small>Special dark theme lives here &rarr;</small>
+      </span>
+    </a>
+
+    <div class="links">
+      <a class="pill" href="#apps">🧭 Clean Apps (12)</a>
+      <a class="pill" href="#sesame">📜 Front Desk &amp; Quota</a>
+    </div>
+  </section>
+
+  <!-- 2. STUDY ROOM (Clean Sage Theme) -->
+  <section class="room study" id="v-study" aria-label="Study room">
+    <div class="top">
+      <a href="#lobby">&larr; Lobby</a>
+      <span class="mut">Study room</span>
+      <a href="#store" style="color:var(--mut)">Store &rarr;</a>
+    </div>
+    <h2>Focus time</h2>
+    <p class="mut" style="margin:4px 0 14px">One thing on screen at a time.</p>
+
+    <div class="card">
+      <div class="ring" id="ring"><div id="clock">25:00</div></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="start" style="flex:0 0 auto">Start focus</button>
+        <button class="btn alt" id="resetTimerBtn" style="flex:0 0 auto">Reset</button>
+      </div>
+    </div>
+
+    <div class="seg" role="tablist">
+      <button role="tab" aria-selected="true" data-t="tasks">Tasks</button>
+      <button role="tab" aria-selected="false" data-t="notes">Notes</button>
+      <button role="tab" aria-selected="false" data-t="cards">Flashcards</button>
+      <button role="tab" aria-selected="false" data-t="scan">Scan Q&amp;A</button>
+    </div>
+
+    <div class="panel" id="p-tasks">
+      <div id="taskList"></div>
+      <div class="row">
+        <input type="text" id="newTaskInput" placeholder="Add study task…">
+        <button type="button" class="btn" id="addTaskBtn" style="flex:0 0 auto">Add</button>
+      </div>
+    </div>
+
+    <div class="panel" id="p-notes" hidden>
+      <textarea id="notesArea" aria-label="Room notes" placeholder="Type notes here. Save before your brain buffers."></textarea>
+    </div>
+
+    <div class="panel" id="p-cards" hidden>
+      <div class="fc-card" id="fcDisplay">
+        <strong id="fcText">00:00 Asia/Manila</strong>
+        <span class="mut small" id="fcSideLabel" style="margin-top:6px">Front · Tap Flip to see answer</span>
+      </div>
+      <div class="row">
+        <button type="button" class="btn alt" id="prevCardBtn">◀ Prev</button>
+        <button type="button" class="btn" id="flipCardBtn">Flip</button>
+        <button type="button" class="btn alt" id="masterCardBtn">⭐ Pass (+5)</button>
+        <button type="button" class="btn alt" id="nextCardBtn">Next ▶</button>
+      </div>
+      <div class="row">
+        <button type="button" class="mini-btn" id="exportDeckBtn">Export JSON</button>
+        <button type="button" class="mini-btn" id="importDeckBtn">Import JSON</button>
+        <input type="file" id="importDeckFile" accept=".json,application/json" hidden>
+      </div>
+    </div>
+
+    <div class="panel" id="p-scan" hidden>
+      <p class="mut small">Paste Q&amp;A (format: <code>Q: ...</code> at <code>A: ...</code>) para i-save agad sa Flashcards:</p>
+      <textarea id="qaScanInput" placeholder="Q: Ano ang capital ng Pilipinas?&#10;A: Manila"></textarea>
+      <button type="button" class="btn" id="saveQaBtn" style="margin-top:8px;width:100%">Save Q&amp;A to Flashcards</button>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="save">Save</button>
+      <button class="btn alt" id="exp">Export</button>
+    </div>
+    <span class="pace" id="quotaBadge">3 focus · 3 save · 2 export · resets 00:00 Asia/Manila</span>
+
+    <div class="tip">
+      <svg width="38" height="38" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="29" r="20" fill="#fff" stroke="#CFE0D2" stroke-width="2"/><circle cx="20" cy="29" r="2.6" fill="#26332A"/><circle cx="34" cy="29" r="2.6" fill="#26332A"/><path d="M23 35q4 3 8 0" stroke="#26332A" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 12l8 4-8 4z" fill="#F4A07F"/></svg>
+      <p class="mut">Mochi: Hit Save first. Panic never.</p>
+    </div>
+  </section>
+
+  <!-- 3. STORE & BARBIE CLOSET (Warm Peach/Cream Theme) -->
+  <section class="room store" id="v-store" aria-label="Store">
+    <div class="top">
+      <a href="#lobby">&larr; Lobby</a>
+      <span class="mut">Store &amp; Closet</span>
+      <a href="#study" style="color:var(--mut)">Study &rarr;</a>
+    </div>
+    <h2>Little things for your space</h2>
+    <p class="mut" style="margin-top:4px">Free props, Study-Star rewards, at VIP Closet sets—diretso rito sa HTML.</p>
+
+    <div class="filters" role="group" aria-label="Filter">
+      <button aria-pressed="true" data-cat="all">All</button>
+      <button aria-pressed="false" data-cat="decor">Decor</button>
+      <button aria-pressed="false" data-cat="closet">Paid Closet</button>
+      <button aria-pressed="false" data-cat="study">Study</button>
+    </div>
+
+    <div class="vip-box">
+      <strong style="font-size:13px">💎 VIP Paid Closet Pass</strong>
+      <p class="mut small" style="margin-top:2px">Enter code (demo: <code>VIP-CLOSET-2026</code>) para ma-unlock ang Barbie &amp; Sakura sets.</p>
+      <div class="row" style="margin-top:6px">
+        <input type="text" id="vipCodeInput" placeholder="VIP-CLOSET-2026" style="margin-top:0">
+        <button type="button" class="btn" id="unlockVipBtn" style="flex:0 0 auto">Unlock</button>
+      </div>
+    </div>
+
+    <div class="mason" id="storeMason"></div>
+    <button class="bag" type="button" id="bagBtn">Bag · 0</button>
+  </section>
+
+  <!-- 4. CLEAN APPS ROOM (Crisp White/Sage — Separated from Dark Theme) -->
+  <section class="room apps-room" id="v-apps" aria-label="Interactive Apps">
+    <div class="top">
+      <a href="#lobby">&larr; Lobby</a>
+      <span class="mut">Clean Apps</span>
+      <a href="#sesame" style="color:var(--mut)">Sesame &rarr;</a>
+    </div>
+    <h2>Interactive Apps</h2>
+    <p class="mut" style="margin-top:4px">Malinis at hiwalay sa dark theme para hindi magulo tingnan.</p>
+
+    <div class="filters" role="group" aria-label="App Filter">
+      <button aria-pressed="true" data-appf="all">All (12)</button>
+      <button aria-pressed="false" data-appf="crisp">Crisp Suite</button>
+      <button aria-pressed="false" data-appf="pixel">Crisp Pixel</button>
+      <button aria-pressed="false" data-appf="garden">Garden of Eden</button>
+    </div>
+
+    <div class="app-grid" id="cleanAppGrid"></div>
+  </section>
+
+  <!-- 5. SESAME'S SPECIAL DARK LOUNGE -->
+  <section class="room sesame-dark" id="v-sesame" aria-label="Sesame Dark Corner">
+    <div class="top">
+      <a href="#lobby">&larr; Lobby</a>
+      <span class="mut">Sesame’s Dark Lounge</span>
+      <a href="#apps" style="color:var(--mut)">Clean Apps &rarr;</a>
+    </div>
+    <h2>Sesame’s night corner</h2>
+    <p class="mut" style="margin-top:4px">Special dark vibe para kay Sesame, weekend companion, at front desk rules.</p>
+
+    <div class="sesame-card">
+      <div style="display:flex;align-items:center;gap:12px">
+        <svg width="46" height="46" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="24" r="16" fill="#B9B9C6"/><path d="M14 23q3-3 6 0M24 23q3-3 6 0" stroke="#2A2233" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19 30q3 2 6 0" stroke="#2A2233" stroke-width="2" fill="none" stroke-linecap="round"/><text x="33" y="12" font-size="11" fill="#FFE9A8" font-family="DM Sans,sans-serif">z</text></svg>
+        <div>
+          <strong style="font-weight:500">Weekend &amp; Night Mode</strong>
+          <p class="mut small" id="manilaClockText" style="margin-top:2px">Checking Asia/Manila time…</p>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn" id="activateDarkGlobalBtn">🌙 Keep Dark Theme Everywhere</button>
+        <button type="button" class="btn alt" id="restoreCleanGlobalBtn">☀️ Return to Clean Theme</button>
+      </div>
+    </div>
+
+    <div class="sesame-card">
+      <strong style="font-weight:500">📜 Front Desk &amp; Ko-fi Access</strong>
+      <p class="mut small" style="margin-top:4px">Free daily allowance: 3 focus sessions, 3 saves, and 2 exports. Resets at 00:00 Asia/Manila with no global site lock.</p>
+      <div class="row">
+        <a class="pill" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">☕ Ko-fi Supporter</a>
+        <span class="pill" id="resetTimerPill">Reset in --:--:--</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const KEY = "hvEditorialCleanDarkV1";
+
+  const defaultData = {
+    theme: "clean",
+    stars: 15,
+    vip: false,
+    bag: ["lamp", "notebook"],
+    tasks: [
+      {text: "Draft the post", done: false},
+      {text: "Review 5 flashcards", done: false},
+      {text: "Stretch break", done: false}
+    ],
+    notes: "",
+    cards: [
+      {front: "00:00 Asia/Manila", back: "Daily reset time ng free focus, save, at export quota."},
+      {front: "Mochi vs. Sesame", back: "Mochi sa clean daytime lobby; Sesame sa dark weekend night lounge."},
+      {front: "Pomodoro", back: "25 minutes focused study, 5 minutes rest."}
+    ]
+  };
+
+  let state;
+  try { state = {...defaultData, ...JSON.parse(localStorage.getItem(KEY) || "{}")}; }
+  catch { state = {...defaultData}; }
+
+  function saveState() {
+    localStorage.setItem(KEY, JSON.stringify(state));
+    $("#starsDisplay").textContent = `⭐ ${state.stars} Stars`;
+    $("#bagBtn").textContent = `Bag · ${state.bag.length}`;
+  }
+
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    setTimeout(() => t.classList.remove("on"), 1500);
+  }
+
+  /* Theme Separation: Clean Theme vs. Dark Theme */
+  function applyTheme(mode) {
+    state.theme = mode === "dark" ? "dark" : "clean";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    $("#themeCleanBtn").setAttribute("aria-pressed", state.theme === "clean");
+    $("#themeDarkBtn").setAttribute("aria-pressed", state.theme === "dark");
+    saveState();
+  }
+
+  $("#themeCleanBtn").addEventListener("click", () => {
+    applyTheme("clean");
+    toast("Clean Theme active");
+  });
+  $("#themeDarkBtn").addEventListener("click", () => {
+    applyTheme("dark");
+    toast("Dark Theme active");
+  });
+  $("#activateDarkGlobalBtn").addEventListener("click", () => {
+    applyTheme("dark");
+    toast("Dark Theme set across hub");
+  });
+  $("#restoreCleanGlobalBtn").addEventListener("click", () => {
+    applyTheme("clean");
+    toast("Clean Theme restored");
+  });
+
+  /* Navigation Router */
+  const VIEWS = ["lobby", "study", "store", "apps", "sesame"];
+  function route() {
+    let h = (location.hash || "").slice(1);
+    if (!VIEWS.includes(h)) h = "lobby";
+    VIEWS.forEach(k => $("#v-" + k).classList.toggle("on", k === h));
+    $$(".nav a").forEach(a => {
+      if (a.dataset.v === h) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    document.body.classList.toggle("in-store", h === "store");
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  /* Mochi GIF Switcher in Lobby */
+  const gifs = [
+    {src: "./assets/mochi-gif1-two-frame-app-filter-inspector.gif", cap: "CH-01 · Apps & Study Hub"},
+    {src: "./assets/mochi-gif2-two-frame-room-save-quota.gif", cap: "CH-02 · Focus Timer & Reset"}
+  ];
+  let gIdx = 0;
+  $("#switchGifBtn").addEventListener("click", () => {
+    gIdx = (gIdx + 1) % gifs.length;
+    const img = $("#lobbyGif");
+    img.style.display = "block";
+    img.src = gifs[gIdx].src;
+    $("#gifCaption").textContent = gifs[gIdx].cap;
+  });
+
+  /* Study Room Timer */
+  let tm = null, left = 1500;
+  function drawClock() {
+    $("#clock").textContent = Math.floor(left / 60) + ":" + ("0" + (left % 60)).slice(-2);
+    $("#ring").style.setProperty("--p", ((1500 - left) / 1500 * 100) + "%");
+  }
+  $("#start").addEventListener("click", function() {
+    if (tm) {
+      clearInterval(tm);
+      tm = null;
+      this.textContent = "Start focus";
+      return;
+    }
+    this.textContent = "Pause";
+    tm = setInterval(() => {
+      left = Math.max(0, left - 1);
+      drawClock();
+      if (left === 0) {
+        clearInterval(tm);
+        tm = null;
+        this.textContent = "Start focus";
+        state.stars += 10;
+        saveState();
+        toast("Focus complete! +10 Stars");
+      }
+    }, 1000);
+  });
+  $("#resetTimerBtn").addEventListener("click", () => {
+    if (tm) { clearInterval(tm); tm = null; }
+    left = 1500;
+    $("#start").textContent = "Start focus";
+    drawClock();
+  });
+
+  /* Study Sub-tabs */
+  $$(".seg button").forEach(b => b.addEventListener("click", () => {
+    $$(".seg button").forEach(x => x.setAttribute("aria-selected", x === b));
+    ["tasks", "notes", "cards", "scan"].forEach(k => {
+      $("#p-" + k).hidden = (k !== b.dataset.t);
+    });
+  }));
+
+  /* Tasks & Notes */
+  function renderTasks() {
+    $("#taskList").innerHTML = state.tasks.map((t, i) => `
+      <label><input type="checkbox" data-ti="${i}" ${t.done ? "checked" : ""}> <span>${t.text}</span></label>
+    `).join("");
+    $$("[data-ti]").forEach(cb => cb.addEventListener("change", () => {
+      state.tasks[Number(cb.dataset.ti)].done = cb.checked;
+      saveState();
+    }));
+  }
+  $("#addTaskBtn").addEventListener("click", () => {
+    const val = $("#newTaskInput").value.trim();
+    if (!val) return;
+    state.tasks.push({text: val, done: false});
+    $("#newTaskInput").value = "";
+    saveState();
+    renderTasks();
+  });
+  $("#notesArea").value = state.notes || "";
+  $("#notesArea").addEventListener("input", () => { state.notes = $("#notesArea").value; });
+
+  /* Flashcards & Q&A Scan */
+  let cIdx = 0, flipped = false;
+  function renderCard() {
+    if (!state.cards.length) {
+      $("#fcText").textContent = "No cards yet";
+      $("#fcSideLabel").textContent = "Add via Scan Q&A tab";
+      return;
+    }
+    if (cIdx >= state.cards.length) cIdx = 0;
+    const c = state.cards[cIdx];
+    $("#fcText").textContent = flipped ? c.back : c.front;
+    $("#fcSideLabel").textContent = `${flipped ? "Back (Answer)" : "Front (Question)"} · ${cIdx + 1}/${state.cards.length}`;
+  }
+  $("#flipCardBtn").addEventListener("click", () => { flipped = !flipped; renderCard(); });
+  $("#prevCardBtn").addEventListener("click", () => { cIdx = (cIdx - 1 + state.cards.length) % state.cards.length; flipped = false; renderCard(); });
+  $("#nextCardBtn").addEventListener("click", () => { cIdx = (cIdx + 1) % state.cards.length; flipped = false; renderCard(); });
+  $("#masterCardBtn").addEventListener("click", () => {
+    state.stars += 5;
+    saveState();
+    toast("+5 Study Stars earned!");
+  });
+
+  $("#saveQaBtn").addEventListener("click", () => {
+    const raw = $("#qaScanInput").value.trim();
+    if (!raw) return;
+    const blocks = raw.split(/
+\s*
++/);
+    let added = 0;
+    blocks.forEach(b => {
+      const lines = b.split("
+").map(l => l.trim()).filter(Boolean);
+      if (lines.length >= 2) {
+        const q = lines[0].replace(/^q\s*[:.-]\s*/i, "");
+        const a = lines.slice(1).join(" ").replace(/^a\s*[:.-]\s*/i, "");
+        state.cards.push({front: q, back: a});
+        added++;
+      }
+    });
+    if (added) {
+      $("#qaScanInput").value = "";
+      cIdx = state.cards.length - added;
+      flipped = false;
+      saveState();
+      renderCard();
+      toast(`Saved ${added} Q&A cards`);
+    } else {
+      toast("Use Q: and A: lines");
+    }
+  });
+
+  $("#exportDeckBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({flashcards: state.cards}, null, 2)], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "handlevault-flashcards.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("Deck exported");
+  });
+  $("#importDeckBtn").addEventListener("click", () => $("#importDeckFile").click());
+  $("#importDeckFile").addEventListener("change", async e => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      const parsed = JSON.parse(await f.text());
+      const arr = Array.isArray(parsed) ? parsed : (parsed.flashcards || []);
+      const valid = arr.filter(x => x && x.front && x.back).map(x => ({front: String(x.front), back: String(x.back)}));
+      if (valid.length) {
+        state.cards.push(...valid);
+        saveState();
+        renderCard();
+        toast(`Imported ${valid.length} cards`);
+      }
+    } catch { toast("Invalid JSON file"); }
+    e.target.value = "";
+  });
+
+  $("#save").addEventListener("click", () => { saveState(); toast("Saved"); });
+  $("#exp").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({notes: state.notes, tasks: state.tasks}, null, 2)], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "study-room-export.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("Exported");
+  });
+
+  /* Store & Barbie Closet Masonry */
+  const STORE_ITEMS = [
+    {id: "lamp", name: "Cozy lamp", cat: "decor", bg: "#F8D9D0", ink: "#6E2F22", h: 112, tag: "Free"},
+    {id: "barbie-closet", name: "🎀 Barbie Dream Closet", cat: "closet", bg: "#FAD4E6", ink: "#5E1D3B", h: 128, tag: "VIP Paid"},
+    {id: "rug", name: "Peach rug", cat: "decor", bg: "#FDE8C8", ink: "#6B4A12", h: 74, tag: "Free"},
+    {id: "sakura-closet", name: "🌸 Sakura Night Set", cat: "closet", bg: "#E8E0F3", ink: "#43336B", h: 124, tag: "VIP Paid"},
+    {id: "notebook", name: "Matcha notebook", cat: "study", bg: "#DCE8DC", ink: "#26402C", h: 86, tag: "Free"},
+    {id: "mochi-plush", name: "Mochi plush", cat: "decor", bg: "#FDE8C8", ink: "#6B4A12", h: 104, tag: "15 Stars"}
+  ];
+
+  let storeFilter = "all";
+  function renderStore() {
+    const items = STORE_ITEMS.filter(x => storeFilter === "all" || x.cat === storeFilter);
+    $("#storeMason").innerHTML = items.map(it => {
+      const owned = state.bag.includes(it.id);
+      const isPaidLocked = it.tag === "VIP Paid" && !state.vip && !owned;
+      return `
+        <div class="tile" style="background:${it.bg};color:${it.ink}">
+          <div class="shape" style="height:${it.h}px"><em>${it.tag}</em></div>
+          <b>${it.name}</b>
+          <button type="button" class="get" data-item="${it.id}">
+            ${owned ? "In Bag ✓" : (isPaidLocked ? "Unlock VIP" : "Get")}
+          </button>
+        </div>
+      `;
+    }).join("");
+
+    $$("[data-item]").forEach(btn => btn.addEventListener("click", () => {
+      const id = btn.dataset.item;
+      const it = STORE_ITEMS.find(x => x.id === id);
+      if (!it) return;
+      if (state.bag.includes(id)) {
+        toast("Already in your bag");
+        return;
+      }
+      if (it.tag === "VIP Paid" && !state.vip) {
+        $("#vipCodeInput").focus();
+        toast("Enter VIP-CLOSET-2026 above");
+        return;
+      }
+      if (it.tag === "15 Stars") {
+        if (state.stars < 15) {
+          toast("Need 15 Study Stars");
+          return;
+        }
+        state.stars -= 15;
+      }
+      state.bag.push(id);
+      saveState();
+      renderStore();
+      toast(`Added ${it.name} to bag`);
+    }));
+  }
+
+  $$(".filters [data-cat]").forEach(b => b.addEventListener("click", () => {
+    $$(".filters [data-cat]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    storeFilter = b.dataset.cat;
+    renderStore();
+  }));
+
+  $("#unlockVipBtn").addEventListener("click", () => {
+    const code = $("#vipCodeInput").value.trim().toUpperCase();
+    if (["VIP-CLOSET-2026", "BARBIE-ROOM", "SESAME-VIP"].includes(code)) {
+      state.vip = true;
+      $("#vipCodeInput").value = "";
+      saveState();
+      renderStore();
+      toast("VIP Paid Closets unlocked!");
+    } else {
+      toast("Try code: VIP-CLOSET-2026");
+    }
+  });
+  $("#bagBtn").addEventListener("click", () => toast(`Bag has ${state.bag.length} items`));
+
+  /* Clean Apps Room */
+  const APPS = [
+    {name: "Arawan Petsa Peligro", group: "crisp", url: "https://arawan-petsa-peligro.vercel.app"},
+    {name: "Daily Reset Planner", group: "crisp", url: "https://planners-daily-reset-planner.vercel.app"},
+    {name: "Kuryente Check", group: "pixel", url: "https://kuryente-check-zeta.vercel.app"},
+    {name: "Garden of Eden Notebook", group: "garden", url: "https://garden-of-eden-notebook.vercel.app"},
+    {name: "Delusional Invite Studio", group: "pixel", url: "https://delusional-invite-studio.vercel.app"},
+    {name: "Reimagined Couscous", group: "pixel", url: "https://reimagined-couscous-gold.vercel.app"},
+    {name: "crisp-mission-gate", group: "crisp", url: "https://handlevault-official.github.io/crisp-mission-gate/"},
+    {name: "crisp-proposal-gate", group: "crisp", url: "https://handlevault-official.github.io/crisp-proposal-gate/"},
+    {name: "crisp-launch-gate", group: "crisp", url: "https://handlevault-official.github.io/crisp-launch-gate/"},
+    {name: "crisp-milestone-gate", group: "crisp", url: "https://handlevault-official.github.io/crisp-milestone-gate/"},
+    {name: "crisp-master-gate", group: "garden", url: "https://handlevault-official.github.io/crisp-master-gate/"},
+    {name: "crisp-gate-invite", group: "pixel", url: "https://handlevault-official.github.io/crisp-gate-invite/"}
+  ];
+  let appFilter = "all";
+  function renderApps() {
+    const list = APPS.filter(a => appFilter === "all" || a.group === appFilter);
+    $("#cleanAppGrid").innerHTML = list.map(a => `
+      <div class="app-item">
+        <div>
+          <strong>${a.name}</strong>
+          <span>${a.group.toUpperCase()}</span>
+        </div>
+        <a class="app-open" href="${a.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+      </div>
+    `).join("");
+  }
+  $$(".filters [data-appf]").forEach(b => b.addEventListener("click", () => {
+    $$(".filters [data-appf]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    appFilter = b.dataset.appf;
+    renderApps();
+  }));
+
+  /* Manila Clock & Reset Countdown */
+  function tickManila() {
+    const now = new Date();
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+    }).formatToParts(now).map(p => [p.type, p.value]));
+    const mNow = new Date(`${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}+08:00`);
+    const next = new Date(`${parts.year}-${parts.month}-${parts.day}T00:00:00+08:00`);
+    next.setDate(next.getDate() + 1);
+    const sec = Math.max(0, Math.floor((next - mNow) / 1000));
+    const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    $("#resetTimerPill").textContent = `Reset in ${h}:${m}:${s}`;
+    const day = new Intl.DateTimeFormat("en-US", {timeZone: "Asia/Manila", weekday: "long"}).format(now);
+    const isWknd = day === "Saturday" || day === "Sunday";
+    $("#manilaClockText").textContent = isWknd
+      ? `${day} (Asia/Manila) · Weekend companion mode active`
+      : `${day} (Asia/Manila) · Open 24/7`;
+  }
+
+  applyTheme(state.theme);
+  drawClock();
+  renderTasks();
+  renderCard();
+  renderStore();
+  renderApps();
+  tickManila();
+  setInterval(tickManila, 1000);
+  route();
+})();
+</script>
+</body>
+</html>
