@@ -1,40 +1,28 @@
-<div align="center">
-<img src="./assets/handlevault-store-night.gif" alt="HandleVault store at night with a flickering OPEN neon sign, open 24/7" width="700" />
-<sub><b>Bukas 24/7</b> ang mga web apps & Study Lobby · Reply sa messages: <b>tuwing Sabado lang</b></sub>
-</div>
-HandleVault — Study Lobby & Front Store
-A digital study utility and front store inside HandleVault where visitors can check lobby info, browse study packs/guides, reserve a room slot, and run focus sessions in one place. Strictly a digital utility—not an investment or co-op, with no returns, shares, or profit-sharing.
-Lobby & Access Rules
-24/7 Availability: Open around the clock with no global site locks or ban screens.
-Free Quota & Daily Reset: Non-members get 2–3 free per-action runs per day (3 focus starts, 3 saves, 2 exports), resetting at 00:00 Asia/Manila (Reset due in...).
-Ko-fi Membership: $2 minimum to $199 maximum ($100 Ko-fi cap with split payments when applicable; all payments final, no_refund), providing continuous access and priority refresh.
-Weekend Mode & Sesame: Every Saturday–Sunday (Asia/Manila), the developer is on vacation and auto-filter mode is active with Sesame (a gray cat mascot) on duty while study rooms remain open.
-Scale & Integrity: Stated capacity ceiling of 99.99M unique IPs per month (3,333,000/day in a 30-day month), paired with SHA-256 counter seals and developer-controlled SHA-256 member code hashes.
-<details>
-<summary><strong>View live view, activity, contact & rights</strong> — Click to expand</summary>
-Live View
-Site: handlevault-official.github.io/handlevault
-Gumroad: vaultkeeper117.gumroad.com
-Ko-fi: ko-fi.com/handlevaultofficial
-GitHub: github.com/handlevault-official
-Community & App Scene Breakdown
-Area 01 — Crisp Suite · EN / TL
-Bubble A: "I entered my name, and the envelope opened!"
-Bubble B: "Just one tap for EN / TL, super light to use!"
-Area 02 — Crisp Pixel
-Bubble A: "Edges are pixel-perfect, zero blur!"
-Bubble B: "I exported the sprite, so crisp!"
-Area 03 — Garden of Eden
-Bubble A: "My strawberry notebook auto-saved right away!"
-Bubble B: "Backed it up to JSON before switching phones."
-Contact
-GitHub: github.com/handlevault-official
-Instagram: @edencrispsuite26
-TikTok: @handlevault.digital
-Facebook: HandleVault on Facebook
-WhatsApp: Chat on WhatsApp
-Email: handlevault.digital@proton.me
-Usage & Rights
-All Rights Reserved. No open-source license is granted for proprietary tools, source code, or designs without written permission.
-© 2026 HandleVault / Crisp Suite.
-</details>
+# HandleVault × Crisp Suite
+
+![HandleVault 24/7 Night Store](./assets/handlevault-store-night.gif)
+
+<!-- Flashing Neon Announcement Banner (SVG) -->
+<p align="center">
+  <svg width="100%" height="64" viewBox="0 0 860 64" role="img" aria-label="24/7 Digital Utility Announcement: Open 24/7, 3 Focus / 3 Save / 2 Export daily quota with 00:00 Asia/Manila reset, Ko-fi $2-$199, Weekend Sesame mode">
+    <rect x="3" y="3" width="854" height="58" rx="12" fill="#0b1220" stroke="#06b6d4" stroke-width="2.5">
+      <animate attributeName="stroke" values="#06b6d4;#f59e0b;#22c55e;#06b6d4" dur="2.4s" repeatCount="indefinite" />
+    </rect>
+    <text x="430" y="27" text-anchor="middle" fill="#67e8f9" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">
+      ⚡ OPEN 24/7 · DIGITAL UTILITY ONLY (NO INVESTMENT / NO CO-OP / NO SITE LOCK) ⚡
+      <animate attributeName="opacity" values="1;0.35;1;0.65;1" dur="1.8s" repeatCount="indefinite" />
+    </text>
+    <text x="430" y="48" text-anchor="middle" fill="#ffd58a" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">
+      3 Focus · 3 Save · 2 Export / Day (00:00 Asia/Manila Reset) · Ko-fi $2–$199 · Sat–Sun Sesame Mode · 99.99M IP/mo Cap
+      <animate attributeName="fill" values="#ffd58a;#9af0b5;#8beafa;#ffd58a" dur="3s" repeatCount="indefinite" />
+    </text>
+  </svg>
+</p>
+
+## Hub & Lobby Highlights
+- **Interactive Lobby & Sections:** Store Shelf & Bag (separate from Interactive Apps), Front Desk, Room Doors (timer, checklist, notes, save, export), and Sesame's Corner.
+- **Daily Free Quota & Reset:** 3 focus sessions, 3 saves, and 2 exports per day, resetting at `00:00 Asia/Manila` (`Reset due in...`) with no global site lock or ban screen.
+- **Ko-fi Membership:** `$2–$199` (`$100` Ko-fi cap with split payment when applicable; final / no refunds) for continuous access and priority refresh.
+- **Weekend Mode (Sesame):** Saturday–Sunday (`Asia/Manila`) developer vacation and auto-filter mode with gray cat Sesame.
+- **Capacity & Local Integrity:** 99.99M unique IPs/month stated capacity ceiling and local `SHA-256` integrity seal.
+- 
