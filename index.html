@@ -180,55 +180,54 @@
       font-size: 0.88rem;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .btn { transition: none; }
-      .open-sign { animation: none; }
+    .hv-clean-hidden[hidden] { display: none; }
+
+    /* ===== Lobby Scene, Store + Bag -> Front Desk -> Rooms ===== */
+    .lobby-overlay-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #0e1320;
+      border-top: 1px solid var(--border);
+    }
+    .lobby-overlay-bar[hidden] { display: none; }
+    .lobby-spot-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid #38bdf8;
+      background: #142038;
+      color: #e0f2fe;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lobby-spot-btn:hover,
+    .lobby-spot-btn.is-selected {
+      background: var(--pixel);
+      border-color: var(--pixel);
+      color: #041f26;
+    }
+    .lobby-scene-readout {
+      padding: 12px 14px;
+      background: #0b101b;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .lobby-scene-readout[hidden] { display: none; }
+    .lobby-scene-readout p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text);
+      flex: 1;
+      min-width: 220px;
     }
 
-    .lobby-overlay-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 12px;
-  background: #0e1320;
-  border-top: 1px solid var(--border);
-}
-.lobby-spot-btn {
-  padding: 7px 12px;
-  border-radius: 9px;
-  border: 1px solid #38bdf8;
-  background: #142038;
-  color: #e0f2fe;
-  font-family: inherit;
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.lobby-spot-btn:hover,
-.lobby-spot-btn.is-selected {
-  background: var(--pixel);
-  border-color: var(--pixel);
-  color: #041f26;
-}
-.lobby-scene-readout {
-  padding: 12px 14px;
-  background: #0b101b;
-  border-top: 1px dashed var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-.lobby-scene-readout p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text);
-  flex: 1;
-  min-width: 220px;
-}
-    
-    /* ===== Store Shopping + Bag -> Lobby Front Desk -> Rooms ===== */
     .sr { margin: 28px 0 10px; border: 2px solid var(--border); border-radius: 16px; padding: 18px; background: var(--panel); }
     .sr h2 { margin: 0 0 6px; }
     .sr h3 { margin: 14px 0 8px; font-size: 1rem; }
@@ -419,9 +418,8 @@
     .sv-z { opacity: 0; animation: sv-floatz 4.5s ease-in-out infinite; }
     .sv-z2 { animation-delay: 1.5s; } .sv-z3 { animation-delay: 3s; }
     @keyframes sv-floatz { 0% { opacity: 0; transform: translate(0,12px); } 20% { opacity: .95; } 100% { opacity: 0; transform: translate(28px,-64px); } }
-    @media (prefers-reduced-motion: reduce) { .sv-breathe, .sv-z, .pk-spot { animation: none; transition: none; } .sv-z { opacity: .8; } }
+    @media (prefers-reduced-motion: reduce) { .btn, .open-sign, .sv-breathe, .sv-z, .pk-spot, .lobby-spot-btn { animation: none; transition: none; } .sv-z { opacity: .8; } }
 
-    /* ===== Interactive Apps Section (Separate from Bag) ===== */
     .hv-apps-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -480,293 +478,273 @@
       <strong>Bukas 24/7</strong> ang mga web apps. Ang mga reply sa messages at support ay <strong>tuwing Sabado lang</strong>.
     </p>
 
-      <section class="scene-box" id="hvInteractiveLobbyScene" aria-label="Interactive HandleVault lobby scene">
-  <img
-    src="./assets/handlevault-scene-en.png"
-    alt="Interactive HandleVault lobby scene showing Crisp Suite, Crisp Pixel, and Garden of Eden"
-    width="1280"
-    height="640"
-    data-fallback="scene-fallback"
-  />
-  <p class="img-fallback" id="scene-fallback">Image not available.</p>
+    <!-- CLEAN RPG LOBBY IMAGE FIRST -->
+    <section class="scene-box" id="hvInteractiveLobbyScene" aria-label="RPG lobby scene">
+      <img
+        src="./assets/handlevault-scene-en.png"
+        alt="HandleVault RPG lobby scene"
+        width="1280"
+        height="640"
+        data-fallback="scene-fallback"
+        style="cursor: pointer;"
+      />
+      <p class="img-fallback" id="scene-fallback">Image not available.</p>
 
-  <div class="lobby-overlay-bar" role="group" aria-label="Interactive lobby scene spots">
-    <button type="button" class="lobby-spot-btn is-selected" data-lobby-spot="shelf">1. Store Shelf &amp; Bag</button>
-    <button type="button" class="lobby-spot-btn" data-lobby-spot="desk">2. Front Desk</button>
-    <button type="button" class="lobby-spot-btn" data-lobby-spot="rooms">3. Room Doors</button>
-    <button type="button" class="lobby-spot-btn" data-lobby-spot="sesame">4. Sesame's Corner</button>
-  </div>
-
-  <div class="lobby-scene-readout" aria-live="polite">
-<section class="scene-box" id="hvInteractiveLobbyScene" aria-label="RPG lobby scene">
-  <img
-    src="./assets/handlevault-scene-en.png"
-    alt="HandleVault RPG lobby scene"
-    width="1280"
-    height="640"
-    data-fallback="scene-fallback"
-  />
-  <p class="img-fallback" id="scene-fallback">Image not available.</p>
-
-  <div class="lobby-overlay-bar" id="lobbyHiddenMenu" hidden>
-    <button type="button" class="lobby-spot-btn is-selected" data-lobby-spot="shelf">1. Store Shelf &amp; Bag</button>
-    <button type="button" class="lobby-spot-btn" data-lobby-spot="desk">2. Front Desk</button>
-    <button type="button" class="lobby-spot-btn" data-lobby-spot="rooms">3. Room Doors</button>
-    <button type="button" class="lobby-spot-btn" data-lobby-spot="sesame">4. Sesame's Corner</button>
-    <button type="button" class="lobby-spot-btn" id="lobbyHideBtn">Hide</button>
-  </div>
-
-  <div class="lobby-scene-readout" id="lobbyReadoutBox" hidden aria-live="polite">
-    <p id="lobbySceneText"><strong>Lobby Shelf:</strong> Put items into your Bag and equip one before opening a room.</p>
-    <a class="sr-btn primary" id="lobbySceneAction" href="#rpgFrontStore">Go to Store &amp; Bag ↓</a>
-  </div>
-
-  <div class="lobby-overlay-bar">
-    <button type="button" class="lobby-spot-btn" id="lobbyOpenBtn">Lobby Spots</button>
-  </div>
-</section>
-
-    <!-- ===== 1. STORE SHOPPING + BAG -> 2. LOBBY FRONT DESK -> 3. ROOMS ===== -->
-    <section class="sr" id="study" aria-labelledby="sr-title">
-      <h2 id="sr-title">Store Shopping, Bag &amp; Study Lobby</h2>
-      <p class="sr-muted">Digital study utility inside HandleVault. Not an investment or co-op, and no returns, shares, or profit-sharing.</p>
-      <div class="sr-chips" id="srChips" aria-label="Status"></div>
-
-      <div class="sr-weekend" id="srWeekend" hidden>
-        <svg viewBox="-24 10 688 440" role="img" aria-label="Sesame, a gray cat, asleep on a cushion">
-          <title>Sesame, a gray cat, asleep on a cushion</title>
-          <ellipse cx="322" cy="396" rx="338" ry="40" fill="#14102a" opacity=".45"/>
-          <ellipse cx="320" cy="376" rx="334" ry="54" fill="#aaa4d8"/>
-          <ellipse cx="320" cy="366" rx="318" ry="42" fill="#c4bff0"/>
-          <g class="sv-breathe">
-            <path d="M 470 300 C 530 350 390 392 250 376 C 190 370 160 352 136 336" fill="none" stroke="#8d939b" stroke-width="42" stroke-linecap="round"/>
-            <ellipse cx="320" cy="272" rx="240" ry="120" fill="#9aa0a8"/>
-            <ellipse cx="462" cy="280" rx="84" ry="86" fill="#939aa2"/>
-            <ellipse cx="330" cy="322" rx="170" ry="48" fill="#bcc1c8" opacity=".85"/>
-            <path d="M 262 168 Q 276 198 262 226 M 330 158 Q 344 190 330 222 M 398 168 Q 410 198 398 226" fill="none" stroke="#7a8089" stroke-width="14" stroke-linecap="round" opacity=".85"/>
-            <path d="M 470 300 C 530 350 390 392 250 376 C 214 372 190 364 170 354" fill="none" stroke="#8d939b" stroke-width="42" stroke-linecap="round"/>
-            <path d="M 118 248 L 128 168 Q 132 160 140 164 L 192 210 Z" fill="#a3a9b1"/>
-            <path d="M 282 248 L 272 168 Q 268 160 260 164 L 208 210 Z" fill="#a3a9b1"/>
-            <path d="M 134 230 L 138 186 L 170 214 Z" fill="#d9a9b4"/>
-            <path d="M 266 230 L 262 186 L 230 214 Z" fill="#d9a9b4"/>
-            <ellipse cx="200" cy="286" rx="98" ry="84" fill="#a3a9b1"/>
-            <path d="M 190 222 L 190 242 M 168 228 L 172 244 M 212 228 L 208 244" stroke="#7a8089" stroke-width="6" stroke-linecap="round" fill="none"/>
-            <ellipse cx="150" cy="320" rx="18" ry="10" fill="#d9a9b4" opacity=".35"/>
-            <ellipse cx="250" cy="320" rx="18" ry="10" fill="#d9a9b4" opacity=".35"/>
-            <path d="M 148 292 Q 164 306 180 292" fill="none" stroke="#3c4148" stroke-width="5" stroke-linecap="round"/>
-            <path d="M 220 292 Q 236 306 252 292" fill="none" stroke="#3c4148" stroke-width="5" stroke-linecap="round"/>
-            <path d="M 192 314 L 208 314 L 200 324 Z" fill="#d49aa8"/>
-            <path d="M 200 324 Q 194 334 186 332 M 200 324 Q 206 334 214 332" fill="none" stroke="#5f656d" stroke-width="3" stroke-linecap="round"/>
-            <path d="M 138 320 L 94 310 M 138 328 L 94 332 M 262 320 L 306 310 M 262 328 L 306 332" stroke="#e2e5e8" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
-            <ellipse cx="152" cy="356" rx="36" ry="20" fill="#c3c8ce"/>
-            <ellipse cx="226" cy="360" rx="36" ry="20" fill="#c3c8ce"/>
-          </g>
-     <g>
-            <text class="sv-z sv-z1" x="236" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="46" fill="#cfd8ff">z</text>
-            <text class="sv-z sv-z2" x="262" y="136" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="60" fill="#bfc9ff">Z</text>
-            <text class="sv-z sv-z3" x="296" y="96" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="76" fill="#aebaff">Z</text>
-          </g>
-        </svg>
-        <div>
-          <h3 id="srWeekendTitle">Weekend vacation</h3>
-          <p class="sr-muted" id="srWeekendText"></p>
-          <p style="margin:0"><span class="sr-chip ok">Auto-filter mode: ON</span> <span class="sr-chip gold">Weekend <span id="srWeekendCd">--</span></span></p>
-        </div>
-      </div>
-      <p class="sr-muted" id="srWeekdayNote" hidden>Every Saturday–Sunday (Asia/Manila) the developer is on vacation and auto-filter mode is on, with Sesame on duty. The store and lobby stay open 24/7. <button type="button" class="sr-btn" id="srPreview" style="padding:3px 10px;font-size:.78rem">Preview weekend mode</button></p>
-
-      <!-- 1. STORE SHOPPING & BAG -->
-      <div class="rpg-box" id="rpgFrontStore">
-        <div class="pk-top">
-          <span class="pk-badge">1. STORE SHOPPING &amp; BAG</span>
-          <span class="sr-muted" style="margin:0">Equipped in Bag: <strong id="rpgEquippedLabel">None</strong></span>
-        </div>
-        <p class="sr-muted">Shop items into your <strong>Bag</strong>, equip one for your study session, then head to the Lobby Front Desk to open a room.</p>
-
-        <h3>Store Shelf</h3>
-        <div class="rpg-grid" id="rpgStoreGrid"></div>
-
-        <h3>Your Bag</h3>
-        <div class="rpg-bag-list" id="rpgBagList">
-          <span class="sr-muted">Your bag is empty. Add an item from the store shelf above.</span>
-        </div>
+      <div class="lobby-overlay-bar" id="lobbyHiddenMenu" hidden>
+        <button type="button" class="lobby-spot-btn is-selected" data-lobby-spot="shelf">1. Store Shelf &amp; Bag</button>
+        <button type="button" class="lobby-spot-btn" data-lobby-spot="desk">2. Front Desk</button>
+        <button type="button" class="lobby-spot-btn" data-lobby-spot="rooms">3. Room Doors</button>
+        <button type="button" class="lobby-spot-btn" data-lobby-spot="sesame">4. Sesame's Corner</button>
+        <button type="button" class="lobby-spot-btn" id="lobbyHideBtn">Hide Lobby</button>
       </div>
 
-      <!-- 2. LOBBY FRONT DESK & 3. ROOMS -->
-      <div class="pk-desk" id="pkDesk">
-        <div class="pk-top">
-          <span class="pk-badge" id="pkLocation">2. LOBBY FRONT DESK</span>
-          <span class="sr-muted" style="margin:0">Equipped item: <strong id="pkPickedLabel">None</strong> · Room: <strong id="pkRoomLabel">Closed</strong></span>
+      <div class="lobby-scene-readout" id="lobbyReadoutBox" hidden aria-live="polite">
+        <p id="lobbySceneText"><strong>Lobby Shelf:</strong> Put items into your Bag and equip one before opening a room.</p>
+        <a class="sr-btn primary" id="lobbySceneAction" href="#rpgFrontStore">Go to Store &amp; Bag ↓</a>
+      </div>
+    </section>
+
+    <!-- EVERYTHING BELOW STAYS HIDDEN UNTIL THE LOBBY IMAGE IS CLICKED -->
+    <div id="hvLowerHub" class="hv-clean-hidden" hidden>
+      <section class="sr" id="study" aria-labelledby="sr-title">
+        <h2 id="sr-title">Store Shopping, Bag &amp; Study Lobby</h2>
+        <p class="sr-muted">Digital study utility inside HandleVault. Not an investment or co-op, and no returns, shares, or profit-sharing.</p>
+        <div class="sr-chips" id="srChips" aria-label="Status"></div>
+
+        <div class="sr-weekend" id="srWeekend" hidden>
+          <svg viewBox="-24 10 688 440" role="img" aria-label="Sesame, a gray cat, asleep on a cushion">
+            <title>Sesame, a gray cat, asleep on a cushion</title>
+            <ellipse cx="322" cy="396" rx="338" ry="40" fill="#14102a" opacity=".45"/>
+            <ellipse cx="320" cy="376" rx="334" ry="54" fill="#aaa4d8"/>
+            <ellipse cx="320" cy="366" rx="318" ry="42" fill="#c4bff0"/>
+            <g class="sv-breathe">
+              <path d="M 470 300 C 530 350 390 392 250 376 C 190 370 160 352 136 336" fill="none" stroke="#8d939b" stroke-width="42" stroke-linecap="round"/>
+              <ellipse cx="320" cy="272" rx="240" ry="120" fill="#9aa0a8"/>
+              <ellipse cx="462" cy="280" rx="84" ry="86" fill="#939aa2"/>
+              <ellipse cx="330" cy="322" rx="170" ry="48" fill="#bcc1c8" opacity=".85"/>
+              <path d="M 262 168 Q 276 198 262 226 M 330 158 Q 344 190 330 222 M 398 168 Q 410 198 398 226" fill="none" stroke="#7a8089" stroke-width="14" stroke-linecap="round" opacity=".85"/>
+              <path d="M 470 300 C 530 350 390 392 250 376 C 214 372 190 364 170 354" fill="none" stroke="#8d939b" stroke-width="42" stroke-linecap="round"/>
+              <path d="M 118 248 L 128 168 Q 132 160 140 164 L 192 210 Z" fill="#a3a9b1"/>
+              <path d="M 282 248 L 272 168 Q 268 160 260 164 L 208 210 Z" fill="#a3a9b1"/>
+              <path d="M 134 230 L 138 186 L 170 214 Z" fill="#d9a9b4"/>
+              <path d="M 266 230 L 262 186 L 230 214 Z" fill="#d9a9b4"/>
+              <ellipse cx="200" cy="286" rx="98" ry="84" fill="#a3a9b1"/>
+              <path d="M 190 222 L 190 242 M 168 228 L 172 244 M 212 228 L 208 244" stroke="#7a8089" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <ellipse cx="150" cy="320" rx="18" ry="10" fill="#d9a9b4" opacity=".35"/>
+              <ellipse cx="250" cy="320" rx="18" ry="10" fill="#d9a9b4" opacity=".35"/>
+              <path d="M 148 292 Q 164 306 180 292" fill="none" stroke="#3c4148" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 220 292 Q 236 306 252 292" fill="none" stroke="#3c4148" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 192 314 L 208 314 L 200 324 Z" fill="#d49aa8"/>
+              <path d="M 200 324 Q 194 334 186 332 M 200 324 Q 206 334 214 332" fill="none" stroke="#5f656d" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 138 320 L 94 310 M 138 328 L 94 332 M 262 320 L 306 310 M 262 328 L 306 332" stroke="#e2e5e8" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+              <ellipse cx="152" cy="356" rx="36" ry="20" fill="#c3c8ce"/>
+              <ellipse cx="226" cy="360" rx="36" ry="20" fill="#c3c8ce"/>
+            </g>
+            <g>
+              <text class="sv-z sv-z1" x="236" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="46" fill="#cfd8ff">z</text>
+              <text class="sv-z sv-z2" x="262" y="136" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="60" fill="#bfc9ff">Z</text>
+              <text class="sv-z sv-z3" x="296" y="96" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="76" fill="#aebaff">Z</text>
+            </g>
+          </svg>
+          <div>
+            <h3 id="srWeekendTitle">Weekend vacation</h3>
+            <p class="sr-muted" id="srWeekendText"></p>
+            <p style="margin:0"><span class="sr-chip ok">Auto-filter mode: ON</span> <span class="sr-chip gold">Weekend <span id="srWeekendCd">--</span></span></p>
+          </div>
+        </div>
+        <p class="sr-muted" id="srWeekdayNote" hidden>Every Saturday–Sunday (Asia/Manila) the developer is on vacation and auto-filter mode is on, with Sesame on duty. The store and lobby stay open 24/7. <button type="button" class="sr-btn" id="srPreview" style="padding:3px 10px;font-size:.78rem">Preview weekend mode</button></p>
+
+        <div class="rpg-box" id="rpgFrontStore">
+          <div class="pk-top">
+            <span class="pk-badge">1. STORE SHOPPING &amp; BAG</span>
+            <span class="sr-muted" style="margin:0">Equipped in Bag: <strong id="rpgEquippedLabel">None</strong></span>
+          </div>
+          <p class="sr-muted">Shop items into your <strong>Bag</strong>, equip one for your study session, then head to the Lobby Front Desk to open a room.</p>
+
+          <h3>Store Shelf</h3>
+          <div class="rpg-grid" id="rpgStoreGrid"></div>
+
+          <h3>Your Bag</h3>
+          <div class="rpg-bag-list" id="rpgBagList">
+            <span class="sr-muted">Your bag is empty. Add an item from the store shelf above.</span>
+          </div>
         </div>
 
-        <div class="pk-counter-hotspots" role="group" aria-label="Clickable lobby front desk options">
-          <button type="button" class="pk-spot active" id="spotInquire">
-            ▶ Inquire at Desk
-            <small>Ask about access, quota &amp; rules</small>
-          </button>
-          <button type="button" class="pk-spot" id="spotRooms">
-            ▶ Select &amp; Open Room
-            <small>Pick &amp; open room with Bag item</small>
-          </button>
-        </div>
+        <div class="pk-desk" id="pkDesk">
+          <div class="pk-top">
+            <span class="pk-badge" id="pkLocation">2. LOBBY FRONT DESK</span>
+            <span class="sr-muted" style="margin:0">Equipped item: <strong id="pkPickedLabel">None</strong> · Room: <strong id="pkRoomLabel">Closed</strong></span>
+          </div>
 
-        <div class="pk-dialogue" aria-live="polite">
-          <div class="pk-speaker" id="pkSpeaker">DESK CLERK</div>
-          <p class="pk-text" id="pkText">Welcome to the Lobby Front Desk! Pack your Bag above, inquire here, or select a room to open right here.</p>
-          <div class="pk-menu" id="pkMenu"></div>
-        </div>
+          <div class="pk-counter-hotspots" role="group" aria-label="Clickable lobby front desk options">
+            <button type="button" class="pk-spot active" id="spotInquire">
+              ▶ Inquire at Desk
+              <small>Ask about access, quota &amp; rules</small>
+            </button>
+            <button type="button" class="pk-spot" id="spotRooms">
+              ▶ Select &amp; Open Room
+              <small>Pick &amp; open room with Bag item</small>
+            </button>
+          </div>
 
-        <div class="pk-room-screen" id="pkRoomScreen" hidden>
-          <div class="pk-room-bar">
-            <div>
-              <span class="pk-badge" id="pkRoomBadge">3. ROOM OPEN</span>
-              <strong id="pkRoomTitle" style="margin-left:8px">Study Room</strong>
+          <div class="pk-dialogue" aria-live="polite">
+            <div class="pk-speaker" id="pkSpeaker">DESK CLERK</div>
+            <p class="pk-text" id="pkText">Welcome to the Lobby Front Desk! Pack your Bag above, inquire here, or select a room to open right here.</p>
+            <div class="pk-menu" id="pkMenu"></div>
+          </div>
+
+          <div class="pk-room-screen" id="pkRoomScreen" hidden>
+            <div class="pk-room-bar">
+              <div>
+                <span class="pk-badge" id="pkRoomBadge">3. ROOM OPEN</span>
+                <strong id="pkRoomTitle" style="margin-left:8px">Study Room</strong>
+              </div>
+              <button type="button" class="sr-btn" id="pkCloseRoom">Back to Lobby Desk</button>
             </div>
-            <button type="button" class="sr-btn" id="pkCloseRoom">Back to Lobby Desk</button>
-          </div>
-          <p class="sr-muted" id="pkRoomDesc"></p>
+            <p class="sr-muted" id="pkRoomDesc"></p>
 
-          <div class="sr-phase" id="srPhase">Ready</div>
-          <div class="sr-time" id="srTime" role="timer">--:--</div>
-          <div class="sr-row">
-            <button type="button" class="sr-btn primary" id="srStart">Start focus</button>
-            <button type="button" class="sr-btn" id="srReset">Reset</button>
-            <span class="sr-muted">Sessions today: <strong id="srSessions">0</strong></span>
-          </div>
-          <div class="sr-row" id="srPresets"></div>
-
-          <h3 style="font-size:1rem;margin-top:14px">Room checklist</h3>
-          <div class="sr-row">
-            <input type="text" id="srItem" placeholder="Add task for this opened room and press Enter" aria-label="New task" style="flex:1;min-width:160px" />
-            <button type="button" class="sr-btn" id="srAdd">Add</button>
-          </div>
-          <ul class="sr-list" id="srList"></ul>
-
-          <h3 style="font-size:1rem;margin-top:14px">Room notes</h3>
-          <textarea id="srNotes" placeholder="Write notes or key points for this room" aria-label="Room notes"></textarea>
-
-          <div class="sr-row">
-            <button type="button" class="sr-btn" id="srSave">Save to this device</button>
-            <button type="button" class="sr-btn" id="srExport">Export as text</button>
-            <span class="sr-muted" id="srSaveMsg">Drafts stay while this tab is open. Save to keep them.</span>
-          </div>
-
-          <details>
-            <summary>Room timer settings</summary>
-            <div class="sr-grid" style="margin-top:10px">
-              <div><label for="srFocus">Focus (min)</label><input type="number" id="srFocus" min="1" max="180" value="25" /></div>
-              <div><label for="srBrk">Break (min)</label><input type="number" id="srBrk" min="1" max="60" value="5" /></div>
-              <div><label for="srLng">Long break (min)</label><input type="number" id="srLng" min="1" max="90" value="15" /></div>
-              <div><label for="srEvery">Long break every</label><input type="number" id="srEvery" min="2" max="8" value="4" /></div>
-              <div><label for="srSound">Sound</label><select id="srSound"><option value="0">Off</option><option value="1">Beep at phase end</option></select></div>
-            </div>
+            <div class="sr-phase" id="srPhase">Ready</div>
+            <div class="sr-time" id="srTime" role="timer">--:--</div>
             <div class="sr-row">
-              <button type="button" class="sr-btn primary" id="srApply">Apply settings</button>
-              <span class="sr-muted" id="srSetMsg"></span>
+              <button type="button" class="sr-btn primary" id="srStart">Start focus</button>
+              <button type="button" class="sr-btn" id="srReset">Reset</button>
+              <span class="sr-muted">Sessions today: <strong id="srSessions">0</strong></span>
             </div>
+            <div class="sr-row" id="srPresets"></div>
+
+            <h3 style="font-size:1rem;margin-top:14px">Room checklist</h3>
+            <div class="sr-row">
+              <input type="text" id="srItem" placeholder="Add task for this opened room and press Enter" aria-label="New task" style="flex:1;min-width:160px" />
+              <button type="button" class="sr-btn" id="srAdd">Add</button>
+            </div>
+            <ul class="sr-list" id="srList"></ul>
+
+            <h3 style="font-size:1rem;margin-top:14px">Room notes</h3>
+            <textarea id="srNotes" placeholder="Write notes or key points for this room" aria-label="Room notes"></textarea>
+
+            <div class="sr-row">
+              <button type="button" class="sr-btn" id="srSave">Save to this device</button>
+              <button type="button" class="sr-btn" id="srExport">Export as text</button>
+              <span class="sr-muted" id="srSaveMsg">Drafts stay while this tab is open. Save to keep them.</span>
+            </div>
+
+            <details>
+              <summary>Room timer settings</summary>
+              <div class="sr-grid" style="margin-top:10px">
+                <div><label for="srFocus">Focus (min)</label><input type="number" id="srFocus" min="1" max="180" value="25" /></div>
+                <div><label for="srBrk">Break (min)</label><input type="number" id="srBrk" min="1" max="60" value="5" /></div>
+                <div><label for="srLng">Long break (min)</label><input type="number" id="srLng" min="1" max="90" value="15" /></div>
+                <div><label for="srEvery">Long break every</label><input type="number" id="srEvery" min="2" max="8" value="4" /></div>
+                <div><label for="srSound">Sound</label><select id="srSound"><option value="0">Off</option><option value="1">Beep at phase end</option></select></div>
+              </div>
+              <div class="sr-row">
+                <button type="button" class="sr-btn primary" id="srApply">Apply settings</button>
+                <span class="sr-muted" id="srSetMsg"></span>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="sr-notice" id="srNotice" role="status" hidden></div>
+
+        <div class="sr-quota" id="srQuota">
+          <h3 style="margin-top:0">Your access</h3>
+          <div id="srQuotaRows"></div>
+          <p class="sr-muted" style="margin:8px 0 0">Reset due in <span class="sr-reset" id="srCountdown">--:--:--</span> <span id="srResetLabel">(00:00 Asia/Manila)</span></p>
+          <details>
+            <summary>Ko-fi member access</summary>
+            <p class="sr-muted">Members have continuous access and priority refresh so counters and status update immediately instead of waiting for the daily reset.</p>
+            <div class="sr-row">
+              <input type="text" id="srCode" placeholder="Member access code" autocomplete="off" aria-label="Member access code" style="max-width:260px" />
+              <button type="button" class="sr-btn primary" id="srCodeBtn">Unlock</button>
+              <button type="button" class="sr-btn" id="srRefreshBtn" hidden>Priority refresh</button>
+              <button type="button" class="sr-btn" id="srLeaveBtn" hidden>Remove code from this device</button>
+            </div>
+            <p class="sr-muted" id="srCodeMsg" role="status"></p>
+            <a class="sr-btn gold" id="srJoin" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Become a member on Ko-fi</a>
+          </details>
+          <details>
+            <summary>Quota and membership terms</summary>
+            <ul class="sr-muted" id="srTerms" style="margin:8px 0 0;padding-left:18px"></ul>
           </details>
         </div>
-      </div>
+        <p class="sr-muted" id="srService" style="margin:12px 0 0"></p>
+                                                          </section>
 
-      <div class="sr-notice" id="srNotice" role="status" hidden></div>
+      <div id="hv-interactive-apps">
+        <div class="hv-apps-toolbar" role="group" aria-label="Filter apps by group">
+          <button type="button" class="hv-filter-btn is-active" data-app-filter="all">All Apps</button>
+          <button type="button" class="hv-filter-btn" data-app-filter="suite">Crisp Suite</button>
+          <button type="button" class="hv-filter-btn" data-app-filter="pixel">Crisp Pixel</button>
+          <button type="button" class="hv-filter-btn" data-app-filter="eden">Garden of Eden</button>
+        </div>
 
-      <div class="sr-quota" id="srQuota">
-        <h3 style="margin-top:0">Your access</h3>
-        <div id="srQuotaRows"></div>
-        <p class="sr-muted" style="margin:8px 0 0">Reset due in <span class="sr-reset" id="srCountdown">--:--:--</span> <span id="srResetLabel">(00:00 Asia/Manila)</span></p>
-        <details>
-          <summary>Ko-fi member access</summary>
-          <p class="sr-muted">Members have continuous access and priority refresh so counters and status update immediately instead of waiting for the daily reset.</p>
-          <div class="sr-row">
-            <input type="text" id="srCode" placeholder="Member access code" autocomplete="off" aria-label="Member access code" style="max-width:260px" />
-            <button type="button" class="sr-btn primary" id="srCodeBtn">Unlock</button>
-            <button type="button" class="sr-btn" id="srRefreshBtn" hidden>Priority refresh</button>
-            <button type="button" class="sr-btn" id="srLeaveBtn" hidden>Remove code from this device</button>
+        <div class="hv-app-inspector" id="hvAppInspector" aria-live="polite">
+          <strong>Interactive App Hub</strong>
+          <p>Filter by group or hover/focus any Vercel or GitHub app below to inspect its utility role.</p>
+        </div>
+
+        <h2 id="h-vercel">Vercel Apps</h2>
+        <nav class="links-grid" aria-labelledby="h-vercel" id="hvVercelGrid">
+          <a class="btn suite" data-group="suite" data-info="Date &amp; schedule check utility on Vercel." href="https://arawan-petsa-peligro.vercel.app" target="_blank" rel="noopener noreferrer">Arawan Petsa Peligro</a>
+          <a class="btn suite" data-group="suite" data-info="Daily reset planner utility on Vercel." href="https://planners-daily-reset-planner.vercel.app" target="_blank" rel="noopener noreferrer">Daily Reset Planner</a>
+          <a class="btn pixel" data-group="pixel" data-info="Power &amp; utility check tool on Vercel." href="https://kuryente-check-zeta.vercel.app" target="_blank" rel="noopener noreferrer">Kuryente Check</a>
+          <a class="btn eden" data-group="eden" data-info="Study notebook &amp; entry utility on Vercel." href="https://garden-of-eden-notebook.vercel.app" target="_blank" rel="noopener noreferrer">Garden of Eden Notebook</a>
+          <a class="btn pixel" data-group="pixel" data-info="Invite studio utility on Vercel." href="https://delusional-invite-studio.vercel.app" target="_blank" rel="noopener noreferrer">Delusional Invite Studio</a>
+          <a class="btn pixel" data-group="pixel" data-info="Crisp Pixel interactive utility on Vercel." href="https://reimagined-couscous-gold.vercel.app" target="_blank" rel="noopener noreferrer">Reimagined Couscous</a>
+        </nav>
+
+        <h2 id="h-github">GitHub Crisp Apps</h2>
+        <div class="app-list" role="list" aria-labelledby="h-github" id="hvGithubList">
+          <div class="app-row" role="listitem" data-group="suite">
+            <a class="btn suite" data-info="Mission gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-mission-gate/" target="_blank" rel="noopener noreferrer">crisp-mission-gate · Live Demo</a>
+            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
           </div>
-          <p class="sr-muted" id="srCodeMsg" role="status"></p>
-          <a class="sr-btn gold" id="srJoin" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Become a member on Ko-fi</a>
-        </details>
-        <details>
-          <summary>Quota and membership terms</summary>
-          <ul class="sr-muted" id="srTerms" style="margin:8px 0 0;padding-left:18px"></ul>
-        </details>
-      </div>
-      <p class="sr-muted" id="srService" style="margin:12px 0 0"></p>
-    </section>
-
-    <!-- ===== 4. INTERACTIVE APPS SECTION (Separate from Bag) ===== -->
-    <div id="hv-interactive-apps">
-      <div class="hv-apps-toolbar" role="group" aria-label="Filter apps by group">
-        <button type="button" class="hv-filter-btn is-active" data-app-filter="all">All Apps</button>
-        <button type="button" class="hv-filter-btn" data-app-filter="suite">Crisp Suite</button>
-        <button type="button" class="hv-filter-btn" data-app-filter="pixel">Crisp Pixel</button>
-        <button type="button" class="hv-filter-btn" data-app-filter="eden">Garden of Eden</button>
-      </div>
-
-      <div class="hv-app-inspector" id="hvAppInspector" aria-live="polite">
-        <strong>Interactive App Hub</strong>
-        <p>Filter by group or hover/focus any Vercel or GitHub app below to inspect its utility role.</p>
+          <div class="app-row" role="listitem" data-group="suite">
+            <a class="btn suite" data-info="Proposal gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-proposal-gate/" target="_blank" rel="noopener noreferrer">crisp-proposal-gate · Live Demo</a>
+            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+          </div>
+          <div class="app-row" role="listitem" data-group="suite">
+            <a class="btn suite" data-info="Launch gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-launch-gate/" target="_blank" rel="noopener noreferrer">crisp-launch-gate · Live Demo</a>
+            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+          </div>
+          <div class="app-row" role="listitem" data-group="suite">
+            <a class="btn suite" data-info="Milestone gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-milestone-gate/" target="_blank" rel="noopener noreferrer">crisp-milestone-gate · Live Demo</a>
+            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+          </div>
+          <div class="app-row" role="listitem" data-group="eden">
+            <a class="btn eden" data-info="Master gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-master-gate/" target="_blank" rel="noopener noreferrer">crisp-master-gate · Live Demo</a>
+            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+          </div>
+          <div class="app-row" role="listitem" data-group="pixel">
+            <a class="btn pixel" data-info="Gate invite live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-gate-invite/" target="_blank" rel="noopener noreferrer">crisp-gate-invite · Live Demo</a>
+            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
+          </div>
+        </div>
       </div>
 
-      <h2 id="h-vercel">Vercel Apps</h2>
-      <nav class="links-grid" aria-labelledby="h-vercel" id="hvVercelGrid">
-        <a class="btn suite" data-group="suite" data-info="Date &amp; schedule check utility on Vercel." href="https://arawan-petsa-peligro.vercel.app" target="_blank" rel="noopener noreferrer">Arawan Petsa Peligro</a>
-        <a class="btn suite" data-group="suite" data-info="Daily reset planner utility on Vercel." href="https://planners-daily-reset-planner.vercel.app" target="_blank" rel="noopener noreferrer">Daily Reset Planner</a>
-        <a class="btn pixel" data-group="pixel" data-info="Power &amp; utility check tool on Vercel." href="https://kuryente-check-zeta.vercel.app" target="_blank" rel="noopener noreferrer">Kuryente Check</a>
-        <a class="btn eden" data-group="eden" data-info="Study notebook &amp; entry utility on Vercel." href="https://garden-of-eden-notebook.vercel.app" target="_blank" rel="noopener noreferrer">Garden of Eden Notebook</a>
-        <a class="btn pixel" data-group="pixel" data-info="Invite studio utility on Vercel." href="https://delusional-invite-studio.vercel.app" target="_blank" rel="noopener noreferrer">Delusional Invite Studio</a>
-        <a class="btn pixel" data-group="pixel" data-info="Crisp Pixel interactive utility on Vercel." href="https://reimagined-couscous-gold.vercel.app" target="_blank" rel="noopener noreferrer">Reimagined Couscous</a>
+      <h2 id="h-store">Ko-fi &amp; 404</h2>
+      <nav class="links-grid" aria-labelledby="h-store">
+        <a class="btn eden" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi — handlevaultofficial</a>
+        <button type="button" class="btn pixel" id="toggle-404" aria-expanded="false" aria-controls="panel-404">404 page preview</button>
       </nav>
 
-      <h2 id="h-github">GitHub Crisp Apps</h2>
-      <div class="app-list" role="list" aria-labelledby="h-github" id="hvGithubList">
-        <div class="app-row" role="listitem" data-group="suite">
-          <a class="btn suite" data-info="Mission gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-mission-gate/" target="_blank" rel="noopener noreferrer">crisp-mission-gate · Live Demo</a>
-          <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-        </div>
-        <div class="app-row" role="listitem" data-group="suite">
-          <a class="btn suite" data-info="Proposal gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-proposal-gate/" target="_blank" rel="noopener noreferrer">crisp-proposal-gate · Live Demo</a>
-          <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-        </div>
-        <div class="app-row" role="listitem" data-group="suite">
-          <a class="btn suite" data-info="Launch gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-launch-gate/" target="_blank" rel="noopener noreferrer">crisp-launch-gate · Live Demo</a>
-          <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-        </div>
-        <div class="app-row" role="listitem" data-group="suite">
-          <a class="btn suite" data-info="Milestone gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-milestone-gate/" target="_blank" rel="noopener noreferrer">crisp-milestone-gate · Live Demo</a>
-          <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-        </div>
-        <div class="app-row" role="listitem" data-group="eden">
-          <a class="btn eden" data-info="Master gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-master-gate/" target="_blank" rel="noopener noreferrer">crisp-master-gate · Live Demo</a>
-          <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-        </div>
-        <div class="app-row" role="listitem" data-group="pixel">
-          <a class="btn pixel" data-info="Gate invite live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-gate-invite/" target="_blank" rel="noopener noreferrer">crisp-gate-invite · Live Demo</a>
-          <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-        </div>
-      </div>
+      <section class="error-404-box" id="panel-404" aria-label="404 page preview">
+        <img
+          src="./assets/404.png"
+          alt="HandleVault 404 page illustration"
+          loading="lazy"
+          data-fallback="img404-fallback"
+        />
+        <p class="img-fallback" id="img404-fallback">Image not available.</p>
+      </section>
+
+      <section class="rights">
+        <strong>All Rights Reserved.</strong> Proprietary tools, visuals, and code belong to HandleVault / Crisp Suite.
+      </section>
+
+      <footer>&copy; 2026 HandleVault / Crisp Suite. All Rights Reserved.</footer>
     </div>
-
-    <h2 id="h-store">Ko-fi &amp; 404</h2>
-    <nav class="links-grid" aria-labelledby="h-store">
-      <a class="btn eden" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi — handlevaultofficial</a>
-      <button type="button" class="btn pixel" id="toggle-404" aria-expanded="false" aria-controls="panel-404">404 page preview</button>
-    </nav>
-
-    <section class="error-404-box" id="panel-404" aria-label="404 page preview">
-      <img
-        src="./assets/404.png"
-        alt="HandleVault 404 page illustration"
-        loading="lazy"
-        data-fallback="img404-fallback"
-      />
-      <p class="img-fallback" id="img404-fallback">Image not available.</p>
-    </section>
-
-    <section class="rights">
-      <strong>All Rights Reserved.</strong> Proprietary tools, visuals, and code belong to HandleVault / Crisp Suite.
-  </section>
-  <footer>&copy; 2026 HandleVault / Crisp Suite. All Rights Reserved.</footer>
   </main>
 
   <script>
@@ -785,6 +763,63 @@
         if (note) note.style.display = "block";
       });
     });
+
+    (function () {
+      var box = document.getElementById("hvInteractiveLobbyScene");
+      if (!box) return;
+      var img = box.querySelector("img");
+      var menu = document.getElementById("lobbyHiddenMenu");
+      var readout = document.getElementById("lobbyReadoutBox");
+      var hideBtn = document.getElementById("lobbyHideBtn");
+      var btns = box.querySelectorAll("[data-lobby-spot]");
+      var textEl = document.getElementById("lobbySceneText");
+      var actionEl = document.getElementById("lobbySceneAction");
+      var lowerHub = document.getElementById("hvLowerHub");
+
+      var spots = {
+        shelf: { msg: "<strong>Lobby Shelf:</strong> Put items into your Bag and equip one before opening a room.", label: "Go to Store & Bag ↓", href: "#rpgFrontStore" },
+        desk: { msg: "<strong>Front Desk:</strong> Check free daily runs, 00:00 Asia/Manila reset, or Ko-fi member access ($2–$199).", label: "Go to Front Desk ↓", href: "#pkDesk" },
+        rooms: { msg: "<strong>Room Doors:</strong> Open a study room with your timer, checklist, notes, save, and export.", label: "Pick & Open Room ↓", href: "#pkDesk" },
+        sesame: { msg: "<strong>Sesame's Corner:</strong> Open 24/7; Saturday–Sunday (Asia/Manila) developer rest & auto-filter mode runs with gray cat Sesame.", label: "View Desk Status ↓", href: "#study" }
+      };
+
+      function setLowerVisible(show) {
+        if (lowerHub) lowerHub.hidden = !show;
+      }
+
+      function setLobbyPanel(show) {
+        menu.hidden = !show;
+        readout.hidden = !show;
+        setLowerVisible(show);
+      }
+
+      if (img) {
+        img.addEventListener("click", function () {
+          setLobbyPanel(true);
+        });
+        img.addEventListener("error", function () {
+          setLowerVisible(true);
+        });
+      }
+
+      if (hideBtn) {
+        hideBtn.addEventListener("click", function () {
+          setLobbyPanel(false);
+        });
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var info = spots[btn.dataset.lobbySpot];
+          if (!info) return;
+          btns.forEach(function (b) { b.classList.toggle("is-selected", b === btn); });
+          textEl.innerHTML = info.msg;
+          actionEl.textContent = info.label;
+          actionEl.setAttribute("href", info.href);
+          setLowerVisible(true);
+        });
+      });
+    })();
   </script>
   <script>
     const STUDY_CONFIG = {
@@ -899,8 +934,7 @@
         }
         st.used[a] += 1; saveState(); renderQuota(); $("srNotice").hidden = true; return true;
       }
-
-      function loadBag() {
+            function loadBag() {
         var r = ssGet(BAG_KEY);
         if (r) { try { return Object.assign({ items: [], equipped: "" }, JSON.parse(r)); } catch (e) {} }
         return { items: [], equipped: "" };
@@ -1051,7 +1085,6 @@
 
       function renderStoreAndBag() {
         var bag = loadBag();
-
         $("rpgStoreGrid").innerHTML = CFG.storeItems.map(function (it) {
           var inBag = bag.items.indexOf(it.title) !== -1;
           return '<div class="rpg-card">' +
