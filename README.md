@@ -25,4 +25,4 @@
 - **Ko-fi Membership:** `$2–$199` (`$100` Ko-fi cap with split payment when applicable; final / no refunds) for continuous access and priority refresh.
 - **Weekend Mode (Sesame):** Saturday–Sunday (`Asia/Manila`) developer vacation and auto-filter mode with gray cat Sesame.
 - **Capacity & Local Integrity:** 99.99M unique IPs/month stated capacity ceiling and local `SHA-256` integrity seal.
-- 
+  -
