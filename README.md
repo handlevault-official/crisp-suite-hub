@@ -2,22 +2,32 @@
 
 ![HandleVault 24/7 Night Store](./assets/handlevault-store-night.gif)
 
-<!-- Flashing Neon Announcement Banner (SVG) -->
 <p align="center">
-  <svg width="100%" height="64" viewBox="0 0 860 64" role="img" aria-label="24/7 Digital Utility Announcement: Open 24/7, 3 Focus / 3 Save / 2 Export daily quota with 00:00 Asia/Manila reset, Ko-fi $2-$199, Weekend Sesame mode">
-    <rect x="3" y="3" width="854" height="58" rx="12" fill="#0b1220" stroke="#06b6d4" stroke-width="2.5">
-      <animate attributeName="stroke" values="#06b6d4;#f59e0b;#22c55e;#06b6d4" dur="2.4s" repeatCount="indefinite" />
+  <svg width="100%" height="76" viewBox="0 0 920 76" role="img" aria-label="Flashing Neon Hub Announcement">
+    <defs>
+      <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+    <rect x="4" y="4" width="912" height="68" rx="12" fill="#091120" stroke="#67e8f9" stroke-width="2.5" filter="url(#neonGlow)">
+      <animate attributeName="stroke" values="#67e8f9;#f59e0b;#22c55e;#fb7185;#67e8f9" dur="2.2s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="1;0.45;1;0.6;1" dur="1.4s" repeatCount="indefinite" />
     </rect>
-    <text x="430" y="27" text-anchor="middle" fill="#67e8f9" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" letter-spacing="1.2">
-      ⚡ OPEN 24/7 · DIGITAL UTILITY ONLY (NO INVESTMENT / NO CO-OP / NO SITE LOCK) ⚡
-      <animate attributeName="opacity" values="1;0.35;1;0.65;1" dur="1.8s" repeatCount="indefinite" />
+    <text x="460" y="31" text-anchor="middle" fill="#67e8f9" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="800" letter-spacing="1.2">
+      ✦ FLASHING NEON NOTICE · OPEN 24/7 DIGITAL UTILITY (NO INVESTMENT / NO CO-OP / NO SITE LOCK) ✦
+      <animate attributeName="opacity" values="1;0.25;1;0.5;1" dur="1.3s" repeatCount="indefinite" />
     </text>
-    <text x="430" y="48" text-anchor="middle" fill="#ffd58a" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">
-      3 Focus · 3 Save · 2 Export / Day (00:00 Asia/Manila Reset) · Ko-fi $2–$199 · Sat–Sun Sesame Mode · 99.99M IP/mo Cap
-      <animate attributeName="fill" values="#ffd58a;#9af0b5;#8beafa;#ffd58a" dur="3s" repeatCount="indefinite" />
+    <text x="460" y="55" text-anchor="middle" fill="#ffd58a" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700">
+      3 Focus · 3 Save · 2 Export / Day (00:00 Asia/Manila Reset) · Ko-fi $2–$199 · Sat–Sun Sesame Mode · 99.99M IP/mo · SHA-256
+      <animate attributeName="fill" values="#ffd58a;#9af0b5;#8beafa;#ffc1cd;#ffd58a" dur="2.6s" repeatCount="indefinite" />
     </text>
   </svg>
 </p>
+
 
 ## Hub & Lobby Highlights
 - **Interactive Lobby & Sections:** Store Shelf & Bag (separate from Interactive Apps), Front Desk, Room Doors (timer, checklist, notes, save, export), and Sesame's Corner.
