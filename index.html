@@ -453,7 +453,7 @@ footer{color:#a494c9;text-align:center;font-size:12px;padding:16px}
     <header id="heroStage" class="hero" aria-label="HandleVault comedy live lobby with click-to-reveal companion">
       <button type="button" id="toggleCurtainBtn" class="re-curtain-btn" title="Cover image again">🎭 Curtain</button>
 
-      <img id="lobbyImage" class="slide-next" src="./assets/image_83eb99fd.jpg" alt="Cute gray cat Sesame looking up in a comedy POV greeting. Click to enter the lobby." tabindex="0">
+      <img id="lobbyImage" class="slide-next" src="./assets/mochi-gif1-two-frame-app-filter-inspector.gif" alt="Cute white cute fur ball looking up in a comedy POV greeting. Click to enter the lobby." tabindex="0">
 
       <!-- Click-to-Reveal Overlay -->
       <div id="revealCurtain" class="reveal-curtain" role="button" tabindex="0" aria-label="Click to reveal the lobby image and enter">
@@ -630,40 +630,39 @@ footer{color:#a494c9;text-align:center;font-size:12px;padding:16px}
     $("#comedyQuip").textContent = gags[gagIdx];
   });
 
-  /* Companion Slider Logic (Sesame & Mochi) */
+  /* Companion Slider Logic (Mochi) */
   const slides = [
     {
-      key: "sesame",
-      label: "SESAME · POV (GRAY)",
+      key: "mochi",
+      label: "Mochi · POV (WHITE peach with bow, blush, and front-desk clipboard,)",
       accent: "#38f2ff",
       sources: [
-        "./assets/image_83eb99fd.jpg",
-        "./assets/image_83eb99fd.jpg.jpg",
-        "./assets/image_83eb99fd.png",
-        "./assets/image_5c4ac9f4.jpg"
+        "./assets/mochi-gif1-two-frame-app-filter-inspector.gif",
+        "./assets/mochi-gif1-two-frame-app-filter-inspector.gif",
+        "./assets/mochi-gif1-two-frame-app-filter-inspector.gif",
+    
       ],
-      alt: "Cute gray cat Sesame looking up in a comedy POV greeting. Click to enter the lobby.",
+      alt: "Cute fur ball Mochi looking up in a comedy POV greeting. Click to enter the lobby.",
       lines: [
-        "Meow! Opened the page at 2 AM again? I'm not judging... okay maybe a little. Tap to enter!",
-        "Daily free pace: 3 focus, 3 save, 2 export (resets 00:00 Asia/Manila). Zero site lock drama!",
-        "Sat–Sun (Asia/Manila) is dev vacation on web—I run auto-filter while you review & laugh!"
-      ]
+   - Frame 1 (Hook/Comedy): "Keep Mochi's funny reaction to the user having 19 tabs open ("Welcome in! Why do you have 19 tabs open? Where is the app? Is it hiding?").
+   - Frame 2 (Actual App Tip): "Show a clean, animated UI action inside the app: clicking a Collection Filter button (All Apps, Crisp Suite, Crisp Pixel, Garden of Eden), tapping an App Card, and opening it from the App Inspector panel.
+   - Mochi's Frame 2 POV Line: "Plot twist: all 12 apps live right here! Pick a filter, tap a card, and launch from the Inspector—close those 18 extra tabs bestie."
+        ]
     },
     {
       key: "mochi",
-      label: "MOCHI · POV (WHITE)",
+      label: "MOCHI · POV (WHITE with peach bow, blush, and front-desk clipboard,)",
       accent: "#ff85d0",
       sources: [
-        "./assets/image_997281be.jpg",
-        "./assets/image_997281be.png",
-        "./assets/image_997281be.jpg.png",
-        "./assets/Screengrab-20261202-115127.png"
+        "./assets/mochi-gif2-two-frame-room-save-quota.gif",
+        "./assets/mochi-gif2-two-frame-room-save-quota.gif",
+        "./assets/mochi-gif2-two-frame-room-save-quota.gif",
       ],
       alt: "Cute white cat Mochi ready to accompany your comedy review session. Click to enter the lobby.",
       lines: [
-        "Hi bestie! I'm Mochi—here to keep your study vibe bright, silly, and 10% less stressful!",
-        "Pop into Room Doors for timer, checklist, and notes before your brain starts buffering.",
-        "Slide back to Sesame anytime—your bag, notes, and daily pace stay safe!"
+   - Frame 1 (Hook/Comedy): "Keep Mochi at the Front Desk with the Room Doors ("Pick a door, any door! No, not that one. Okay, that one is fine too.").
+   - Frame 2 (Actual App Tip): "Show the inside of the Focus & Planning Room in action: the 25:00 timer, checking off a task, typing in Room Notes, clicking Save / Export, plus a small badge showing the free daily pace (3 focus, 3 save, 2 export · resets 00:00 Asia/Manila) and a quick nod to Store/Bag & Sesame's weekend corner.
+   - Mochi's Frame 2 POV Line: "Inside Room Doors: run your 25:00 timer, check tasks, and hit Save before your brain buffers! Free daily pace resets 00:00 Manila time—zero stress."
       ]
     }
   ];
