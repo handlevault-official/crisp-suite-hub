@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#130f26">
+<title>HandleVault × Crisp Suite — Comedy Live Lobby</title>
+
+<!-- Google Tag Manager -->
+<script>
+  var GA_MEASUREMENT_ID = "G-MD145YHSEB";
+  var GTM_CONTAINER_ID = "GTM-NCH45NF3";
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer',GTM_CONTAINER_ID);
+</script>
+<!-- End Google Tag Manager -->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MD145YHSEB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', GA_MEASUREMENT_ID);
+</script>
+
+<style>
+:root{
+  --bg:#120e24;
+  --bg-glow:#2b184d;
+  --panel:#1b1534;
+  --panel-alt:#241c44;
+  --ink:#fff9f2;
+  --muted:#cbbfe6;
+  --line:#45366e;
+  --cyan:#38f2ff;
+  --cyan-dark:#06262e;
+  --amber:#ffbe3b;
+  --pink:#ff6ec7;
+  --green:#4ade80;
+  --red:#fb7185;
+  --radius:14px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 18% 8%, #3a1c6e 0, transparent 42%),
+    radial-gradient(circle at 85% 14%, #0f3b5c 0, transparent 38%),
+    linear-gradient(180deg, #16102c 0%, #0d091c 100%);
+  color:var(--ink);
+  font:15px/1.55 "Trebuchet MS", "Comic Sans MS", system-ui, -apple-system, sans-serif;
+  min-height:100vh;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--cyan);
+  outline-offset:3px;
+}
+
+#app{max-width:1180px;margin:0 auto;padding:18px}
+
+/* Comedy TikTok / Sitcom Top Strip */
+.comedy-marquee{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:10px 16px;
+  margin-bottom:14px;
+  border:2px solid #6a4fa3;
+  border-radius:999px;
+  background:linear-gradient(90deg, rgba(58,28,110,.82), rgba(24,49,84,.82));
+  box-shadow:0 8px 24px #0007;
+  font-size:13px;
+}
+.comedy-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 10px;
+  border-radius:999px;
+  background:var(--amber);
+  color:#1d1200;
+  font-weight:900;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  font-size:11px;
+}
+.comedy-quip{
+  flex:1;
+  min-width:220px;
+  color:#fff0c2;
+  font-weight:700;
+}
+.btn-gag{
+  border:2px solid var(--pink);
+  background:#2d1542;
+  color:#ffd6f0;
+  border-radius:999px;
+  padding:5px 12px;
+  font-size:12px;
+  font-weight:800;
+  transition:transform .14s ease, background .14s ease;
+}
+.btn-gag:hover{background:#471d68;transform:rotate(-1.5deg) scale(1.03)}
+
+/* Hero Stage & Click-to-Reveal Curtain */
+.hero{
+  position:relative;
+  max-width:540px;
+  margin:0 auto;
+  aspect-ratio:3 / 4;
+  border:3px solid #7c5ec2;
+  border-radius:20px;
+  overflow:hidden;
+  background:#140f29;
+  box-shadow:0 22px 60px #000b, 0 0 0 4px #1e1538;
+}
+#lobbyImage{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  cursor:pointer;
+  transition:transform .35s cubic-bezier(.22,1,.36,1), filter .35s ease;
+}
+.hero.revealed #lobbyImage{
+  transform:scale(1.02);
+}
+#lobbyImage.slide-next{animation:comedySlideRight .3s cubic-bezier(.22,1,.36,1)}
+#lobbyImage.slide-prev{animation:comedySlideLeft .3s cubic-bezier(.22,1,.36,1)}
+@keyframes comedySlideRight{
+  from{opacity:.25;transform:translateX(30px) rotate(1.5deg)}
+  to{opacity:1;transform:translateX(0) rotate(0)}
+}
+@keyframes comedySlideLeft{
+  from{opacity:.25;transform:translateX(-30px) rotate(-1.5deg)}
+  to{opacity:1;transform:translateX(0) rotate(0)}
+}
+
+/* Click-to-Reveal Stage Curtain */
+.reveal-curtain{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:24px 20px 100px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255,110,199,.24), transparent 55%),
+    linear-gradient(180deg, rgba(19,13,41,.86) 0%, rgba(13,9,28,.94) 100%);
+  backdrop-filter:blur(5px);
+  cursor:pointer;
+  transition:opacity .35s ease, visibility .35s ease;
+}
+.reveal-curtain.curtain-open{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.curtain-tag{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  background:rgba(56,242,255,.16);
+  border:1.5px solid var(--cyan);
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+.curtain-title{
+  margin:0 0 8px;
+  font-size:clamp(22px, 5vw, 32px);
+  line-height:1.15;
+  color:#fff;
+  text-shadow:0 4px 18px #000;
+}
+.curtain-sub{
+  margin:0 0 16px;
+  max-width:340px;
+  font-size:13px;
+  color:#e4d9ff;
+}
+.curtain-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 20px;
+  border:3px solid #fff;
+  outline:3px solid #120c24;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--amber), var(--pink));
+  color:#170b24;
+  font-weight:900;
+  font-size:14px;
+  box-shadow:0 10px 26px #0009;
+  animation:curtainBounce 1.8s ease-in-out infinite;
+}
+@keyframes curtainBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+
+.re-curtain-btn{
+  position:absolute;
+  top:12px;
+  right:12px;
+  z-index:5;
+  padding:5px 11px;
+  border-radius:999px;
+  border:1.5px solid rgba(255,255,255,.45);
+  background:rgba(15,10,30,.78);
+  color:#ffe39f;
+  font-size:11px;
+  font-weight:800;
+  transition:background .15s ease, transform .15s ease;
+}
+.re-curtain-btn:hover{background:rgba(44,24,78,.95);transform:scale(1.04)}
+
+.image-fallback{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  height:100%;
+  padding:24px;
+  background:linear-gradient(135deg,#251547,#12354f 55%,#181030);
+  color:#f8fafc;
+  cursor:pointer;
+}
+.image-fallback strong{display:block;font-size:clamp(24px,4vw,38px);letter-spacing:.04em}
+.image-fallback p{color:#d8c8f5;max-width:440px}
+
+/* Side-by-Side Stage + Scrollbar Rail (Always on Right or Left Side, Never Below Image) */
+.stage-side-layout{
+  display:grid;
+  grid-template-columns:minmax(0, 520px) 136px;
+  gap:14px;
+  justify-content:center;
+  align-items:center;
+  max-width:700px;
+  margin:0 auto;
+}
+.stage-side-layout.rail-on-left .hero{
+  order:2;
+}
+.stage-side-layout.rail-on-left .gif-side-rail{
+  order:1;
+}
+.stage-side-layout .hero{
+  margin:0;
+  width:100%;
+  max-width:none;
+}
+.gif-side-rail{
+  width:100%;
+  max-height:460px;
+  padding:10px 8px;
+  border:2px solid #7c5ec2;
+  border-radius:16px;
+  background:rgba(20,14,41,.92);
+  box-shadow:0 14px 32px #0009;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.gif-side-swap-btn{
+  width:100%;
+  padding:5px 6px;
+  border:1.5px solid var(--cyan);
+  border-radius:8px;
+  background:#18243d;
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:900;
+  transition:background .14s ease, transform .14s ease;
+}
+.gif-side-swap-btn:hover{
+  background:#23385e;
+  transform:scale(1.02);
+}
+.gif-rail-label{
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.08em;
+  color:var(--amber);
+}
+.gif-side-scroll{
+  width:100%;
+  max-height:210px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  scroll-snap-type:y mandatory;
+  padding-right:4px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--cyan) #1b1334;
+}
+.gif-side-scroll::-webkit-scrollbar{
+  width:7px;
+}
+.gif-side-scroll::-webkit-scrollbar-track{
+  background:#1b1334;
+  border-radius:999px;
+}
+.gif-side-scroll::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg, var(--cyan), var(--pink));
+  border-radius:999px;
+}
+.gif-thumb-card{
+  width:100%;
+  min-height:56px;
+  flex:0 0 auto;
+  scroll-snap-align:start;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:8px 6px;
+  border:2px solid #574187;
+  border-radius:10px;
+  background:linear-gradient(180deg,#231840,#160f2e);
+  color:var(--ink);
+  font-size:11px;
+  font-weight:800;
+  line-height:1.25;
+  transition:border-color .14s ease, transform .14s ease, background .14s ease;
+}
+.gif-thumb-card:hover{
+  border-color:var(--cyan);
+  transform:translateY(-1px);
+}
+.gif-thumb-card.active{
+  border-color:var(--cyan);
+  background:linear-gradient(180deg, rgba(56,242,255,.24), rgba(255,110,199,.2));
+  color:#fff;
+}
+.gif-arrow-stack{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.gif-arrow-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:36px;
+  border:2px solid #8a6fd1;
+  border-radius:10px;
+  background:linear-gradient(180deg,#251847,#160f2e);
+  color:#fff;
+  font-size:15px;
+  box-shadow:0 6px 14px #0007;
+  transition:transform .14s ease, border-color .14s ease, background .14s ease;
+}
+.gif-arrow-btn:hover{
+  transform:translateY(-1px);
+  border-color:var(--cyan);
+  background:linear-gradient(180deg,#342263,#1e1440);
+}
+.gif-arrow-btn:active{transform:translateY(0)}
+.gif-counter{
+  font-size:11px;
+  font-weight:900;
+  color:var(--muted);
+  letter-spacing:.04em;
+}
+
+.hidden{display:none!important}
+#lobbyUI{margin-top:16px}
+.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.btn{
+  border:2px solid #574187;
+  background:linear-gradient(180deg,#231840,#18112e);
+  color:var(--ink);
+  border-radius:var(--radius);
+  padding:11px 14px;
+  font-weight:800;
+  transition:background .15s,border-color .15s,transform .15s,box-shadow .15s;
+}
+.btn:hover{
+  background:linear-gradient(180deg,#32225c,#21163d);
+  border-color:var(--cyan);
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px #0006;
+}
+.btn:active{transform:translateY(0)}
+.btn.active,.filter-btn.active{
+  background:linear-gradient(90deg,var(--cyan),#7cf7ff);
+  color:var(--cyan-dark);
+  border-color:#ffffff;
+}
+.btn.amber{border-color:#c28519;color:#ffe08c}
+.btn.pixel{border-color:#159bb3;color:#9cf5ff}
+.btn.garden{border-color:#239c56;color:#a4f7c4}
+.btn.danger{border-color:#c44d67;color:#ffc9d5}
+
+.readout{
+  margin:12px 0;
+  padding:14px 16px;
+  border:2px solid #59438a;
+  border-radius:12px;
+  background:linear-gradient(135deg,#1d1438,#141d38);
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.readout p{margin:0;color:#f3ecff}
+.readout strong{color:var(--amber)}
+.action-link{display:inline-flex;text-decoration:none;align-items:center;justify-content:center}
+
+#hvLowerHub{margin-top:14px}
+.panel{
+  background:linear-gradient(145deg,#1d1536,#141026);
+  border:2px solid #3c2c63;
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:14px;
+  box-shadow:0 10px 26px #0005;
+}
+.panel h2,.panel h3{margin:0 0 10px}
+.panel h2{font-size:20px;color:#fff5d6}
+.panel h3{font-size:16px;color:var(--cyan)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stack{display:grid;gap:9px}
+.item,.app-card,.room-card{
+  background:#130e24;
+  border:1.5px solid #392961;
+  border-radius:12px;
+  padding:12px;
+}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.pill{
+  display:inline-block;
+  margin-top:4px;
+  font-size:11px;
+  font-weight:800;
+  padding:3px 8px;
+  border-radius:99px;
+  background:#2d204f;
+  color:#f5efff;
+}
+input,textarea{
+  width:100%;
+  background:#0e0a1c;
+  color:var(--ink);
+  border:1.5px solid #4c397a;
+  border-radius:10px;
+  padding:10px;
+}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-weight:800;margin:9px 0 5px;color:#f3eaff}
+.timer{font-size:34px;font-weight:900;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--amber)}
+.check-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #2b204a}
+.check-row input{width:auto}
+.check-row.done span{text-decoration:line-through;color:#8e7eb3}
+.app-layout{display:grid;grid-template-columns:1.4fr .8fr;gap:12px;margin-top:10px}
+.app-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:0}
+.app-card{cursor:pointer;text-align:left;color:var(--ink);width:100%;transition:border-color .15s,background .15s,transform .15s}
+.app-card:hover,.app-card.selected{border-color:var(--cyan);background:#21173d;transform:translateY(-1px)}
+.app-card strong{display:block;margin-bottom:2px}
+.accent-crisp{color:var(--amber)}
+.accent-pixel{color:var(--cyan)}
+.accent-garden{color:var(--green)}
+.inspector{
+  border:2px solid #4d397d;
+  background:#110c21;
+  border-radius:12px;
+  padding:14px;
+  min-height:180px;
+}
+.notice{
+  border-left:4px solid var(--amber);
+  padding:10px 13px;
+  background:#291d36;
+  color:#ffe7b8;
+  border-radius:8px;
+}
+footer{color:#a494c9;text-align:center;font-size:12px;padding:16px}
+
+@media(max-width:760px){
+  .spot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .section-grid,.app-layout{grid-template-columns:1fr}
+  .app-list{grid-template-columns:1fr}
+  #app{padding:10px}
+  .stage-side-layout{
+    grid-template-columns:minmax(0, 1fr) 92px;
+    gap:8px;
+    align-items:stretch;
+  }
+  .gif-side-rail{
+    max-height:none;
+    padding:8px 6px;
+    gap:6px;
+  }
+  .gif-side-scroll{
+    max-height:175px;
+  }
+  .gif-thumb-card{
+    min-height:48px;
+    font-size:10px;
+    padding:6px 4px;
+  }
+  .gif-arrow-btn{
+    height:32px;
+    font-size:13px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NCH45NF3"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div id="app">
+    <!-- Comedy Sitcom / TikTok Vibe Bar -->
+    <div class="comedy-marquee" role="region" aria-label="Comedy live lobby banter">
+      <span class="comedy-badge">😂 Live Comedy Lobby</span>
+      <span id="comedyQuip" class="comedy-quip">Reviewing without crying? Bold move. Mochi brought snacks (imaginary, zero calories).</span>
+      <button type="button" id="nextGagBtn" class="btn-gag">🎲 Next Joke</button>
+    </div>
+
+    <div id="stageWithSideRail" class="stage-side-layout rail-on-right">
+      <header id="heroStage" class="hero" aria-label="HandleVault comedy live lobby with click-to-reveal companion">
+        <button type="button" id="toggleCurtainBtn" class="re-curtain-btn" title="Cover image again">🎭 Curtain</button>
+
+        <img id="lobbyImage" class="slide-next" src="./assets/mochi-gif1-two-frame-app-filter-inspector.gif" alt="Cute white furball Mochi with peach bow and front-desk clipboard in a comedy POV greeting. Click to enter the lobby." tabindex="0">
+
+        <!-- Click-to-Reveal Overlay -->
+        <div id="revealCurtain" class="reveal-curtain" role="button" tabindex="0" aria-label="Click to reveal the lobby image and enter">
+          <span class="curtain-tag">🎬 TikTok Comedy Energy · Live 24/7</span>
+          <h1 class="curtain-title">Tap to Reveal the Chaos (and Your Review Hub)</h1>
+          <p class="curtain-sub">Serious studying is optional. Laughing, checking your bag, and dodging burnout are mandatory.</p>
+          <span class="curtain-btn">✨ Click to Reveal Lobby Image</span>
+        </div>
+
+        <div id="imageFallback" class="image-fallback hidden" tabindex="0">
+          <div>
+            <strong>HANDLEVAULT <span style="color:#38f2ff">×</span> CRISP SUITE</strong>
+            <p>The lobby artwork is playing hide-and-seek. Click here anyway—the comedy hub is wide open!</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Side Scrollbar Slide Rail on Right / Left Side of Stage (Never Below Image) -->
+      <aside id="gifSideRail" class="gif-side-rail" role="region" aria-label="GIF slide rail with side scrollbar">
+        <button type="button" id="swapSideBtn" class="gif-side-swap-btn" title="Move slide rail to left or right side">⇄ Left/Right</button>
+        <div class="gif-rail-label">SIDE SLIDES</div>
+        <div id="gifSideScroll" class="gif-side-scroll" aria-label="Scrollable GIF slides">
+          <button type="button" class="gif-thumb-card active" data-slide-index="0">🎬 Slide 1 · Apps</button>
+          <button type="button" class="gif-thumb-card" data-slide-index="1">🎬 Slide 2 · Rooms</button>
+        </div>
+        <div class="gif-arrow-stack">
+          <button type="button" id="prevGifBtn" class="gif-arrow-btn" aria-label="Previous GIF">◀️</button>
+          <span id="gifSlideCounter" class="gif-counter">1 / 2</span>
+          <button type="button" id="nextGifBtn" class="gif-arrow-btn" aria-label="Next GIF">▶️</button>
+        </div>
+      </aside>
+    </div>
+
+    <div id="lobbyUI" class="hidden">
+      <nav class="spot-grid" aria-label="Lobby locations">
+        <button class="btn spot-btn" data-spot="store">🛍️ Store &amp; Bag</button>
+        <button class="btn spot-btn" data-spot="desk">📜 Front Desk</button>
+        <button class="btn spot-btn" data-spot="rooms">🚪 Room Doors</button>
+        <button class="btn spot-btn" data-spot="sesame">🐈 Cat Drama</button>
+      </nav>
+      <div class="readout" id="readout">
+        <p><strong id="readoutTitle">Welcome, main character.</strong> <span id="readoutText">Pick a spot in the lobby before your brain buffers.</span></p>
+        <div class="row">
+          <a id="spotAction" class="btn action-link hidden" href="#hvLowerHub">Jump in</a>
+          <button id="hideLobby" class="btn">Hide Lobby</button>
+        </div>
+      </div>
+
+      <main id="hvLowerHub">
+        <section class="panel" id="storeSection">
+          <h2>🛍️ Store Shelf &amp; Bag</h2>
+          <p class="muted small">Digital utility items only. No fake get-rich schemes—just fun props for your study room, separate from Interactive Apps.</p>
+          <div class="section-grid">
+            <div>
+              <h3>Store Shelf</h3>
+              <div id="storeItems" class="stack"></div>
+            </div>
+            <div>
+              <h3>🎒 Your Bag <span class="pill" id="bagCount">0 items</span></h3>
+              <div id="bagItems" class="stack"><p class="muted">Your bag is empty. Even the cats packed more snacks.</p></div>
+              <h3 style="margin-top:16px">Equipped for your room</h3>
+              <p id="equippedItem" class="muted">Nothing equipped yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="frontDeskSection">
+          <h2>📜 Front Desk</h2>
+          <p class="muted">Zero corporate stiffness. Open 24/7 with no global site lock or ban screen.</p>
+          <div class="row">
+            <button class="btn inquiry-btn" data-inquiry="quota">Free quota &amp; 00:00 reset</button>
+            <button class="btn inquiry-btn" data-inquiry="kofi">Ko-fi membership terms</button>
+            <button class="btn inquiry-btn" data-inquiry="weekend">Weekend &amp; Sesame</button>
+          </div>
+          <div id="deskAnswer" class="notice" style="margin-top:12px" aria-live="polite">Click a button above if you want the non-boring rules breakdown.</div>
+
+          <div class="panel" style="margin:14px 0 0;background:#110b24">
+            <h3>Daily usage &amp; Member access</h3>
+            <div id="quotaReadout" class="small muted"></div>
+            <p class="small muted">Reset due in: <strong id="resetCountdown">calculating…</strong></p>
+            <div class="row" style="margin-top:8px">
+              <input id="memberCodeInput" placeholder="Member access code" autocomplete="off" style="max-width:250px">
+              <button id="unlockMember" class="btn">Unlock</button>
+              <button id="refreshMember" class="btn hidden">Priority refresh</button>
+              <button id="leaveMember" class="btn danger hidden">Remove code</button>
+              <a class="btn action-link amber" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+            </div>
+            <p class="small muted" id="memberStatus" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="panel" id="roomsSection">
+          <h2>🚪 Room Doors</h2>
+          <p class="muted">Step inside your focus room, set a timer, check off tasks before daydreaming, and save or export notes.</p>
+          <div class="room-card">
+            <div class="row" style="justify-content:space-between">
+              <div><strong>Focus &amp; Planning Room</strong><div class="muted small">Where reviewers pretend they aren't checking their phone every 4 minutes</div></div>
+              <button id="enterRoom" class="btn active">Enter Room</button>
+            </div>
+            <div id="roomInterior" class="hidden" style="margin-top:15px">
+              <div class="timer" id="timerDisplay">25:00</div>
+              <div class="row">
+                <button id="startPause" class="btn active">Start focus</button>
+                <button id="resetTimer" class="btn">Reset</button>
+              </div>
+              <label for="taskInput">Checklist item</label>
+              <div class="row"><input id="taskInput" placeholder="Add a task before forgetting it in 3 seconds…" maxlength="120"><button id="addTask" class="btn">Add</button></div>
+              <div id="checklist" class="stack" style="margin-top:8px"></div>
+              <label for="roomNotes">Room notes</label>
+              <textarea id="roomNotes" placeholder="Jot down study notes, plot twists, or reminder not to stare at the wall…"></textarea>
+              <div class="row" style="margin-top:10px">
+                <button id="saveRoom" class="btn">Save</button>
+                <button id="exportRoom" class="btn amber">Export</button>
+                <span class="small muted" id="roomMessage" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="sesameSection">
+          <h2>🐈 Mochi &amp; Sesame's Corner</h2>
+          <p>Sesame is the hub's gray-cat weekend companion. On Saturday and Sunday (Asia/Manila), developer vacation and auto-filter mode are displayed here while Mochi keeps the front desk cheerful.</p>
+          <div id="mochiStatus" class="notice" aria-live="polite">Checking Manila day…</div>
+        </section>
+
+        <section class="panel" id="appsSection">
+          <h2>🧭 Interactive Apps — separate from Bag</h2>
+          <p class="muted small">Pick a collection filter, tap any app card, and launch it in the inspector.</p>
+          <div class="row" id="appFilters">
+            <button class="btn filter-btn active" data-filter="all">All Apps</button>
+            <button class="btn filter-btn amber" data-filter="crisp">Crisp Suite</button>
+            <button class="btn filter-btn pixel" data-filter="pixel">Crisp Pixel</button>
+            <button class="btn filter-btn garden" data-filter="garden">Garden of Eden</button>
+          </div>
+          <div class="app-layout">
+            <div id="appList" class="app-list"></div>
+            <aside class="inspector" id="appInspector" aria-live="polite">
+              <strong>App Inspector</strong><p class="muted small">Tap any app card to see what chaos/utility it launches.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>🔐 Integrity &amp; Service Notes</h2>
+          <p class="muted small">A SHA-256 digest is calculated for locally stored quota, room state, and member-code records. This detects accidental or unsophisticated edits; it is not server authentication and cannot prevent a user from modifying browser storage or JavaScript.</p>
+          <div class="row"><span class="pill">Digital utility only</span><span class="pill">No investment</span><span class="pill">No co-op</span><span class="pill">No returns / shares / profit-sharing</span></div>
+          <p class="small muted" id="integrityStatus">Integrity seal: initializing…</p>
+          <p class="small muted">Stated capacity ceiling: 99.99M unique IPs/month (planning statement, not a verified hosting guarantee).</p>
+        </section>
+      </main>
+    </div>
+    <footer>HandleVault × Crisp Suite · Comedy live lobby · 24/7 digital utility hub</footer>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const STORAGE_KEY = "hvCrispRpgStateV1";
+  const FREE_LIMITS = {sessions:3,saves:3,exports:2};
+  const MEMBER_CODE_HASHES = [];
+
+  /* Comedy Banter Strip */
+  const gags = [
+    "Reviewing without crying? Bold move. Sesame and Mochi brought snacks (imaginary, zero calories).",
+    "Pro tip: Reading one sentence 7 times doesn't count as speed-reading, bestie.",
+    "Mochi says: 'Hydrate first, panic second.' Sesame says: 'Or nap now, review later.'",
+    "If the notes start making zero sense, congrats—you have officially entered deep focus mode."
+  ];
+  let gagIdx = 0;
+  $("#nextGagBtn").addEventListener("click", () => {
+    gagIdx = (gagIdx + 1) % gags.length;
+    $("#comedyQuip").textContent = gags[gagIdx];
+  });
+
+  /* GIF Slider Logic with Side Scrollbar + ◀️ ▶️ Controls */
+  const slides = [
+    {
+      key: "mochi-apps",
+      sources: [
+        "./assets/mochi-gif1-two-frame-app-filter-inspector.gif",
+        "./mochi-gif1-two-frame-app-filter-inspector.gif"
+      ],
+      alt: "Mochi comedy GIF showing how to filter Interactive Apps and open them from the App Inspector."
+    },
+    {
+      key: "mochi-rooms",
+      sources: [
+        "./assets/mochi-gif2-two-frame-room-save-quota.gif",
+        "./mochi-gif2-two-frame-room-save-quota.gif"
+      ],
+      alt: "Mochi comedy GIF showing Room Doors, 25:00 timer, Save/Export, and 00:00 Manila reset."
+    }
+  ];
+
+  let slideIdx = 0;
+  const savedCompanion = localStorage.getItem("hv_companion");
+  const foundCompanion = slides.findIndex(s => s.key === savedCompanion);
+  if (foundCompanion >= 0) slideIdx = foundCompanion;
+  let srcTry = 0;
+  let imageRevealed = false;
+
+  function setCurtain(open) {
+    imageRevealed = open;
+    $("#revealCurtain").classList.toggle("curtain-open", open);
+    $("#heroStage").classList.toggle("revealed", open);
+  }
+
+  function applyRailSide(side) {
+    const layout = $("#stageWithSideRail");
+    if (!layout) return;
+    const isLeft = side === "left";
+    layout.classList.toggle("rail-on-left", isLeft);
+    layout.classList.toggle("rail-on-right", !isLeft);
+    localStorage.setItem("hv_gif_rail_side", isLeft ? "left" : "right");
+  }
+
+  const savedSide = localStorage.getItem("hv_gif_rail_side");
+  if (savedSide === "left" || savedSide === "right") {
+    applyRailSide(savedSide);
+  }
+
+  $("#swapSideBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const layout = $("#stageWithSideRail");
+    const nextSide = layout?.classList.contains("rail-on-left") ? "right" : "left";
+    applyRailSide(nextSide);
+  });
+
+  function syncSideScroll(targetIdx) {
+    const cards = $$(".gif-thumb-card");
+    cards.forEach((c, idx) => c.classList.toggle("active", idx === targetIdx));
+    const activeCard = cards[targetIdx];
+    if (activeCard) {
+      activeCard.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+    }
+  }
+
+  function applySlide(dir = "next", resetSrc = true) {
+    const lobbyImg = $("#lobbyImage");
+    const fallback = $("#imageFallback");
+    const counter = $("#gifSlideCounter");
+    if (!lobbyImg) return;
+
+    const current = slides[slideIdx];
+    if (resetSrc) srcTry = 0;
+
+    localStorage.setItem("hv_companion", current.key);
+    if (counter) counter.textContent = `${slideIdx + 1}/${slides.length}`;
+    syncSideScroll(slideIdx);
+
+    fallback?.classList.add("hidden");
+    lobbyImg.classList.remove("hidden", "slide-next", "slide-prev");
+    void lobbyImg.offsetWidth;
+    lobbyImg.classList.add(dir === "prev" ? "slide-prev" : "slide-next");
+    lobbyImg.alt = current.alt;
+    lobbyImg.src = current.sources[srcTry];
+  }
+
+  $$(".gif-thumb-card").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const target = Number(btn.dataset.slideIndex);
+      if (Number.isNaN(target)) return;
+      const dir = target < slideIdx ? "prev" : "next";
+      slideIdx = target;
+      setCurtain(true);
+      applySlide(dir, true);
+    });
+  });
+
+  $("#prevGifBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    setCurtain(true);
+    slideIdx = (slideIdx - 1 + slides.length) % slides.length;
+    applySlide("prev", true);
+  });
+
+  $("#nextGifBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    setCurtain(true);
+    slideIdx = (slideIdx + 1) % slides.length;
+    applySlide("next", true);
+  });
+
+  $("#revealCurtain").addEventListener("click", () => {
+    setCurtain(true);
+    openLobby();
+  });
+  $("#revealCurtain").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setCurtain(true);
+      openLobby();
+    }
+  });
+  $("#toggleCurtainBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    setCurtain(!imageRevealed);
+  });
+
+  const STORE = [
+    {id:"focus-kit",name:"Focus Room Kit",desc:"Calms your study desk when chapters look like ancient hieroglyphics.",kind:"Room utility"},
+    {id:"planner",name:"Planner Token",desc:"Helps you plan tasks so you don't wing the entire syllabus.",kind:"Planning"},
+    {id:"pixel-frame",name:"Crisp Pixel Frame",desc:"Adds instant sitcom/arcade charm to your room setup.",kind:"Decoration"}
+  ];
+  const APPS = [
+    {id:"arawan",name:"Arawan Petsa Peligro",group:"crisp",source:"Vercel App",desc:"Date & schedule check utility on Vercel.",url:"https://arawan-petsa-peligro.vercel.app"},
+    {id:"reset-planner",name:"Daily Reset Planner",group:"crisp",source:"Vercel App",desc:"Daily reset planner utility on Vercel.",url:"https://planners-daily-reset-planner.vercel.app"},
+    {id:"kuryente",name:"Kuryente Check",group:"pixel",source:"Vercel App",desc:"Power & utility check tool on Vercel.",url:"https://kuryente-check-zeta.vercel.app"},
+    {id:"garden-nb",name:"Garden of Eden Notebook",group:"garden",source:"Vercel App",desc:"Study notebook & entry utility on Vercel.",url:"https://garden-of-eden-notebook.vercel.app"},
+    {id:"invite-studio",name:"Delusional Invite Studio",group:"pixel",source:"Vercel App",desc:"Invite studio utility on Vercel.",url:"https://delusional-invite-studio.vercel.app"},
+    {id:"couscous",name:"Reimagined Couscous",group:"pixel",source:"Vercel App",desc:"Crisp Pixel interactive utility on Vercel.",url:"https://reimagined-couscous-gold.vercel.app"},
+    {id:"mission-gate",name:"crisp-mission-gate",group:"crisp",source:"GitHub Crisp App",desc:"Mission gate live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-mission-gate/"},
+    {id:"proposal-gate",name:"crisp-proposal-gate",group:"crisp",source:"GitHub Crisp App",desc:"Proposal gate live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-proposal-gate/"},
+    {id:"launch-gate",name:"crisp-launch-gate",group:"crisp",source:"GitHub Crisp App",desc:"Launch gate live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-launch-gate/"},
+    {id:"milestone-gate",name:"crisp-milestone-gate",group:"crisp",source:"GitHub Crisp App",desc:"Milestone gate live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-milestone-gate/"},
+    {id:"master-gate",name:"crisp-master-gate",group:"garden",source:"GitHub Crisp App",desc:"Master gate live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-master-gate/"},
+    {id:"gate-invite",name:"crisp-gate-invite",group:"pixel",source:"GitHub Crisp App",desc:"Gate invite live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-gate-invite/"}
+  ];
+
+  const defaultState = () => ({
+    bag:[], equipped:null, tasks:[], notes:"",
+    usage:{date:manilaDate(),sessions:0,saves:0,exports:0},
+    memberHash:null, filter:"all", selectedApp:null
+  });
+  function manilaParts(date=new Date()){
+    const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date);
+    return Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  }
+  function manilaDate(){const p=manilaParts();return `${p.year}-${p.month}-${p.day}`;}
+  let state;
+  try { state={...defaultState(),...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}; }
+  catch { state=defaultState(); }
+  if(!state.usage || state.usage.date!==manilaDate()) state.usage={date:manilaDate(),sessions:0,saves:0,exports:0};
+  state.bag=Array.isArray(state.bag)?state.bag:[];
+  state.tasks=Array.isArray(state.tasks)?state.tasks:[];
+  let timerSeconds=25*60, timerInterval=null, running=false;
+
+  async function sha256(value){
+    if(!crypto.subtle) return "unavailable (requires HTTPS or localhost)";
+    const bytes=new TextEncoder().encode(value);
+    const digest=await crypto.subtle.digest("SHA-256",bytes);
+    return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  function isMember(){
+    return Boolean(state.memberHash && MEMBER_CODE_HASHES.includes(state.memberHash));
+  }
+  async function persist(){
+    const payload=JSON.stringify(state);
+    localStorage.setItem(STORAGE_KEY,payload);
+    const seal=await sha256(payload);
+    $("#integrityStatus").textContent="SHA-256 integrity seal: "+seal;
+    return seal;
+  }
+  function updateQuota(){
+    if(state.usage.date!==manilaDate()) state.usage={date:manilaDate(),sessions:0,saves:0,exports:0};
+    const member=isMember();
+    $("#quotaReadout").textContent=member
+      ? `Member: continuous access & priority refresh · Recorded today: ${state.usage.sessions} sessions · ${state.usage.saves} saves · ${state.usage.exports} exports`
+      : `Focus sessions ${state.usage.sessions}/${FREE_LIMITS.sessions} · Saves ${state.usage.saves}/${FREE_LIMITS.saves} · Exports ${state.usage.exports}/${FREE_LIMITS.exports}`;
+    $("#refreshMember").classList.toggle("hidden",!member);
+    $("#leaveMember").classList.toggle("hidden",!member);
+  }
+  function quotaAllowed(type){
+    if(isMember()) return true;
+    updateQuota();
+    if(state.usage[type]>=FREE_LIMITS[type]){
+      $("#roomMessage").textContent=`Free ${type} quota used. Reset at 00:00 Asia/Manila.`;
+      $("#deskAnswer").textContent=`Your free ${type} allowance is used for today. The daily counter resets at 00:00 Asia/Manila (no global site lock or ban screen).`;
+      return false;
+    }
+    return true;
+  }
+  function updateCountdown(){
+    const p=manilaParts();
+    const now=new Date();
+    const manilaNow=new Date(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}+08:00`);
+    const next=new Date(`${p.year}-${p.month}-${p.day}T00:00:00+08:00`);
+    next.setDate(next.getDate()+1);
+    let sec=Math.max(0,Math.floor((next-manilaNow)/1000));
+    const h=String(Math.floor(sec/3600)).padStart(2,"0");
+    const m=String(Math.floor(sec%3600/60)).padStart(2,"0");
+    const s=String(sec%60).padStart(2,"0");
+    $("#resetCountdown").textContent=`${h}:${m}:${s} (Asia/Manila)`;
+    const day=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",weekday:"long"}).format(now);
+    const weekend=day==="Saturday"||day==="Sunday";
+    $("#mochiStatus").textContent=weekend
+      ?"🐈 Mochi & Sesame say: Weekend dev vacation + auto-filter mode active! Still open 24/7 while you review and laugh."
+      :"🐈 Mochi & Sesame say: Lobby open 24/7! Weekend developer-vacation auto-filter mode runs Saturday–Sunday (Asia/Manila).";
+  }
+  function openLobby(){
+    setCurtain(true);
+    $("#lobbyUI").classList.remove("hidden");
+    $("#hvLowerHub").classList.remove("hidden");
+    $("#readout").classList.remove("hidden");
+    $$(".spot-btn").forEach(b=>b.classList.remove("active"));
+  }
+  window.openLobby = openLobby;
+
+  function hideLobby(){
+    $("#lobbyUI").classList.add("hidden");
+  }
+  $("#lobbyImage").addEventListener("click",openLobby);
+  $("#lobbyImage").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLobby();}});
+  $("#lobbyImage").addEventListener("error",()=>{
+    const current = slides[slideIdx];
+    if (srcTry + 1 < current.sources.length) {
+      srcTry += 1;
+      $("#lobbyImage").src = current.sources[srcTry];
+    } else {
+      $("#lobbyImage").classList.add("hidden");
+      $("#imageFallback").classList.remove("hidden");
+    }
+  });
+  $("#imageFallback").addEventListener("click",openLobby);
+  $("#imageFallback").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLobby();}});
+  $("#hideLobby").addEventListener("click",hideLobby);
+
+  const spots={
+    store:{title:"Store Shelf & Bag",text:"Grab digital props, toss them in your bag, and equip room gear.",target:"#storeSection",label:"Visit Store & Bag"},
+    desk:{title:"Front Desk",text:"Check daily quotas, 00:00 Manila reset countdown, and Ko-fi details.",target:"#frontDeskSection",label:"Visit Front Desk"},
+    rooms:{title:"Room Doors",text:"Enter your focus room, check off tasks, save notes, and export.",target:"#roomsSection",label:"Visit Rooms"},
+    sesame:{title:"Mochi & Sesame's Corner",text:"Check weekend vacation notice and keep your review mood upbeat.",target:"#sesameSection",label:"Visit Corner"}
+  };
+  $$(".spot-btn").forEach(btn=>btn.addEventListener("click",()=>{
+    $$(".spot-btn").forEach(b=>b.classList.toggle("active",b===btn));
+    const spot=spots[btn.dataset.spot];
+    $("#readoutTitle").textContent=spot.title+" —";
+    $("#readoutText").textContent=spot.text;
+    const action=$("#spotAction");action.textContent=spot.label;action.href=spot.target;action.classList.remove("hidden");
+  }));
+  $("#spotAction").addEventListener("click",()=>{const target=document.querySelector($("#spotAction").getAttribute("href"));if(target)target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+
+  function renderStore(){
+    $("#storeItems").innerHTML=STORE.map(item=>`<article class="item"><div><strong>${item.name}</strong><p>${item.desc}</p><span class="pill">${item.kind}</span></div><button class="btn" data-put="${item.id}">Put in Bag</button></article>`).join("");
+    $("#bagCount").textContent=`${state.bag.length} items`;
+    $("#bagItems").innerHTML=state.bag.length?state.bag.map((id,i)=>{const item=STORE.find(x=>x.id===id);if(!item)return "";return `<article class="item"><div><strong>${item.name}</strong><p>${item.kind}</p></div><div class="row"><button class="btn" data-equip="${id}">Equip</button><button class="btn danger" data-remove="${i}" aria-label="Remove ${item.name}">×</button></div></article>`;}).join(""):'<p class="muted">Your bag is empty. Even the cats packed more snacks.</p>';
+    $("#equippedItem").textContent=state.equipped?(STORE.find(x=>x.id===state.equipped)?.name||"Unknown item"):"Nothing equipped yet.";
+    $$("[data-put]").forEach(b=>b.addEventListener("click",()=>{if(!state.bag.includes(b.dataset.put)){state.bag.push(b.dataset.put);persist();renderStore();}}));
+    $$("[data-equip]").forEach(b=>b.addEventListener("click",()=>{state.equipped=b.dataset.equip;persist();renderStore();}));
+    $$("[data-remove]").forEach(b=>b.addEventListener("click",()=>{state.bag.splice(Number(b.dataset.remove),1);if(state.equipped&&!state.bag.includes(state.equipped))state.equipped=null;persist();renderStore();}));
+  }
+
+  const inquiries={
+    quota:"Free tier: 3 focus sessions, 3 saves, and 2 exports per day. Usage resets at 00:00 Asia/Manila. No global site lock or ban screen.",
+    kofi:"Ko-fi membership options are $2–$199 ($100 Ko-fi cap with split payment when applicable; final, no refunds), giving continuous access and priority refresh. Digital utility only — not an investment or co-op, and no returns, shares, or profit-sharing.",
+    weekend:"Saturday–Sunday (Asia/Manila): developer vacation and auto-filter mode, with gray cat Sesame. The hub stays open 24/7."
+  };
+  $$(".inquiry-btn").forEach(b=>b.addEventListener("click",()=>{$("#deskAnswer").textContent=inquiries[b.dataset.inquiry];}));
+
+  $("#unlockMember").addEventListener("click",async()=>{
+    const raw=$("#memberCodeInput").value.trim();
+    if(!raw){$("#memberStatus").textContent="Enter a member code first.";return;}
+    const h=await sha256(raw);
+    if(MEMBER_CODE_HASHES.includes(h)){
+      state.memberHash=h;$("#memberCodeInput").value="";await persist();updateQuota();
+      $("#memberStatus").textContent="Member access enabled on this device.";
+    }else{
+      $("#memberStatus").textContent="Code not recognized.";
+    }
+  });
+  $("#refreshMember").addEventListener("click",async()=>{
+    updateQuota();await persist();
+    $("#memberStatus").textContent="Priority refresh complete.";
+  });
+  $("#leaveMember").addEventListener("click",async()=>{
+    state.memberHash=null;await persist();updateQuota();
+    $("#memberStatus").textContent="Member code removed from this device.";
+  });
+
+  function renderTasks(){
+    $("#checklist").innerHTML=state.tasks.length?state.tasks.map((t,i)=>`<div class="check-row ${t.done?"done":""}"><input type="checkbox" data-done="${i}" ${t.done?"checked":""} aria-label="Mark ${escapeHTML(t.text)} done"><span style="flex:1">${escapeHTML(t.text)}</span><button class="btn danger" data-task-remove="${i}" aria-label="Remove task">×</button></div>`).join(""):'<p class="muted small">No checklist items yet. Add one before getting distracted.</p>';
+    $$("[data-done]").forEach(c=>c.addEventListener("change",()=>{state.tasks[Number(c.dataset.done)].done=c.checked;persist();renderTasks();}));
+    $$("[data-task-remove]").forEach(b=>b.addEventListener("click",()=>{state.tasks.splice(Number(b.dataset.taskRemove),1);persist();renderTasks();}));
+  }
+  function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  $("#enterRoom").addEventListener("click",()=>{$("#roomInterior").classList.toggle("hidden");$("#enterRoom").textContent=$("#roomInterior").classList.contains("hidden")?"Enter Room":"Close Room";});
+  $("#addTask").addEventListener("click",()=>{const v=$("#taskInput").value.trim();if(!v)return;state.tasks.push({text:v,done:false});$("#taskInput").value="";persist();renderTasks();});
+  $("#taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#addTask").click();});
+  function drawTimer(){const m=String(Math.floor(timerSeconds/60)).padStart(2,"0"),s=String(timerSeconds%60).padStart(2,"0");$("#timerDisplay").textContent=`${m}:${s}`;}
+  $("#startPause").addEventListener("click",()=>{
+    if(!running){
+      if(!quotaAllowed("sessions"))return;
+      state.usage.sessions++;persist();running=true;$("#startPause").textContent="Pause";
+      timerInterval=setInterval(()=>{timerSeconds=Math.max(0,timerSeconds-1);drawTimer();if(timerSeconds===0){clearInterval(timerInterval);timerInterval=null;running=false;$("#startPause").textContent="Start focus";$("#roomMessage").textContent="Focus session complete. Stretch and celebrate!"; }},1000);
+      updateQuota();
+    }else{clearInterval(timerInterval);timerInterval=null;running=false;$("#startPause").textContent="Start focus";}
+  });
+  $("#resetTimer").addEventListener("click",()=>{clearInterval(timerInterval);timerInterval=null;running=false;timerSeconds=25*60;drawTimer();$("#startPause").textContent="Start focus";});
+  $("#roomNotes").value=state.notes||"";
+  $("#roomNotes").addEventListener("input",()=>{state.notes=$("#roomNotes").value;});
+  $("#saveRoom").addEventListener("click",async()=>{
+    if(!quotaAllowed("saves"))return;
+    state.notes=$("#roomNotes").value;state.usage.saves++;await persist();updateQuota();$("#roomMessage").textContent="Saved locally. SHA-256 seal refreshed.";
+  });
+  $("#exportRoom").addEventListener("click",async()=>{
+    if(!quotaAllowed("exports"))return;
+    const data={exportedAt:new Date().toISOString(),timezone:"Asia/Manila",notes:$("#roomNotes").value,tasks:state.tasks,equipped:state.equipped};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="handlevault-room-export.json";a.click();URL.revokeObjectURL(url);
+    state.usage.exports++;await persist();updateQuota();$("#roomMessage").textContent="Export prepared.";
+  });
+
+  function renderApps(filter=state.filter){
+    state.filter=filter;
+    $$(".filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
+    const list=APPS.filter(a=>filter==="all"||a.group===filter);
+    $("#appList").innerHTML=list.map(a=>`<button class="app-card ${state.selectedApp===a.id?"selected":""}" data-app="${a.id}"><strong>${escapeHTML(a.name)}</strong><span class="small muted">${a.source}</span><span class="pill ${a.group==="crisp"?"accent-crisp":a.group==="pixel"?"accent-pixel":"accent-garden"}">${a.group}</span></button>`).join("");
+    $$("[data-app]").forEach(b=>b.addEventListener("click",()=>{state.selectedApp=b.dataset.app;persist();renderApps(filter);renderInspector();}));
+    renderInspector();
+  }
+  function renderInspector(){
+    const a=APPS.find(x=>x.id===state.selectedApp);
+    $("#appInspector").innerHTML=a?`<strong>${escapeHTML(a.name)}</strong><p class="muted small">${escapeHTML(a.desc)}</p><p class="small">Collection: <b>${escapeHTML(a.group)}</b><br>Source: ${escapeHTML(a.source)}</p><a class="btn action-link" href="${a.url}" target="_blank" rel="noopener noreferrer">Open app destination ↗</a><a class="btn action-link" style="margin-top:8px" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad Store</a>`:'<strong>App Inspector</strong><p class="muted small">Tap any app card to see what chaos/utility it launches.</p>';
+  }
+  $$(".filter-btn").forEach(b=>b.addEventListener("click",()=>renderApps(b.dataset.filter)));
+
+  applySlide("next", true);
+  updateQuota();updateCountdown();setInterval(()=>{updateQuota();updateCountdown();},1000);
+  renderStore();renderTasks();drawTimer();renderApps(state.filter||"all");persist();
+})();
+</script>
+</body>
+</html>
