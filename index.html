@@ -1,1330 +1,425 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0b0d14" />
-  <meta name="description" content="HandleVault &amp; Crisp Suite: apps, repositories, store and support links in one hub." />
-  <meta property="og:title" content="HandleVault &amp; Crisp Suite" />
-  <meta property="og:description" content="Crisp Suite, Crisp Pixel and Garden of Eden apps, repos, store and support links." />
-  <meta property="og:image" content="./assets/handlevault-store-night.png" />
-  <title>HandleVault &amp; Crisp Suite</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui, sans-serif' font-size='28' font-weight='700'%3EHV%3C/text%3E%3C/svg%3E"
-  />
-  <style>
-    :root {
-      --bg: #0b0d14;
-      --panel: #131722;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --border: #262c3d;
-      --suite: #f59e0b;
-      --pixel: #06b6d4;
-      --eden: #22c55e;
-      --gum: #ec4899;
-      --neon: #ff4fa3;
-    }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      padding: 32px 18px 40px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .container { max-width: 860px; margin: 0 auto; }
-
-    .intro { margin-bottom: 20px; }
-    .intro h1 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.02em; }
-    .intro p { margin: 0; color: var(--muted); }
-
-    .store {
-      position: relative;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--panel);
-      margin-bottom: 14px;
-    }
-    .store img { display: block; width: 100%; height: auto; }
-
-    .open-sign {
-      position: absolute;
-      top: 4%;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 6px 22px;
-      border: 3px solid var(--neon);
-      border-radius: 12px;
-      background: rgba(26, 16, 36, 0.88);
-      color: #ffe9f4;
-      font-weight: 800;
-      font-size: clamp(1.1rem, 4.6vw, 2rem);
-      letter-spacing: 0.14em;
-      line-height: 1.2;
-      text-shadow: 0 0 6px var(--neon), 0 0 14px var(--neon), 0 0 28px var(--neon);
-      box-shadow: 0 0 10px var(--neon), inset 0 0 10px var(--neon);
-      animation: neon-flicker 4.2s infinite;
-    }
-    @keyframes neon-flicker {
-      0%, 18%, 22%, 25%, 53%, 57%, 100% {
-        opacity: 1;
-        text-shadow: 0 0 6px var(--neon), 0 0 14px var(--neon), 0 0 28px var(--neon);
-        box-shadow: 0 0 10px var(--neon), inset 0 0 10px var(--neon);
-      }
-      20%, 24%, 55% {
-        opacity: 0.45;
-        text-shadow: none;
-        box-shadow: none;
-      }
-    }
-
-    .store-note {
-      margin: 0 0 24px;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--panel);
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    .store-note strong { color: var(--text); }
-
-    .scene-box,
-    .error-404-box {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--panel);
-    }
-    .scene-box { margin-bottom: 24px; }
-    .scene-box img,
-    .error-404-box img { display: block; width: 100%; height: auto; }
-
-    .img-fallback {
-      display: none;
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    h2 { font-size: 1.1rem; margin: 28px 0 12px; }
-
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 10px;
-    }
-
-    .btn {
-      display: block;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      text-decoration: none;
-      text-align: left;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 0.9rem;
-      overflow-wrap: anywhere;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-    .btn:hover { border-color: var(--text); }
-    .btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-
-    .btn.suite { border-color: var(--suite); color: var(--suite); }
-    .btn.suite:hover, .btn.suite:focus-visible { background: var(--suite); color: #111827; }
-    .btn.pixel { border-color: var(--pixel); color: var(--pixel); }
-    .btn.pixel:hover, .btn.pixel:focus-visible { background: var(--pixel); color: #041f26; }
-    .btn.eden { border-color: var(--eden); color: var(--eden); }
-    .btn.eden:hover, .btn.eden:focus-visible { background: var(--eden); color: #052e16; }
-    .btn.gum { border-color: var(--gum); color: var(--gum); }
-    .btn.gum:hover, .btn.gum:focus-visible { background: var(--gum); color: #2a0615; }
-
-    .app-list { display: grid; gap: 10px; }
-    .app-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .app-row .btn.buy { width: auto; white-space: nowrap; text-align: center; }
-
-    .error-404-box {
-      display: none;
-      margin-top: 16px;
-      padding: 12px;
-      border-color: var(--pixel);
-    }
-    .error-404-box.show { display: block; }
-    .error-404-box img { border-radius: 10px; }
-
-    .rights {
-      margin-top: 28px;
-      border-left: 3px solid var(--eden);
-      padding-left: 14px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-    footer {
-      margin-top: 24px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .hv-clean-hidden[hidden] { display: none; }
-
-    /* ===== Lobby Scene, Store + Bag -> Front Desk -> Rooms ===== */
-    .lobby-overlay-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px 12px;
-      background: #0e1320;
-      border-top: 1px solid var(--border);
-    }
-    .lobby-overlay-bar[hidden] { display: none; }
-    .lobby-spot-btn {
-      padding: 7px 12px;
-      border-radius: 9px;
-      border: 1px solid #38bdf8;
-      background: #142038;
-      color: #e0f2fe;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .lobby-spot-btn:hover,
-    .lobby-spot-btn.is-selected {
-      background: var(--pixel);
-      border-color: var(--pixel);
-      color: #041f26;
-    }
-    .lobby-scene-readout {
-      padding: 12px 14px;
-      background: #0b101b;
-      border-top: 1px dashed var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .lobby-scene-readout[hidden] { display: none; }
-    .lobby-scene-readout p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text);
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .sr { margin: 28px 0 10px; border: 2px solid var(--border); border-radius: 16px; padding: 18px; background: var(--panel); }
-    .sr h2 { margin: 0 0 6px; }
-    .sr h3 { margin: 14px 0 8px; font-size: 1rem; }
-    .sr-muted { color: var(--muted); font-size: .9rem; margin: 0 0 10px; }
-    .sr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-    .sr-chip { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); font-size: .78rem; font-weight: 700; color: var(--muted); }
-    .sr-chip.ok { color: var(--eden); border-color: var(--eden); }
-    .sr-chip.gold { color: var(--suite); border-color: var(--suite); }
-    .sr button, .sr input, .sr select, .sr textarea { font: inherit; }
-    .sr-btn { padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border); background: #1a2030; color: var(--text); font-weight: 700; font-size: .86rem; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
-    .sr-btn:hover { border-color: var(--pixel); }
-    .sr-btn:disabled { opacity: .55; cursor: default; }
-    .sr-btn.primary { background: var(--pixel); border-color: var(--pixel); color: #041f26; }
-    .sr-btn.gold { background: var(--suite); border-color: var(--suite); color: #111827; }
-    .sr-btn.sel { outline: 2px solid var(--eden); }
-    .sr a.sr-btn:visited { color: var(--text); }
-    .sr-tag { align-self: flex-start; font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: var(--pixel); border: 1px solid var(--pixel); border-radius: 999px; padding: 1px 8px; }
-
-    .rpg-box {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #0e1320;
-      padding: 14px;
-      margin-top: 12px;
-    }
-    .rpg-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .rpg-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #141b2d;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .rpg-card b { font-size: .94rem; }
-    .rpg-card p { margin: 0; color: var(--muted); font-size: .84rem; flex: 1; }
-    .rpg-bag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 8px 0 4px;
-    }
-    .rpg-bag-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--suite);
-      border-radius: 999px;
-      padding: 5px 10px;
-      background: #1b2236;
-      font-size: .82rem;
-      font-weight: 700;
-    }
-    .rpg-bag-pill.equipped {
-      border-color: var(--eden);
-      background: #122822;
-    }
-
-    .pk-desk {
-      border: 2px solid #38bdf8;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #10182b 0%, #0b101d 100%);
-      padding: 14px;
-      margin-top: 14px;
-    }
-    .pk-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 2px dashed #263552;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-    }
-    .pk-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: .78rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: #172540;
-      border: 1px solid #38bdf8;
-      color: #bae6fd;
-    }
-    .pk-counter-hotspots {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .pk-spot {
-      border: 2px solid #2b3a55;
-      border-radius: 12px;
-      background: #131c31;
-      padding: 10px 12px;
-      text-align: left;
-      color: var(--text);
-      cursor: pointer;
-      transition: transform .12s, border-color .12s, background .12s;
-    }
-    .pk-spot:hover { border-color: var(--suite); transform: translateY(-1px); }
-    .pk-spot.active { border-color: var(--eden); background: #142626; }
-    .pk-spot small { display: block; color: var(--muted); font-size: .76rem; margin-top: 2px; }
-
-    .pk-dialogue {
-      border: 2px solid #e5e7eb;
-      outline: 3px solid #1e293b;
-      border-radius: 10px;
-      background: #0d1220;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-    .pk-speaker {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: .78rem;
-      font-weight: 800;
-      color: var(--suite);
-      letter-spacing: .04em;
-      margin-bottom: 4px;
-    }
-    .pk-text {
-      margin: 0 0 10px;
-      font-size: .92rem;
-      line-height: 1.5;
-    }
-    .pk-menu {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pk-room-screen {
-      border: 2px solid var(--eden);
-      border-radius: 12px;
-      background: #0b101b;
-      padding: 14px;
-      margin-top: 12px;
-    }
-    .pk-room-screen[hidden] { display: none; }
-    .pk-room-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
-
-    .sr-phase { font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .sr-time { font-size: 3rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--pixel); margin: 4px 0 10px; }
-    .sr-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
-    .sr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-    .sr label { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
-    .sr input[type="number"], .sr input[type="text"], .sr select, .sr textarea { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: #1a2030; color: var(--text); }
-    .sr textarea { min-height: 80px; resize: vertical; }
-    .sr details { border-top: 1px solid var(--border); padding: 8px 0; margin-top: 12px; }
-    .sr summary { cursor: pointer; font-weight: 700; }
-    .sr-list { list-style: none; padding: 0; margin: 8px 0; }
-    .sr-list li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
-    .sr-list li.done span { text-decoration: line-through; color: var(--muted); }
-    .sr-list span { flex: 1; overflow-wrap: anywhere; }
-    .sr-x { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
-
-    .sr-quota { margin-top: 16px; border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #0f1320; }
-    .sr-q { display: flex; align-items: center; gap: 10px; margin: 4px 0; font-size: .9rem; }
-    .sr-q i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--eden); margin-right: 3px; }
-    .sr-q i.full { background: var(--eden); }
-    .sr-reset { font-weight: 800; color: var(--suite); font-variant-numeric: tabular-nums; }
-    .sr-notice { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--suite); background: rgba(245,158,11,.08); font-size: .9rem; }
-    .sr-notice[hidden] { display: none; }
-
-    .sr-weekend { margin: 14px 0; display: grid; grid-template-columns: minmax(140px, 210px) 1fr; gap: 14px; align-items: center; border: 1px solid #3b3573; border-radius: 14px; padding: 12px; background: linear-gradient(180deg, #1c1736, #151229); }
-    .sr-weekend[hidden] { display: none; }
-    .sr-weekend svg { width: 100%; height: auto; display: block; }
-    .sr-weekend h3 { margin: 0 0 4px; }
-    @media (max-width: 520px) { .sr-weekend { grid-template-columns: 1fr; } .sr-time { font-size: 2.6rem; } }
-    .sv-breathe { transform-origin: 320px 380px; animation: sv-breathe 4s ease-in-out infinite; }
-    @keyframes sv-breathe { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.012,1.035); } }
-    .sv-z { opacity: 0; animation: sv-floatz 4.5s ease-in-out infinite; }
-    .sv-z2 { animation-delay: 1.5s; } .sv-z3 { animation-delay: 3s; }
-    @keyframes sv-floatz { 0% { opacity: 0; transform: translate(0,12px); } 20% { opacity: .95; } 100% { opacity: 0; transform: translate(28px,-64px); } }
-    @media (prefers-reduced-motion: reduce) { .btn, .open-sign, .sv-breathe, .sv-z, .pk-spot, .lobby-spot-btn { animation: none; transition: none; } .sv-z { opacity: .8; } }
-
-    .hv-apps-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin: 0 0 12px;
-    }
-    .hv-filter-btn {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .hv-filter-btn:hover { border-color: var(--pixel); color: var(--text); }
-    .hv-filter-btn.is-active {
-      background: var(--pixel);
-      border-color: var(--pixel);
-      color: #041f26;
-    }
-    .hv-app-inspector {
-      margin-bottom: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #0f1422;
-      font-size: 0.9rem;
-    }
-    .hv-app-inspector strong { color: var(--text); }
-    .hv-app-inspector p { margin: 4px 0 0; color: var(--muted); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10182a">
+<title>HandleVault × Crisp Suite — RPG Lobby</title>
+<style>
+:root{
+  --bg:#0b1220;--panel:#111c30;--panel2:#18243a;--ink:#edf4ff;--muted:#a9b8cf;
+  --line:#34445f;--cyan:#06b6d4;--cyan-dark:#041f26;--amber:#f59e0b;
+  --green:#22c55e;--red:#fb7185;--slate:#142038;--radius:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#1a2944 0,#0b1220 55%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+#app{max-width:1180px;margin:auto;padding:18px}
+.hero{position:relative;border:1px solid #40516e;border-radius:16px;overflow:hidden;background:#101a2c;box-shadow:0 18px 55px #0008}
+#lobbyImage{display:block;width:100%;height:auto;min-height:220px;max-height:620px;object-fit:cover;cursor:pointer}
+.image-fallback{min-height:300px;display:grid;place-items:center;text-align:center;padding:35px;background:linear-gradient(135deg,#172944,#263754 55%,#102033);cursor:pointer}
+.image-fallback strong{display:block;font-size:clamp(25px,5vw,46px);letter-spacing:.04em}
+.image-fallback p{color:#c8d7ed;max-width:540px}
+.hidden{display:none!important}
+#lobbyUI{margin-top:14px}
+.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.btn{border:1px solid #435572;background:var(--slate);color:var(--ink);border-radius:var(--radius);padding:11px 14px;font-weight:700;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{background:#263957;border-color:#7b91b2;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.active,.filter-btn.active{background:var(--cyan);color:var(--cyan-dark);border-color:#67e8f9}
+.btn.amber{border-color:#9b6816;color:#ffd58a}
+.btn.pixel{border-color:#087e91;color:#8beafa}
+.btn.garden{border-color:#187a40;color:#9af0b5}
+.btn.danger{border-color:#a44459;color:#ffc1cd}
+.readout{margin:12px 0;padding:13px 15px;border:1px solid #40516e;border-radius:10px;background:#101b2e;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.readout p{margin:0;color:#dce8f8}
+.readout strong{color:#67e8f9}
+.action-link{display:inline-flex;text-decoration:none;align-items:center;justify-content:center}
+#hvLowerHub{margin-top:14px}
+.panel{background:linear-gradient(145deg,#142139,#101a2c);border:1px solid #344762;border-radius:13px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px #0003}
+.panel h2,.panel h3{margin:0 0 10px}
+.panel h2{font-size:20px}.panel h3{font-size:16px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stack{display:grid;gap:9px}
+.item,.app-card,.room-card{background:#0e192b;border:1px solid #33445e;border-radius:10px;padding:12px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.pill{font-size:11px;font-weight:800;padding:3px 7px;border-radius:99px;background:#263854;color:#dcecff}
+input,textarea{width:100%;background:#091323;color:var(--ink);border:1px solid #425572;border-radius:8px;padding:10px}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-weight:700;margin:9px 0 5px}
+.timer{font-size:34px;font-weight:850;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.check-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #26354d}
+.check-row input{width:auto}
+.check-row.done span{text-decoration:line-through;color:#8192ab}
+.app-layout{display:grid;grid-template-columns:1.4fr .8fr;gap:12px}
+.app-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.app-card{cursor:pointer;text-align:left;color:var(--ink);width:100%}
+.app-card:hover,.app-card.selected{border-color:var(--cyan);background:#13283b}
+.app-card strong{display:block}
+.accent-crisp{color:var(--amber)}.accent-pixel{color:var(--cyan)}.accent-garden{color:var(--green)}
+.inspector{border:1px solid #425572;background:#0c1729;border-radius:10px;padding:14px;min-height:180px}
+.notice{border-left:3px solid var(--amber);padding:9px 12px;background:#251e12;color:#ffe3b0;border-radius:5px}
+footer{color:#8fa2bd;text-align:center;font-size:12px;padding:14px}
+@media(max-width:760px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-grid,.app-layout{grid-template-columns:1fr}.app-list{grid-template-columns:1fr}#app{padding:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-  <main class="container">
-    <header class="intro">
-      <h1>HandleVault &amp; Crisp Suite</h1>
-      <p>Intro hub para sa Crisp Suite, Crisp Pixel, at Garden of Eden apps, support pages, at repositories.</p>
-    </header>
-
-    <section class="store" aria-label="HandleVault store, open 24/7">
-      <img
-        src="./assets/handlevault-store-night.png"
-        alt="HandleVault store at night with glowing OPEN and 24/7 neon signs"
-        width="1280"
-        height="640"
-        data-fallback="store-fallback"
-      />
-      <div class="open-sign" role="status">OPEN</div>
-      <p class="img-fallback" id="store-fallback">Image not available.</p>
-    </section>
-    <p class="store-note">
-      <strong>Bukas 24/7</strong> ang mga web apps. Ang mga reply sa messages at support ay <strong>tuwing Sabado lang</strong>.
-    </p>
-
-    <!-- CLEAN RPG LOBBY IMAGE FIRST -->
-    <section class="scene-box" id="hvInteractiveLobbyScene" aria-label="RPG lobby scene">
-      <img
-        src="./assets/handlevault-scene-en.png"
-        alt="HandleVault RPG lobby scene"
-        width="1280"
-        height="640"
-        data-fallback="scene-fallback"
-        style="cursor: pointer;"
-      />
-      <p class="img-fallback" id="scene-fallback">Image not available.</p>
-
-      <div class="lobby-overlay-bar" id="lobbyHiddenMenu" hidden>
-        <button type="button" class="lobby-spot-btn is-selected" data-lobby-spot="shelf">1. Store Shelf &amp; Bag</button>
-        <button type="button" class="lobby-spot-btn" data-lobby-spot="desk">2. Front Desk</button>
-        <button type="button" class="lobby-spot-btn" data-lobby-spot="rooms">3. Room Doors</button>
-        <button type="button" class="lobby-spot-btn" data-lobby-spot="sesame">4. Sesame's Corner</button>
-        <button type="button" class="lobby-spot-btn" id="lobbyHideBtn">Hide Lobby</button>
-      </div>
-
-      <div class="lobby-scene-readout" id="lobbyReadoutBox" hidden aria-live="polite">
-        <p id="lobbySceneText"><strong>Lobby Shelf:</strong> Put items into your Bag and equip one before opening a room.</p>
-        <a class="sr-btn primary" id="lobbySceneAction" href="#rpgFrontStore">Go to Store &amp; Bag ↓</a>
-      </div>
-    </section>
-
-    <!-- EVERYTHING BELOW STAYS HIDDEN UNTIL THE LOBBY IMAGE IS CLICKED -->
-    <div id="hvLowerHub" class="hv-clean-hidden" hidden>
-      <section class="sr" id="study" aria-labelledby="sr-title">
-        <h2 id="sr-title">Store Shopping, Bag &amp; Study Lobby</h2>
-        <p class="sr-muted">Digital study utility inside HandleVault. Not an investment or co-op, and no returns, shares, or profit-sharing.</p>
-        <div class="sr-chips" id="srChips" aria-label="Status"></div>
-
-        <div class="sr-weekend" id="srWeekend" hidden>
-          <svg viewBox="-24 10 688 440" role="img" aria-label="Sesame, a gray cat, asleep on a cushion">
-            <title>Sesame, a gray cat, asleep on a cushion</title>
-            <ellipse cx="322" cy="396" rx="338" ry="40" fill="#14102a" opacity=".45"/>
-            <ellipse cx="320" cy="376" rx="334" ry="54" fill="#aaa4d8"/>
-            <ellipse cx="320" cy="366" rx="318" ry="42" fill="#c4bff0"/>
-            <g class="sv-breathe">
-              <path d="M 470 300 C 530 350 390 392 250 376 C 190 370 160 352 136 336" fill="none" stroke="#8d939b" stroke-width="42" stroke-linecap="round"/>
-              <ellipse cx="320" cy="272" rx="240" ry="120" fill="#9aa0a8"/>
-              <ellipse cx="462" cy="280" rx="84" ry="86" fill="#939aa2"/>
-              <ellipse cx="330" cy="322" rx="170" ry="48" fill="#bcc1c8" opacity=".85"/>
-              <path d="M 262 168 Q 276 198 262 226 M 330 158 Q 344 190 330 222 M 398 168 Q 410 198 398 226" fill="none" stroke="#7a8089" stroke-width="14" stroke-linecap="round" opacity=".85"/>
-              <path d="M 470 300 C 530 350 390 392 250 376 C 214 372 190 364 170 354" fill="none" stroke="#8d939b" stroke-width="42" stroke-linecap="round"/>
-              <path d="M 118 248 L 128 168 Q 132 160 140 164 L 192 210 Z" fill="#a3a9b1"/>
-              <path d="M 282 248 L 272 168 Q 268 160 260 164 L 208 210 Z" fill="#a3a9b1"/>
-              <path d="M 134 230 L 138 186 L 170 214 Z" fill="#d9a9b4"/>
-              <path d="M 266 230 L 262 186 L 230 214 Z" fill="#d9a9b4"/>
-              <ellipse cx="200" cy="286" rx="98" ry="84" fill="#a3a9b1"/>
-              <path d="M 190 222 L 190 242 M 168 228 L 172 244 M 212 228 L 208 244" stroke="#7a8089" stroke-width="6" stroke-linecap="round" fill="none"/>
-              <ellipse cx="150" cy="320" rx="18" ry="10" fill="#d9a9b4" opacity=".35"/>
-              <ellipse cx="250" cy="320" rx="18" ry="10" fill="#d9a9b4" opacity=".35"/>
-              <path d="M 148 292 Q 164 306 180 292" fill="none" stroke="#3c4148" stroke-width="5" stroke-linecap="round"/>
-              <path d="M 220 292 Q 236 306 252 292" fill="none" stroke="#3c4148" stroke-width="5" stroke-linecap="round"/>
-              <path d="M 192 314 L 208 314 L 200 324 Z" fill="#d49aa8"/>
-              <path d="M 200 324 Q 194 334 186 332 M 200 324 Q 206 334 214 332" fill="none" stroke="#5f656d" stroke-width="3" stroke-linecap="round"/>
-              <path d="M 138 320 L 94 310 M 138 328 L 94 332 M 262 320 L 306 310 M 262 328 L 306 332" stroke="#e2e5e8" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
-              <ellipse cx="152" cy="356" rx="36" ry="20" fill="#c3c8ce"/>
-              <ellipse cx="226" cy="360" rx="36" ry="20" fill="#c3c8ce"/>
-            </g>
-            <g>
-              <text class="sv-z sv-z1" x="236" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="46" fill="#cfd8ff">z</text>
-              <text class="sv-z sv-z2" x="262" y="136" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="60" fill="#bfc9ff">Z</text>
-              <text class="sv-z sv-z3" x="296" y="96" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="800" font-size="76" fill="#aebaff">Z</text>
-            </g>
-          </svg>
-          <div>
-            <h3 id="srWeekendTitle">Weekend vacation</h3>
-            <p class="sr-muted" id="srWeekendText"></p>
-            <p style="margin:0"><span class="sr-chip ok">Auto-filter mode: ON</span> <span class="sr-chip gold">Weekend <span id="srWeekendCd">--</span></span></p>
-          </div>
-        </div>
-        <p class="sr-muted" id="srWeekdayNote" hidden>Every Saturday–Sunday (Asia/Manila) the developer is on vacation and auto-filter mode is on, with Sesame on duty. The store and lobby stay open 24/7. <button type="button" class="sr-btn" id="srPreview" style="padding:3px 10px;font-size:.78rem">Preview weekend mode</button></p>
-
-        <div class="rpg-box" id="rpgFrontStore">
-          <div class="pk-top">
-            <span class="pk-badge">1. STORE SHOPPING &amp; BAG</span>
-            <span class="sr-muted" style="margin:0">Equipped in Bag: <strong id="rpgEquippedLabel">None</strong></span>
-          </div>
-          <p class="sr-muted">Shop items into your <strong>Bag</strong>, equip one for your study session, then head to the Lobby Front Desk to open a room.</p>
-
-          <h3>Store Shelf</h3>
-          <div class="rpg-grid" id="rpgStoreGrid"></div>
-
-          <h3>Your Bag</h3>
-          <div class="rpg-bag-list" id="rpgBagList">
-            <span class="sr-muted">Your bag is empty. Add an item from the store shelf above.</span>
-          </div>
-        </div>
-
-        <div class="pk-desk" id="pkDesk">
-          <div class="pk-top">
-            <span class="pk-badge" id="pkLocation">2. LOBBY FRONT DESK</span>
-            <span class="sr-muted" style="margin:0">Equipped item: <strong id="pkPickedLabel">None</strong> · Room: <strong id="pkRoomLabel">Closed</strong></span>
-          </div>
-
-          <div class="pk-counter-hotspots" role="group" aria-label="Clickable lobby front desk options">
-            <button type="button" class="pk-spot active" id="spotInquire">
-              ▶ Inquire at Desk
-              <small>Ask about access, quota &amp; rules</small>
-            </button>
-            <button type="button" class="pk-spot" id="spotRooms">
-              ▶ Select &amp; Open Room
-              <small>Pick &amp; open room with Bag item</small>
-            </button>
-          </div>
-
-          <div class="pk-dialogue" aria-live="polite">
-            <div class="pk-speaker" id="pkSpeaker">DESK CLERK</div>
-            <p class="pk-text" id="pkText">Welcome to the Lobby Front Desk! Pack your Bag above, inquire here, or select a room to open right here.</p>
-            <div class="pk-menu" id="pkMenu"></div>
-          </div>
-
-          <div class="pk-room-screen" id="pkRoomScreen" hidden>
-            <div class="pk-room-bar">
-              <div>
-                <span class="pk-badge" id="pkRoomBadge">3. ROOM OPEN</span>
-                <strong id="pkRoomTitle" style="margin-left:8px">Study Room</strong>
-              </div>
-              <button type="button" class="sr-btn" id="pkCloseRoom">Back to Lobby Desk</button>
-            </div>
-            <p class="sr-muted" id="pkRoomDesc"></p>
-
-            <div class="sr-phase" id="srPhase">Ready</div>
-            <div class="sr-time" id="srTime" role="timer">--:--</div>
-            <div class="sr-row">
-              <button type="button" class="sr-btn primary" id="srStart">Start focus</button>
-              <button type="button" class="sr-btn" id="srReset">Reset</button>
-              <span class="sr-muted">Sessions today: <strong id="srSessions">0</strong></span>
-            </div>
-            <div class="sr-row" id="srPresets"></div>
-
-            <h3 style="font-size:1rem;margin-top:14px">Room checklist</h3>
-            <div class="sr-row">
-              <input type="text" id="srItem" placeholder="Add task for this opened room and press Enter" aria-label="New task" style="flex:1;min-width:160px" />
-              <button type="button" class="sr-btn" id="srAdd">Add</button>
-            </div>
-            <ul class="sr-list" id="srList"></ul>
-
-            <h3 style="font-size:1rem;margin-top:14px">Room notes</h3>
-            <textarea id="srNotes" placeholder="Write notes or key points for this room" aria-label="Room notes"></textarea>
-
-            <div class="sr-row">
-              <button type="button" class="sr-btn" id="srSave">Save to this device</button>
-              <button type="button" class="sr-btn" id="srExport">Export as text</button>
-              <span class="sr-muted" id="srSaveMsg">Drafts stay while this tab is open. Save to keep them.</span>
-            </div>
-
-            <details>
-              <summary>Room timer settings</summary>
-              <div class="sr-grid" style="margin-top:10px">
-                <div><label for="srFocus">Focus (min)</label><input type="number" id="srFocus" min="1" max="180" value="25" /></div>
-                <div><label for="srBrk">Break (min)</label><input type="number" id="srBrk" min="1" max="60" value="5" /></div>
-                <div><label for="srLng">Long break (min)</label><input type="number" id="srLng" min="1" max="90" value="15" /></div>
-                <div><label for="srEvery">Long break every</label><input type="number" id="srEvery" min="2" max="8" value="4" /></div>
-                <div><label for="srSound">Sound</label><select id="srSound"><option value="0">Off</option><option value="1">Beep at phase end</option></select></div>
-              </div>
-              <div class="sr-row">
-                <button type="button" class="sr-btn primary" id="srApply">Apply settings</button>
-                <span class="sr-muted" id="srSetMsg"></span>
-              </div>
-            </details>
-          </div>
-        </div>
-
-        <div class="sr-notice" id="srNotice" role="status" hidden></div>
-
-        <div class="sr-quota" id="srQuota">
-          <h3 style="margin-top:0">Your access</h3>
-          <div id="srQuotaRows"></div>
-          <p class="sr-muted" style="margin:8px 0 0">Reset due in <span class="sr-reset" id="srCountdown">--:--:--</span> <span id="srResetLabel">(00:00 Asia/Manila)</span></p>
-          <details>
-            <summary>Ko-fi member access</summary>
-            <p class="sr-muted">Members have continuous access and priority refresh so counters and status update immediately instead of waiting for the daily reset.</p>
-            <div class="sr-row">
-              <input type="text" id="srCode" placeholder="Member access code" autocomplete="off" aria-label="Member access code" style="max-width:260px" />
-              <button type="button" class="sr-btn primary" id="srCodeBtn">Unlock</button>
-              <button type="button" class="sr-btn" id="srRefreshBtn" hidden>Priority refresh</button>
-              <button type="button" class="sr-btn" id="srLeaveBtn" hidden>Remove code from this device</button>
-            </div>
-            <p class="sr-muted" id="srCodeMsg" role="status"></p>
-            <a class="sr-btn gold" id="srJoin" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Become a member on Ko-fi</a>
-          </details>
-          <details>
-            <summary>Quota and membership terms</summary>
-            <ul class="sr-muted" id="srTerms" style="margin:8px 0 0;padding-left:18px"></ul>
-          </details>
-        </div>
-        <p class="sr-muted" id="srService" style="margin:12px 0 0"></p>
-                                                          </section>
-
-      <div id="hv-interactive-apps">
-        <div class="hv-apps-toolbar" role="group" aria-label="Filter apps by group">
-          <button type="button" class="hv-filter-btn is-active" data-app-filter="all">All Apps</button>
-          <button type="button" class="hv-filter-btn" data-app-filter="suite">Crisp Suite</button>
-          <button type="button" class="hv-filter-btn" data-app-filter="pixel">Crisp Pixel</button>
-          <button type="button" class="hv-filter-btn" data-app-filter="eden">Garden of Eden</button>
-        </div>
-
-        <div class="hv-app-inspector" id="hvAppInspector" aria-live="polite">
-          <strong>Interactive App Hub</strong>
-          <p>Filter by group or hover/focus any Vercel or GitHub app below to inspect its utility role.</p>
-        </div>
-
-        <h2 id="h-vercel">Vercel Apps</h2>
-        <nav class="links-grid" aria-labelledby="h-vercel" id="hvVercelGrid">
-          <a class="btn suite" data-group="suite" data-info="Date &amp; schedule check utility on Vercel." href="https://arawan-petsa-peligro.vercel.app" target="_blank" rel="noopener noreferrer">Arawan Petsa Peligro</a>
-          <a class="btn suite" data-group="suite" data-info="Daily reset planner utility on Vercel." href="https://planners-daily-reset-planner.vercel.app" target="_blank" rel="noopener noreferrer">Daily Reset Planner</a>
-          <a class="btn pixel" data-group="pixel" data-info="Power &amp; utility check tool on Vercel." href="https://kuryente-check-zeta.vercel.app" target="_blank" rel="noopener noreferrer">Kuryente Check</a>
-          <a class="btn eden" data-group="eden" data-info="Study notebook &amp; entry utility on Vercel." href="https://garden-of-eden-notebook.vercel.app" target="_blank" rel="noopener noreferrer">Garden of Eden Notebook</a>
-          <a class="btn pixel" data-group="pixel" data-info="Invite studio utility on Vercel." href="https://delusional-invite-studio.vercel.app" target="_blank" rel="noopener noreferrer">Delusional Invite Studio</a>
-          <a class="btn pixel" data-group="pixel" data-info="Crisp Pixel interactive utility on Vercel." href="https://reimagined-couscous-gold.vercel.app" target="_blank" rel="noopener noreferrer">Reimagined Couscous</a>
-        </nav>
-
-        <h2 id="h-github">GitHub Crisp Apps</h2>
-        <div class="app-list" role="list" aria-labelledby="h-github" id="hvGithubList">
-          <div class="app-row" role="listitem" data-group="suite">
-            <a class="btn suite" data-info="Mission gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-mission-gate/" target="_blank" rel="noopener noreferrer">crisp-mission-gate · Live Demo</a>
-            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-          </div>
-          <div class="app-row" role="listitem" data-group="suite">
-            <a class="btn suite" data-info="Proposal gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-proposal-gate/" target="_blank" rel="noopener noreferrer">crisp-proposal-gate · Live Demo</a>
-            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-          </div>
-          <div class="app-row" role="listitem" data-group="suite">
-            <a class="btn suite" data-info="Launch gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-launch-gate/" target="_blank" rel="noopener noreferrer">crisp-launch-gate · Live Demo</a>
-            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-          </div>
-          <div class="app-row" role="listitem" data-group="suite">
-            <a class="btn suite" data-info="Milestone gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-milestone-gate/" target="_blank" rel="noopener noreferrer">crisp-milestone-gate · Live Demo</a>
-            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-          </div>
-          <div class="app-row" role="listitem" data-group="eden">
-            <a class="btn eden" data-info="Master gate live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-master-gate/" target="_blank" rel="noopener noreferrer">crisp-master-gate · Live Demo</a>
-            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-          </div>
-          <div class="app-row" role="listitem" data-group="pixel">
-            <a class="btn pixel" data-info="Gate invite live demo on GitHub Pages." href="https://handlevault-official.github.io/crisp-gate-invite/" target="_blank" rel="noopener noreferrer">crisp-gate-invite · Live Demo</a>
-            <a class="btn gum buy" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad</a>
-          </div>
-        </div>
-      </div>
-
-      <h2 id="h-store">Ko-fi &amp; 404</h2>
-      <nav class="links-grid" aria-labelledby="h-store">
-        <a class="btn eden" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi — handlevaultofficial</a>
-        <button type="button" class="btn pixel" id="toggle-404" aria-expanded="false" aria-controls="panel-404">404 page preview</button>
-      </nav>
-
-      <section class="error-404-box" id="panel-404" aria-label="404 page preview">
-        <img
-          src="./assets/404.png"
-          alt="HandleVault 404 page illustration"
-          loading="lazy"
-          data-fallback="img404-fallback"
-        />
-        <p class="img-fallback" id="img404-fallback">Image not available.</p>
-      </section>
-
-      <section class="rights">
-        <strong>All Rights Reserved.</strong> Proprietary tools, visuals, and code belong to HandleVault / Crisp Suite.
-      </section>
-
-      <footer>&copy; 2026 HandleVault / Crisp Suite. All Rights Reserved.</footer>
+<div id="app">
+  <header class="hero" aria-label="HandleVault lobby scene">
+    <img id="lobbyImage" src="./assets/handlevault-scene-en.png" alt="HandleVault and Crisp Suite lobby. Click to enter the lobby." tabindex="0">
+    <div id="imageFallback" class="image-fallback hidden" tabindex="0">
+      <div><strong>HANDLEVAULT <span style="color:#06b6d4">×</span> CRISP SUITE</strong>
+      <p>The lobby artwork could not load. Your hub is still available. Click here to enter.</p></div>
     </div>
-  </main>
+  </header>
 
-  <script>
-    const btn404 = document.getElementById("toggle-404");
-    const panel404 = document.getElementById("panel-404");
+  <div id="lobbyUI" class="hidden">
+    <nav class="spot-grid" aria-label="Lobby locations">
+      <button class="btn spot-btn" data-spot="store">🛍️ Store Shelf &amp; Bag</button>
+      <button class="btn spot-btn" data-spot="desk">📜 Front Desk</button>
+      <button class="btn spot-btn" data-spot="rooms">🚪 Room Doors</button>
+      <button class="btn spot-btn" data-spot="sesame">🐈 Sesame's Corner</button>
+    </nav>
+    <div class="readout" id="readout">
+      <p><strong id="readoutTitle">Welcome, traveler.</strong> <span id="readoutText">Choose a lobby location to see its details.</span></p>
+      <div class="row">
+        <a id="spotAction" class="btn action-link hidden" href="#hvLowerHub">Open section</a>
+        <button id="hideLobby" class="btn">Hide Lobby</button>
+      </div>
+    </div>
 
-    btn404.addEventListener("click", () => {
-      const isOpen = panel404.classList.toggle("show");
-      btn404.setAttribute("aria-expanded", String(isOpen));
-    });
+    <main id="hvLowerHub">
+      <section class="panel" id="storeSection">
+        <h2>🛍️ Store Shelf &amp; Bag</h2>
+        <p class="muted small">Digital utility items only. Items added to your bag stay separate from Interactive Apps.</p>
+        <div class="section-grid">
+          <div>
+            <h3>Store Shelf</h3>
+            <div id="storeItems" class="stack"></div>
+          </div>
+          <div>
+            <h3>🎒 Your Bag <span class="pill" id="bagCount">0 items</span></h3>
+            <div id="bagItems" class="stack"><p class="muted">Your bag is empty.</p></div>
+            <h3 style="margin-top:16px">Equipped for your room</h3>
+            <p id="equippedItem" class="muted">Nothing equipped yet.</p>
+          </div>
+        </div>
+      </section>
 
-    document.querySelectorAll("img[data-fallback]").forEach((img) => {
-      img.addEventListener("error", () => {
-        img.style.display = "none";
-        const note = document.getElementById(img.dataset.fallback);
-        if (note) note.style.display = "block";
-      });
-    });
+      <section class="panel" id="frontDeskSection">
+        <h2>📜 Front Desk</h2>
+        <p class="muted">A friendly information desk. The hub remains available 24/7 with no global site lock or ban screen.</p>
+        <div class="row">
+          <button class="btn inquiry-btn" data-inquiry="quota">Free quota &amp; 00:00 reset</button>
+          <button class="btn inquiry-btn" data-inquiry="kofi">Ko-fi membership terms</button>
+          <button class="btn inquiry-btn" data-inquiry="weekend">Weekend &amp; Sesame</button>
+        </div>
+        <div id="deskAnswer" class="notice" style="margin-top:12px" aria-live="polite">Choose an inquiry to read the details.</div>
 
-    (function () {
-      var box = document.getElementById("hvInteractiveLobbyScene");
-      if (!box) return;
-      var img = box.querySelector("img");
-      var menu = document.getElementById("lobbyHiddenMenu");
-      var readout = document.getElementById("lobbyReadoutBox");
-      var hideBtn = document.getElementById("lobbyHideBtn");
-      var btns = box.querySelectorAll("[data-lobby-spot]");
-      var textEl = document.getElementById("lobbySceneText");
-      var actionEl = document.getElementById("lobbySceneAction");
-      var lowerHub = document.getElementById("hvLowerHub");
+        <div class="panel" style="margin:14px 0 0;background:#0d182a">
+          <h3>Daily usage &amp; Member access</h3>
+          <div id="quotaReadout" class="small muted"></div>
+          <p class="small muted">Reset due in: <strong id="resetCountdown">calculating…</strong></p>
+          <div class="row" style="margin-top:8px">
+            <input id="memberCodeInput" placeholder="Member access code" autocomplete="off" style="max-width:250px">
+            <button id="unlockMember" class="btn">Unlock</button>
+            <button id="refreshMember" class="btn hidden">Priority refresh</button>
+            <button id="leaveMember" class="btn danger hidden">Remove code</button>
+            <a class="btn action-link amber" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+          </div>
+          <p class="small muted" id="memberStatus" aria-live="polite"></p>
+        </div>
+      </section>
 
-      var spots = {
-        shelf: { msg: "<strong>Lobby Shelf:</strong> Put items into your Bag and equip one before opening a room.", label: "Go to Store & Bag ↓", href: "#rpgFrontStore" },
-        desk: { msg: "<strong>Front Desk:</strong> Check free daily runs, 00:00 Asia/Manila reset, or Ko-fi member access ($2–$199).", label: "Go to Front Desk ↓", href: "#pkDesk" },
-        rooms: { msg: "<strong>Room Doors:</strong> Open a study room with your timer, checklist, notes, save, and export.", label: "Pick & Open Room ↓", href: "#pkDesk" },
-        sesame: { msg: "<strong>Sesame's Corner:</strong> Open 24/7; Saturday–Sunday (Asia/Manila) developer rest & auto-filter mode runs with gray cat Sesame.", label: "View Desk Status ↓", href: "#study" }
-      };
+      <section class="panel" id="roomsSection">
+        <h2>🚪 Room Doors</h2>
+        <p class="muted">Enter a quiet room to start a focus session, track a checklist, and save or export your work.</p>
+        <div class="room-card">
+          <div class="row" style="justify-content:space-between">
+            <div><strong>Focus &amp; Planning Room</strong><div class="muted small">A simple personal digital utility space</div></div>
+            <button id="enterRoom" class="btn active">Enter Room</button>
+          </div>
+          <div id="roomInterior" class="hidden" style="margin-top:15px">
+            <div class="timer" id="timerDisplay">25:00</div>
+            <div class="row">
+              <button id="startPause" class="btn active">Start focus</button>
+              <button id="resetTimer" class="btn">Reset</button>
+            </div>
+            <label for="taskInput">Checklist item</label>
+            <div class="row"><input id="taskInput" placeholder="Add a task…" maxlength="120"><button id="addTask" class="btn">Add</button></div>
+            <div id="checklist" class="stack" style="margin-top:8px"></div>
+            <label for="roomNotes">Room notes</label>
+            <textarea id="roomNotes" placeholder="Write your notes here…"></textarea>
+            <div class="row" style="margin-top:10px">
+              <button id="saveRoom" class="btn">Save</button>
+              <button id="exportRoom" class="btn amber">Export</button>
+              <span class="small muted" id="roomMessage" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      function setLowerVisible(show) {
-        if (lowerHub) lowerHub.hidden = !show;
-      }
+      <section class="panel" id="sesameSection">
+        <h2>🐈 Sesame's Corner</h2>
+        <p>Sesame is the hub's gray-cat weekend companion. On Saturday and Sunday (Asia/Manila), developer vacation and auto-filter mode are displayed here.</p>
+        <div id="sesameStatus" class="notice" aria-live="polite">Checking Manila day…</div>
+      </section>
 
-      function setLobbyPanel(show) {
-        menu.hidden = !show;
-        readout.hidden = !show;
-        setLowerVisible(show);
-      }
+      <section class="panel" id="appsSection">
+        <h2>🧭 Interactive Apps — separate from Bag</h2>
+        <p class="muted small">Browse Vercel Apps and GitHub Crisp Apps by collection. Selecting an app updates the inspector.</p>
+        <div class="row" id="appFilters">
+          <button class="btn filter-btn active" data-filter="all">All Apps</button>
+          <button class="btn filter-btn amber" data-filter="crisp">Crisp Suite</button>
+          <button class="btn filter-btn pixel" data-filter="pixel">Crisp Pixel</button>
+          <button class="btn filter-btn garden" data-filter="garden">Garden of Eden</button>
+        </div>
+        <div class="app-layout">
+          <div id="appList" class="app-list"></div>
+          <aside class="inspector" id="appInspector" aria-live="polite">
+            <strong>App Inspector</strong><p class="muted small">Choose an app to inspect its details and open its destination.</p>
+          </aside>
+        </div>
+      </section>
 
-      if (img) {
-        img.addEventListener("click", function () {
-          setLobbyPanel(true);
-        });
-        img.addEventListener("error", function () {
-          setLowerVisible(true);
-        });
-      }
+      <section class="panel">
+        <h2>🔐 Integrity &amp; Service Notes</h2>
+        <p class="muted small">A SHA-256 digest is calculated for locally stored quota, room state, and member-code records. This detects accidental or unsophisticated edits; it is not server authentication and cannot prevent a user from modifying browser storage or JavaScript.</p>
+        <div class="row"><span class="pill">Digital utility only</span><span class="pill">No investment</span><span class="pill">No co-op</span><span class="pill">No returns / shares / profit-sharing</span></div>
+        <p class="small muted" id="integrityStatus">Integrity seal: initializing…</p>
+        <p class="small muted">Stated capacity ceiling: 99.99M unique IPs/month (planning statement, not a verified hosting guarantee).</p>
+      </section>
+    </main>
+  </div>
+  <footer>HandleVault × Crisp Suite · Digital utility hub · Always-on lobby</footer>
+</div>
 
-      if (hideBtn) {
-        hideBtn.addEventListener("click", function () {
-          setLobbyPanel(false);
-        });
-      }
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const STORAGE_KEY = "hvCrispRpgStateV1";
+  const FREE_LIMITS = {sessions:3,saves:3,exports:2};
+  const MEMBER_CODE_HASHES = [];
+  const STORE = [
+    {id:"focus-kit",name:"Focus Room Kit",desc:"A calm focus-room utility item.",kind:"Room utility"},
+    {id:"planner",name:"Planner Token",desc:"A lightweight planning companion.",kind:"Planning"},
+    {id:"pixel-frame",name:"Crisp Pixel Frame",desc:"A decorative pixel-style room frame.",kind:"Decoration"}
+  ];
+  const APPS = [
+    {id:"arawan",name:"Arawan Petsa Peligro",group:"crisp",source:"Vercel App",desc:"Date & schedule check utility on Vercel.",url:"https://arawan-petsa-peligro.vercel.app"},
+    {id:"reset-planner",name:"Daily Reset Planner",group:"crisp",source:"Vercel App",desc:"Daily reset planner utility on Vercel.",url:"https://planners-daily-reset-planner.vercel.app"},
+    {id:"kuryente",name:"Kuryente Check",group:"pixel",source:"Vercel App",desc:"Power & utility check tool on Vercel.",url:"https://kuryente-check-zeta.vercel.app"},
+    {id:"garden-nb",name:"Garden of Eden Notebook",group:"garden",source:"Vercel App",desc:"Study notebook & entry utility on Vercel.",url:"https://garden-of-eden-notebook.vercel.app"},
+    {id:"invite-studio",name:"Delusional Invite Studio",group:"pixel",source:"Vercel App",desc:"Invite studio utility on Vercel.",url:"https://delusional-invite-studio.vercel.app"},
+    {id:"couscous",name:"Reimagined Couscous",group:"pixel",source:"Vercel App",desc:"Crisp Pixel interactive utility on Vercel.",url:"https://reimagined-couscous-gold.vercel.app"},
+    {id:"mission-gate",name:"crisp-mission-gate",group:"crisp",source:"GitHub Crisp App",desc:"Mission gate live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-mission-gate/"},
+    {id:"proposal-gate",name:"crisp-proposal-gate",group:"crisp",source:"GitHub Crisp App",desc:"Proposal gate live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-proposal-gate/"},
+    {id:"launch-gate",name:"crisp-launch-gate",group:"crisp",source:"GitHub Crisp App",desc:"Launch gate live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-launch-gate/"},
+    {id:"milestone-gate",name:"crisp-milestone-gate",group:"crisp",source:"GitHub Crisp App",desc:"Milestone gate live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-milestone-gate/"},
+    {id:"master-gate",name:"crisp-master-gate",group:"garden",source:"GitHub Crisp App",desc:"Master gate live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-master-gate/"},
+    {id:"gate-invite",name:"crisp-gate-invite",group:"pixel",source:"GitHub Crisp App",desc:"Gate invite live demo on GitHub Pages.",url:"https://handlevault-official.github.io/crisp-gate-invite/"}
+  ];
 
-      btns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var info = spots[btn.dataset.lobbySpot];
-          if (!info) return;
-          btns.forEach(function (b) { b.classList.toggle("is-selected", b === btn); });
-          textEl.innerHTML = info.msg;
-          actionEl.textContent = info.label;
-          actionEl.setAttribute("href", info.href);
-          setLowerVisible(true);
-        });
-      });
-    })();
-  </script>
-  <script>
-    const STUDY_CONFIG = {
-      timezone: "Asia/Manila",
-      utcOffsetHours: 8,
-      freeQuota: { start: 3, save: 3, export: 2 },
-      weekendDays: [6, 0],
-      monthlyUniqueIpCeiling: 99990000,
-      integritySalt: "handlevault-study-v1-CHANGE-ME",
-      memberCodeHashes: [],
-      kofiUrl: "https://ko-fi.com/handlevaultofficial",
-      gumroadUrl: "https://vaultkeeper117.gumroad.com",
-      membership: { minUsd: 2, maxUsd: 199, kofiCapUsd: 100, splitPayment: true, refunds: false },
-      defaults: { focus: 25, brk: 5, lng: 15, every: 4, sound: false },
-      presets: [[25, 5], [45, 10], [50, 10]],
-      rooms: [
-        { id: "room-1", name: "Room A · Quiet Desk", focus: 50, brk: 10, blurb: "Quiet desk opened for deep focus blocks." },
-        { id: "room-2", name: "Room B · Sprint Booth", focus: 25, brk: 5, blurb: "Quick sprint room for focused task blocks." },
-        { id: "room-3", name: "Room C · Exam Prep", focus: 40, brk: 10, blurb: "Review room for exam notes and practice items." },
-        { id: "room-4", name: "Room D · Night Desk", focus: 30, brk: 5, blurb: "Calm study room for late sessions." }
-      ],
-      storeItems: [
-        { title: "Study Checklist Pack", tag: "BAG ITEM", blurb: "Checklists for weekly study and review.", href: "https://vaultkeeper117.gumroad.com" },
-        { title: "Exam Prep Sheets", tag: "BAG ITEM", blurb: "Review sheets for key topics and terms.", href: "https://vaultkeeper117.gumroad.com" },
-        { title: "Digital Study Planner", tag: "BAG ITEM", blurb: "Planner pages for daily study blocks.", href: "https://vaultkeeper117.gumroad.com" },
-        { title: "Focus Guide", tag: "GUIDE", blurb: "Guide for steady focus sessions.", href: "https://vaultkeeper117.gumroad.com" }
-      ]
-    };
-  </script>
-  <script>
-    (function () {
-      "use strict";
-      var CFG = STUDY_CONFIG;
-      var $ = function (id) { return document.getElementById(id); };
-      function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-      function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-      function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
-      function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
-      function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  const defaultState = () => ({
+    bag:[], equipped:null, tasks:[], notes:"",
+    usage:{date:manilaDate(),sessions:0,saves:0,exports:0},
+    memberHash:null, filter:"all", selectedApp:null
+  });
+  function manilaParts(date=new Date()){
+    const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(date);
+    return Object.fromEntries(parts.map(p=>[p.type,p.value]));
+  }
+  function manilaDate(){const p=manilaParts();return `${p.year}-${p.month}-${p.day}`;}
+  let state;
+  try { state={...defaultState(),...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}; }
+  catch { state=defaultState(); }
+  if(!state.usage || state.usage.date!==manilaDate()) state.usage={date:manilaDate(),sessions:0,saves:0,exports:0};
+  state.bag=Array.isArray(state.bag)?state.bag:[];
+  state.tasks=Array.isArray(state.tasks)?state.tasks:[];
+  let timerSeconds=25*60, timerInterval=null, running=false;
 
-      var PR = []; for (var c = 2; PR.length < 64; c++) { if (PR.every(function (p) { return c % p; })) PR.push(c); }
-      var K = PR.map(function (p) { return Math.floor((Math.cbrt(p) % 1) * 4294967296) | 0; });
-      var H0 = PR.slice(0, 8).map(function (p) { return Math.floor((Math.sqrt(p) % 1) * 4294967296) | 0; });
-      function rr(n, x) { return (x >>> n) | (x << (32 - n)); }
-      function sha256(msg) {
-        var bytes = new TextEncoder().encode(msg), l = bytes.length, one = l + 1;
-        var pad = (one % 64 <= 56) ? (56 - one % 64) : (120 - one % 64), total = one + pad + 8;
-        var buf = new Uint8Array(total); buf.set(bytes); buf[l] = 0x80;
-        var dv = new DataView(buf.buffer); dv.setUint32(total - 8, Math.floor(l * 8 / 4294967296)); dv.setUint32(total - 4, (l * 8) >>> 0);
-        var h = H0.slice();
-        for (var i = 0; i < total; i += 64) {
-          var w = new Int32Array(64);
-          for (var t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4);
-          for (t = 16; t < 64; t++) {
-            var s0 = rr(7, w[t - 15]) ^ rr(18, w[t - 15]) ^ (w[t - 15] >>> 3), s1 = rr(17, w[t - 2]) ^ rr(19, w[t - 2]) ^ (w[t - 2] >>> 10);
-            w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
-          }
-          var a = h[0], b = h[1], cc = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
-          for (t = 0; t < 64; t++) {
-            var S1 = rr(6, e) ^ rr(11, e) ^ rr(25, e), ch = (e & f) ^ (~e & g), t1 = (hh + S1 + ch + K[t] + w[t]) | 0;
-            var S0 = rr(2, a) ^ rr(13, a) ^ rr(22, a), mj = (a & b) ^ (a & cc) ^ (b & cc), t2 = (S0 + mj) | 0;
-            hh = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
-          }
-          h = [(h[0] + a) | 0, (h[1] + b) | 0, (h[2] + cc) | 0, (h[3] + d) | 0, (h[4] + e) | 0, (h[5] + f) | 0, (h[6] + g) | 0, (h[7] + hh) | 0];
-        }
-        return h.map(function (x) { return (x >>> 0).toString(16).padStart(8, "0"); }).join("");
-      }
-      window.hvSha256 = sha256;
+  async function sha256(value){
+    if(!crypto.subtle) return "unavailable (requires HTTPS or localhost)";
+    const bytes=new TextEncoder().encode(value);
+    const digest=await crypto.subtle.digest("SHA-256",bytes);
+    return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  function isMember(){
+    return Boolean(state.memberHash && MEMBER_CODE_HASHES.includes(state.memberHash));
+  }
+  async function persist(){
+    const payload=JSON.stringify(state);
+    localStorage.setItem(STORAGE_KEY,payload);
+    const seal=await sha256(payload);
+    $("#integrityStatus").textContent="SHA-256 integrity seal: "+seal;
+    return seal;
+  }
+  function updateQuota(){
+    if(state.usage.date!==manilaDate()) state.usage={date:manilaDate(),sessions:0,saves:0,exports:0};
+    const member=isMember();
+    $("#quotaReadout").textContent=member
+      ? `Member: continuous access & priority refresh · Recorded today: ${state.usage.sessions} sessions · ${state.usage.saves} saves · ${state.usage.exports} exports`
+      : `Focus sessions ${state.usage.sessions}/${FREE_LIMITS.sessions} · Saves ${state.usage.saves}/${FREE_LIMITS.saves} · Exports ${state.usage.exports}/${FREE_LIMITS.exports}`;
+    $("#refreshMember").classList.toggle("hidden",!member);
+    $("#leaveMember").classList.toggle("hidden",!member);
+  }
+  function quotaAllowed(type){
+    if(isMember()) return true;
+    updateQuota();
+    if(state.usage[type]>=FREE_LIMITS[type]){
+      $("#roomMessage").textContent=`Free ${type} quota used. Reset at 00:00 Asia/Manila.`;
+      $("#deskAnswer").textContent=`Your free ${type} allowance is used for today. The daily counter resets at 00:00 Asia/Manila (no global site lock or ban screen).`;
+      return false;
+    }
+    return true;
+  }
+  function updateCountdown(){
+    const p=manilaParts();
+    const now=new Date();
+    const manilaNow=new Date(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}+08:00`);
+    const next=new Date(`${p.year}-${p.month}-${p.day}T00:00:00+08:00`);
+    next.setDate(next.getDate()+1);
+    let sec=Math.max(0,Math.floor((next-manilaNow)/1000));
+    const h=String(Math.floor(sec/3600)).padStart(2,"0");
+    const m=String(Math.floor(sec%3600/60)).padStart(2,"0");
+    const s=String(sec%60).padStart(2,"0");
+    $("#resetCountdown").textContent=`${h}:${m}:${s} (Asia/Manila)`;
+    const day=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",weekday:"long"}).format(now);
+    const weekend=day==="Saturday"||day==="Sunday";
+    $("#sesameStatus").textContent=weekend
+      ?"🐈 Sesame says: Developer vacation & auto-filter mode are active this weekend. The hub remains open 24/7."
+      :"🐈 Sesame says: The lobby is open 24/7. Weekend developer-vacation auto-filter mode runs Saturday–Sunday (Asia/Manila).";
+  }
+  function openLobby(){
+    $("#lobbyUI").classList.remove("hidden");
+    $("#hvLowerHub").classList.remove("hidden");
+    $("#readout").classList.remove("hidden");
+    $$(".spot-btn").forEach(b=>b.classList.remove("active"));
+  }
 
-      var MS_DAY = 86400000, OFF = CFG.utcOffsetHours * 3600000;
-      var qs = new URLSearchParams(location.search);
-      var previewWeekend = qs.get("weekend") === "1";
-      function localMs() { return Date.now() + OFF; }
-      function dayKey() { return Math.floor(localMs() / MS_DAY); }
-      function msToReset() { return (dayKey() + 1) * MS_DAY - localMs(); }
-      function isRealWeekend() { return CFG.weekendDays.indexOf(new Date(localMs()).getUTCDay()) !== -1; }
-      function msToWeekendFlip() {
-        var t = localMs(), start = Math.floor(t / MS_DAY) * MS_DAY, cur = isRealWeekend();
-        for (var i = 1; i <= 8; i++) { if ((CFG.weekendDays.indexOf(new Date(start + i * MS_DAY).getUTCDay()) !== -1) !== cur) return start + i * MS_DAY - t; }
-        return 0;
-      }
-      function pad(n) { return String(n).padStart(2, "0"); }
-      function fmtHMS(ms) { var s = Math.max(0, Math.floor(ms / 1000)); return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); }
-      function fmtLong(ms) { var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400); s -= d * 86400; return (d ? d + "d " : "") + pad(Math.floor(s / 3600)) + "h " + pad(Math.floor(s % 3600 / 60)) + "m"; }
+ function hideLobby(){
+    $("#lobbyUI").classList.add("hidden");
+  }
+  $("#lobbyImage").addEventListener("click",openLobby);
+  $("#lobbyImage").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLobby();}});
+  $("#lobbyImage").addEventListener("error",()=>{
+    $("#lobbyImage").classList.add("hidden");$("#imageFallback").classList.remove("hidden");
+  });
+  $("#imageFallback").addEventListener("click",openLobby);
+  $("#imageFallback").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLobby();}});
+  $("#hideLobby").addEventListener("click",hideLobby);
 
-      var KEY_STATE = "hv_pk_state_v1", KEY_DATA = "hv_pk_data_v1", KEY_SET = "hv_pk_set_v1", KEY_MEM = "hv_study_member", BAG_KEY = "hv_rpg_bag_v1";
-      var ACTION_LABEL = { start: "focus session", save: "save", export: "export" };
-      function seal(o) { return sha256(JSON.stringify([o.day, o.used.start, o.used.save, o.used.export, o.sessions, o.flag]) + CFG.integritySalt); }
-      function freshState() { return { day: dayKey(), used: { start: 0, save: 0, export: 0 }, sessions: 0, flag: 0 }; }
-      function loadState() {
-        var raw = lsGet(KEY_STATE), o = null, bad = false;
-        if (raw) {
-          try { o = JSON.parse(raw); } catch (e) { bad = true; }
-          if (!bad && (!o || !o.used || o.seal !== seal(o))) bad = true;
-        }
-        if (bad) { o = freshState(); o.used = { start: CFG.freeQuota.start, save: CFG.freeQuota.save, export: CFG.freeQuota.export }; o.flag = 1; }
-        else if (!o || o.day !== dayKey()) { o = freshState(); }
-        o.seal = seal(o); lsSet(KEY_STATE, JSON.stringify(o));
-        return o;
-      }
-      var st = loadState();
-      function saveState() { st.seal = seal(st); lsSet(KEY_STATE, JSON.stringify(st)); }
-      function isMember() { var h = lsGet(KEY_MEM); return !!h && CFG.memberCodeHashes.indexOf(h) !== -1; }
-      function left(a) { return Math.max(0, CFG.freeQuota[a] - st.used[a]); }
-      function showNotice(html) { var n = $("srNotice"); n.innerHTML = html; n.hidden = false; }
-      function consume(a) {
-        if (isMember()) return true;
-        if (st.used[a] >= CFG.freeQuota[a]) {
-          showNotice("Today's free " + ACTION_LABEL[a] + " runs are used up. Reset due in <strong class=\"sr-reset\">" + fmtHMS(msToReset()) + "</strong> (00:00 " + esc(CFG.timezone) + "). No site-wide lock or ban screen. " +
-            "<a href=\"" + esc(CFG.kofiUrl) + "\" target=\"_blank\" rel=\"noopener noreferrer\">Ko-fi members have continuous access.</a>");
-          return false;
-        }
-        st.used[a] += 1; saveState(); renderQuota(); $("srNotice").hidden = true; return true;
-      }
-            function loadBag() {
-        var r = ssGet(BAG_KEY);
-        if (r) { try { return Object.assign({ items: [], equipped: "" }, JSON.parse(r)); } catch (e) {} }
-        return { items: [], equipped: "" };
-      }
-      function saveBag(b) { ssSet(BAG_KEY, JSON.stringify(b)); }
-      function addToBag(title) {
-        var b = loadBag();
-        if (b.items.indexOf(title) === -1) b.items.push(title);
-        if (!b.equipped) b.equipped = title;
-        saveBag(b);
-        renderStoreAndBag();
-        updateDeskHeader();
-      }
+  const spots={
+    store:{title:"Store Shelf & Bag",text:"Browse digital utility items, add them to your bag, and equip a room item.",target:"#storeSection",label:"Visit Store & Bag"},
+    desk:{title:"Front Desk",text:"Check your free daily quotas, reset time, and Ko-fi membership information.",target:"#frontDeskSection",label:"Visit Front Desk"},
+    rooms:{title:"Room Doors",text:"Enter your focus room, manage your checklist, save notes, and export.",target:"#roomsSection",label:"Visit Rooms"},
+    sesame:{title:"Sesame's Corner",text:"Meet Sesame and check the weekend developer-vacation notice.",target:"#sesameSection",label:"Visit Sesame's Corner"}
+  };
+  $$(".spot-btn").forEach(btn=>btn.addEventListener("click",()=>{
+    $$(".spot-btn").forEach(b=>b.classList.toggle("active",b===btn));
+    const spot=spots[btn.dataset.spot];
+    $("#readoutTitle").textContent=spot.title+" —";
+    $("#readoutText").textContent=spot.text;
+    const action=$("#spotAction");action.textContent=spot.label;action.href=spot.target;action.classList.remove("hidden");
+  }));
+  $("#spotAction").addEventListener("click",()=>{const target=document.querySelector($("#spotAction").getAttribute("href"));if(target)target.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 
-      var T = { phase: "idle", running: false, endAt: 0, remain: 0, total: 0, ctx: null };
-      function loadJSON(k, d) { try { var r = lsGet(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
-      function getSettings() { return Object.assign({}, CFG.defaults, loadJSON(KEY_SET, {})); }
-      function saveSettings(s) { lsSet(KEY_SET, JSON.stringify(s)); }
-      function getDeskData() {
-        var d = ssGet("hv_pk_draft_v1");
-        if (d) { try { return JSON.parse(d); } catch (e) {} }
-        return Object.assign({ roomId: "", items: [], notes: "" }, loadJSON(KEY_DATA, {}));
-      }
-      function saveDraft(d) { ssSet("hv_pk_draft_v1", JSON.stringify(d)); }
+  function renderStore(){
+    $("#storeItems").innerHTML=STORE.map(item=>`<article class="item"><div><strong>${item.name}</strong><p>${item.desc}</p><span class="pill">${item.kind}</span></div><button class="btn" data-put="${item.id}">Put in Bag</button></article>`).join("");
+    $("#bagCount").textContent=`${state.bag.length} items`;
+    $("#bagItems").innerHTML=state.bag.length?state.bag.map((id,i)=>{const item=STORE.find(x=>x.id===id);if(!item)return "";return `<article class="item"><div><strong>${item.name}</strong><p>${item.kind}</p></div><div class="row"><button class="btn" data-equip="${id}">Equip</button><button class="btn danger" data-remove="${i}" aria-label="Remove ${item.name}">×</button></div></article>`;}).join(""):'<p class="muted">Your bag is empty.</p>';
+    $("#equippedItem").textContent=state.equipped?(STORE.find(x=>x.id===state.equipped)?.name||"Unknown item"):"Nothing equipped yet.";
+    $$("[data-put]").forEach(b=>b.addEventListener("click",()=>{if(!state.bag.includes(b.dataset.put)){state.bag.push(b.dataset.put);persist();renderStore();}}));
+    $$("[data-equip]").forEach(b=>b.addEventListener("click",()=>{state.equipped=b.dataset.equip;persist();renderStore();}));
+    $$("[data-remove]").forEach(b=>b.addEventListener("click",()=>{state.bag.splice(Number(b.dataset.remove),1);if(state.equipped&&!state.bag.includes(state.equipped))state.equipped=null;persist();renderStore();}));
+  }
 
-      function beep() {
-        try {
-          var s = getSettings(); if (!s.sound) return;
-          T.ctx = T.ctx || new (window.AudioContext || window.webkitAudioContext)();
-          var o = T.ctx.createOscillator(), g = T.ctx.createGain();
-          o.frequency.value = 660; g.gain.value = 0.08; o.connect(g); g.connect(T.ctx.destination); o.start(); o.stop(T.ctx.currentTime + 0.35);
-        } catch (e) {}
-      }
-      function mmss(ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); }
-      function paintTimer() {
-        var t = $("srTime"); if (!t) return;
-        var ms = T.running ? Math.max(0, T.endAt - Date.now()) : (T.phase === "idle" ? getSettings().focus * 60000 : T.remain);
-        t.textContent = mmss(ms);
-        $("srPhase").textContent = T.phase === "idle" ? "Ready" : (T.phase === "focus" ? "Focus" : "Break") + (T.running ? "" : " (paused)");
-        $("srStart").textContent = T.running ? "Pause" : (T.phase === "idle" ? "Start focus" : "Resume");
-        $("srSessions").textContent = st.sessions;
-      }
-      function tick() {
-        if (!T.running) return;
-        if (Date.now() >= T.endAt) {
-          beep();
-          if (T.phase === "focus") {
-            st.sessions += 1; saveState();
-            var s = getSettings(), isLong = st.sessions % s.every === 0, mins = isLong ? s.lng : s.brk;
-            T.phase = "break"; T.total = mins * 60000; T.endAt = Date.now() + T.total; T.running = true;
-          } else { T.phase = "idle"; T.running = false; T.remain = 0; }
-          renderQuota();
-        }
-        paintTimer();
-      }
-      setInterval(tick, 250);
+  const inquiries={
+    quota:"Free tier: 3 focus sessions, 3 saves, and 2 exports per day. Usage resets at 00:00 Asia/Manila. No global site lock or ban screen.",
+    kofi:"Ko-fi membership options are $2–$199 ($100 Ko-fi cap with split payment when applicable; final, no refunds), giving continuous access and priority refresh. Digital utility only — not an investment or co-op, and no returns, shares, or profit-sharing.",
+    weekend:"Saturday–Sunday (Asia/Manila): developer vacation and auto-filter mode, with gray cat Sesame. The hub stays open 24/7."
+  };
+  $$(".inquiry-btn").forEach(b=>b.addEventListener("click",()=>{$("#deskAnswer").textContent=inquiries[b.dataset.inquiry];}));
 
-      function onStart() {
-        if (T.running) { T.remain = Math.max(0, T.endAt - Date.now()); T.running = false; paintTimer(); return; }
-        if (T.phase === "idle") {
-          if (!consume("start")) return;
-          var s = getSettings(); T.phase = "focus"; T.total = s.focus * 60000; T.endAt = Date.now() + T.total; T.running = true;
-        } else { T.endAt = Date.now() + T.remain; T.running = true; }
-        paintTimer();
-      }
-      function onReset() { T.phase = "idle"; T.running = false; T.remain = 0; paintTimer(); }
+  $("#unlockMember").addEventListener("click",async()=>{
+    const raw=$("#memberCodeInput").value.trim();
+    if(!raw){$("#memberStatus").textContent="Enter a member code first.";return;}
+    const h=await sha256(raw);
+    if(MEMBER_CODE_HASHES.includes(h)){
+      state.memberHash=h;$("#memberCodeInput").value="";await persist();updateQuota();
+      $("#memberStatus").textContent="Member access enabled on this device.";
+    }else{
+      $("#memberStatus").textContent="Code not recognized.";
+    }
+  });
+  $("#refreshMember").addEventListener("click",async()=>{
+    updateQuota();await persist();
+    $("#memberStatus").textContent="Priority refresh complete.";
+  });
+  $("#leaveMember").addEventListener("click",async()=>{
+    state.memberHash=null;await persist();updateQuota();
+    $("#memberStatus").textContent="Member code removed from this device.";
+  });
 
-      function updateDeskHeader() {
-        var d = getDeskData();
-        var bag = loadBag();
-        var rm = CFG.rooms.find(function (x) { return x.id === d.roomId; });
-        $("pkPickedLabel").textContent = bag.equipped || "None";
-        $("pkRoomLabel").textContent = rm ? rm.name : "Closed";
-        $("rpgEquippedLabel").textContent = bag.equipped || "None";
-      }
+  function renderTasks(){
+    $("#checklist").innerHTML=state.tasks.length?state.tasks.map((t,i)=>`<div class="check-row ${t.done?"done":""}"><input type="checkbox" data-done="${i}" ${t.done?"checked":""} aria-label="Mark ${escapeHTML(t.text)} done"><span style="flex:1">${escapeHTML(t.text)}</span><button class="btn danger" data-task-remove="${i}" aria-label="Remove task">×</button></div>`).join(""):'<p class="muted small">No checklist items yet.</p>';
+    $$("[data-done]").forEach(c=>c.addEventListener("change",()=>{state.tasks[Number(c.dataset.done)].done=c.checked;persist();renderTasks();}));
+    $$("[data-task-remove]").forEach(b=>b.addEventListener("click",()=>{state.tasks.splice(Number(b.dataset.taskRemove),1);persist();renderTasks();}));
+  }
+  function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  $("#enterRoom").addEventListener("click",()=>{$("#roomInterior").classList.toggle("hidden");$("#enterRoom").textContent=$("#roomInterior").classList.contains("hidden")?"Enter Room":"Close Room";});
+  $("#addTask").addEventListener("click",()=>{const v=$("#taskInput").value.trim();if(!v)return;state.tasks.push({text:v,done:false});$("#taskInput").value="";persist();renderTasks();});
+  $("#taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#addTask").click();});
+  function drawTimer(){const m=String(Math.floor(timerSeconds/60)).padStart(2,"0"),s=String(timerSeconds%60).padStart(2,"0");$("#timerDisplay").textContent=`${m}:${s}`;}
+  $("#startPause").addEventListener("click",()=>{
+    if(!running){
+      if(!quotaAllowed("sessions"))return;
+      state.usage.sessions++;persist();running=true;$("#startPause").textContent="Pause";
+      timerInterval=setInterval(()=>{timerSeconds=Math.max(0,timerSeconds-1);drawTimer();if(timerSeconds===0){clearInterval(timerInterval);timerInterval=null;running=false;$("#startPause").textContent="Start focus";$("#roomMessage").textContent="Focus session complete."; }},1000);
+      updateQuota();
+    }else{clearInterval(timerInterval);timerInterval=null;running=false;$("#startPause").textContent="Start focus";}
+  });
+  $("#resetTimer").addEventListener("click",()=>{clearInterval(timerInterval);timerInterval=null;running=false;timerSeconds=25*60;drawTimer();$("#startPause").textContent="Start focus";});
+  $("#roomNotes").value=state.notes||"";
+  $("#roomNotes").addEventListener("input",()=>{state.notes=$("#roomNotes").value;});
+  $("#saveRoom").addEventListener("click",async()=>{
+    if(!quotaAllowed("saves"))return;
+    state.notes=$("#roomNotes").value;state.usage.saves++;await persist();updateQuota();$("#roomMessage").textContent="Saved locally. SHA-256 seal refreshed.";
+  });
+  $("#exportRoom").addEventListener("click",async()=>{
+    if(!quotaAllowed("exports"))return;
+    const data={exportedAt:new Date().toISOString(),timezone:"Asia/Manila",notes:$("#roomNotes").value,tasks:state.tasks,equipped:state.equipped};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="handlevault-room-export.json";a.click();URL.revokeObjectURL(url);
+    state.usage.exports++;await persist();updateQuota();$("#roomMessage").textContent="Export prepared.";
+  });
 
-      function setSpotActive(spotId) {
-        ["spotInquire", "spotRooms"].forEach(function (id) {
-          $(id).classList.toggle("active", id === spotId);
-        });
-      }
+  function renderApps(filter=state.filter){
+    state.filter=filter;
+    $$(".filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
+    const list=APPS.filter(a=>filter==="all"||a.group===filter);
+    $("#appList").innerHTML=list.map(a=>`<button class="app-card ${state.selectedApp===a.id?"selected":""}" data-app="${a.id}"><strong>${escapeHTML(a.name)}</strong><span class="small muted">${a.source}</span><span class="pill ${a.group==="crisp"?"accent-crisp":a.group==="pixel"?"accent-pixel":"accent-garden"}">${a.group}</span></button>`).join("");
+    $$("[data-app]").forEach(b=>b.addEventListener("click",()=>{state.selectedApp=b.dataset.app;persist();renderApps(filter);renderInspector();}));
+    renderInspector();
+  }
+  function renderInspector(){
+    const a=APPS.find(x=>x.id===state.selectedApp);
+    $("#appInspector").innerHTML=a?`<strong>${escapeHTML(a.name)}</strong><p class="muted small">${escapeHTML(a.desc)}</p><p class="small">Collection: <b>${escapeHTML(a.group)}</b><br>Source: ${escapeHTML(a.source)}</p><a class="btn action-link" href="${a.url}" target="_blank" rel="noopener noreferrer">Open app destination ↗</a><a class="btn action-link" style="margin-top:8px" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">🛒 Gumroad Store</a>`:'<strong>App Inspector</strong><p class="muted small">Choose an app to inspect its details and open its destination.</p>';
+  }
+  $$(".filter-btn").forEach(b=>b.addEventListener("click",()=>renderApps(b.dataset.filter)));
 
-      function openRoomInDesk(roomId) {
-        if (T.running) { showNotice("Pause or reset the timer before switching rooms."); return; }
-        var rm = CFG.rooms.find(function (x) { return x.id === roomId; });
-        if (!rm) return;
-        var d = getDeskData();
-        var bag = loadBag();
-        d.roomId = rm.id;
-        saveDraft(d);
-        var s = getSettings();
-        s.focus = rm.focus;
-        s.brk = rm.brk;
-        saveSettings(s);
-        T.phase = "idle"; T.remain = 0;
-
-        setSpotActive("spotRooms");
-        $("pkLocation").textContent = "ROOM OPEN · " + rm.name.toUpperCase();
-        $("pkSpeaker").textContent = "LOBBY DESK";
-        $("pkText").textContent = rm.name + " is open right here" + (bag.equipped ? " with [" + bag.equipped + "] equipped from your Bag." : ".");
-        $("pkRoomScreen").hidden = false;
-        $("pkRoomTitle").textContent = rm.name;
-        $("pkRoomDesc").textContent = rm.blurb +
-          (bag.equipped ? " · Equipped: " + bag.equipped : "") +
-          (bag.items.length ? " · Bag: " + bag.items.join(", ") : "");
-        syncFormInputs(); renderList(); updateDeskHeader(); paintTimer();
-      }
-
-      function renderInquireMenu() {
-        setSpotActive("spotInquire");
-        $("pkLocation").textContent = "LOBBY FRONT DESK · INQUIRY";
-        $("pkSpeaker").textContent = "DESK CLERK";
-        $("pkText").textContent = "Ask at the lobby desk or select a room to open right here:";
-        $("pkMenu").innerHTML =
-          '<button type="button" class="sr-btn" data-ask="quota">Free runs &amp; 00:00 reset</button>' +
-          '<button type="button" class="sr-btn" data-ask="kofi">Ko-fi terms ($2–$199)</button>' +
-          '<button type="button" class="sr-btn" data-ask="weekend">Weekend &amp; Sesame</button>' +
-          '<button type="button" class="sr-btn primary" id="goSelectRoomFromInq">Select &amp; Open Room →</button>';
-        var ans = {
-          quota: "Non-members get 3 free focus starts, 3 saves, and 2 exports per day, resetting at 00:00 Asia/Manila with no site-wide lock or ban screen.",
-          kofi: "Ko-fi memberships range from $2 to $199 ($100 Ko-fi cap with split payment when applicable; final, no refunds) with continuous access and priority refresh.",
-          weekend: "On Saturday–Sunday (Asia/Manila), developer rest & auto-filter mode runs with gray cat Sesame on duty while the store and lobby stay open 24/7."
-        };
-        document.querySelectorAll("[data-ask]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            $("pkSpeaker").textContent = "DESK CLERK · INFO";
-            $("pkText").textContent = ans[b.dataset.ask];
-          });
-        });
-        $("goSelectRoomFromInq").addEventListener("click", renderRoomMenu);
-      }
-
-      function renderRoomMenu() {
-        var d = getDeskData();
-        setSpotActive("spotRooms");
-        $("pkLocation").textContent = "LOBBY FRONT DESK · ROOM SELECTION";
-        $("pkSpeaker").textContent = "DESK CLERK";
-        $("pkText").textContent = "Select a room below to open it right here with your equipped Bag item:";
-        $("pkMenu").innerHTML = CFG.rooms.map(function (rm) {
-          var active = d.roomId === rm.id;
-          return '<button type="button" class="sr-btn ' + (active ? "gold sel" : "primary") + '" data-openroom="' + esc(rm.id) + '">' +
-            esc(rm.name) + ' (' + rm.focus + '/' + rm.brk + 'm)</button>';
-        }).join("");
-        document.querySelectorAll("[data-openroom]").forEach(function (b) {
-          b.addEventListener("click", function () { openRoomInDesk(b.dataset.openroom); });
-        });
-      }
-
-      function renderStoreAndBag() {
-        var bag = loadBag();
-        $("rpgStoreGrid").innerHTML = CFG.storeItems.map(function (it) {
-          var inBag = bag.items.indexOf(it.title) !== -1;
-          return '<div class="rpg-card">' +
-            '<span class="sr-tag">' + esc(it.tag) + '</span>' +
-            '<b>' + esc(it.title) + '</b>' +
-            '<p>' + esc(it.blurb) + '</p>' +
-            '<div class="sr-row" style="margin:0">' +
-              '<button type="button" class="sr-btn primary" data-putbag="' + esc(it.title) + '">' + (inBag ? "In Bag" : "Put in Bag") + '</button>' +
-              '<a class="sr-btn" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer">Store</a>' +
-            '</div>' +
-          '</div>';
-        }).join("");
-
-        if (!bag.items.length) {
-          $("rpgBagList").innerHTML = '<span class="sr-muted">Your bag is empty. Add an item from the store shelf above.</span>';
-        } else {
-          $("rpgBagList").innerHTML = bag.items.map(function (name) {
-            var isEq = bag.equipped === name;
-            return '<span class="rpg-bag-pill ' + (isEq ? "equipped" : "") + '">' +
-              '<span>' + esc(name) + '</span>' +
-              '<button type="button" class="sr-btn" style="padding:3px 8px;font-size:.75rem" data-equipbag="' + esc(name) + '">' + (isEq ? "Equipped" : "Equip") + '</button>' +
-              '<button type="button" class="sr-x" data-dropbag="' + esc(name) + '" aria-label="Remove">×</button>' +
-            '</span>';
-          }).join("");
-        }
-
-        document.querySelectorAll("[data-putbag]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            addToBag(btn.dataset.putbag);
-            $("pkSpeaker").textContent = "BAG";
-            $("pkText").textContent = "Added [" + btn.dataset.putbag + "] to your Bag! Pick a room next to open it.";
-          });
-        });
-
-        document.querySelectorAll("[data-equipbag]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var b = loadBag();
-            b.equipped = btn.dataset.equipbag;
-            saveBag(b);
-            renderStoreAndBag();
-            updateDeskHeader();
-          });
-        });
-
-        document.querySelectorAll("[data-dropbag]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var b = loadBag();
-            var name = btn.dataset.dropbag;
-            b.items = b.items.filter(function (x) { return x !== name; });
-            if (b.equipped === name) b.equipped = b.items[0] || "";
-            saveBag(b);
-            renderStoreAndBag();
-            updateDeskHeader();
-          });
-        });
-      }
-
-      function renderList() {
-        var d = getDeskData();
-        $("srList").innerHTML = d.items.length ? d.items.map(function (it, i) {
-          return '<li class="' + (it.done ? "done" : "") + '"><input type="checkbox" data-i="' + i + '" ' + (it.done ? "checked" : "") + ' aria-label="Done"><span>' + esc(it.t) + '</span><button type="button" class="sr-x" data-x="' + i + '" aria-label="Remove">×</button></li>';
-        }).join("") : '<li><span class="sr-muted">No tasks in this room yet.</span></li>';
-      }
-      function syncFormInputs() {
-        var s = getSettings(), d = getDeskData();
-        $("srFocus").value = s.focus;
-        $("srBrk").value = s.brk;
-        $("srLng").value = s.lng;
-        $("srEvery").value = s.every;
-        $("srSound").value = s.sound ? "1" : "0";
-        $("srNotes").value = d.notes || "";
-      }
-      function renderPresets() {
-        $("srPresets").innerHTML = CFG.presets.map(function (p) {
-          return '<button type="button" class="sr-btn" data-p="' + p[0] + "," + p[1] + '">' + p[0] + " / " + p[1] + " min</button>";
-        }).join("");
-        document.querySelectorAll("#srPresets [data-p]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            if (T.running) { showNotice("Pause or reset the timer before changing presets."); return; }
-            var p = b.dataset.p.split(","), s = getSettings();
-            s.focus = +p[0]; s.brk = +p[1]; saveSettings(s); syncFormInputs(); paintTimer();
-            $("srSetMsg").textContent = "Preset applied.";
-          });
-        });
-      }
-
-      function bindDeskAndRoom() {
-        $("spotInquire").addEventListener("click", renderInquireMenu);
-        $("spotRooms").addEventListener("click", renderRoomMenu);
-        $("pkCloseRoom").addEventListener("click", function () {
-          if (T.running) { showNotice("Pause or reset the timer before returning to the lobby desk."); return; }
-          $("pkRoomScreen").hidden = true;
-          renderInquireMenu();
-        });
-
-        $("srStart").addEventListener("click", onStart);
-        $("srReset").addEventListener("click", onReset);
-        $("srApply").addEventListener("click", function () {
-          if (T.running) { showNotice("Pause or reset the timer before changing settings."); return; }
-          var s = getSettings(), n = function (id, lo, hi, d) { var v = parseInt($(id).value, 10); return isNaN(v) ? d : Math.min(hi, Math.max(lo, v)); };
-          s.focus = n("srFocus", 1, 180, s.focus);
-          s.brk = n("srBrk", 1, 60, s.brk);
-          s.lng = n("srLng", 1, 90, s.lng);
-          s.every = n("srEvery", 2, 8, s.every);
-          s.sound = $("srSound").value === "1";
-          saveSettings(s); syncFormInputs(); paintTimer();
-          $("srSetMsg").textContent = "Saved.";
-        });
-        var add = function () {
-          var v = $("srItem").value.trim(); if (!v) return;
-          var d = getDeskData(); d.items.push({ t: v.slice(0, 160), done: false });
-          saveDraft(d); $("srItem").value = ""; renderList(); $("srItem").focus();
-        };
-        $("srAdd").addEventListener("click", add);
-        $("srItem").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } });
-        $("srList").addEventListener("click", function (e) {
-          var d = getDeskData();
-          if (e.target.dataset.x !== undefined) { d.items.splice(+e.target.dataset.x, 1); saveDraft(d); renderList(); }
-          else if (e.target.dataset.i !== undefined) { d.items[+e.target.dataset.i].done = e.target.checked; saveDraft(d); renderList(); }
-        });
-        $("srNotes").addEventListener("input", function () { var d = getDeskData(); d.notes = $("srNotes").value; saveDraft(d); });
-        $("srSave").addEventListener("click", function () {
-          if (!consume("save")) return;
-          lsSet(KEY_DATA, JSON.stringify(getDeskData()));
-          $("srSaveMsg").textContent = "Saved to this device.";
-        });
-        $("srExport").addEventListener("click", function () {
-          if (!consume("export")) return;
-          var d = getDeskData(), bag = loadBag(), rm = CFG.rooms.find(function (x) { return x.id === d.roomId; });
-          var lines = [
-            "HandleVault Study Lobby",
-            "Opened Room: " + (rm ? rm.name : "None"),
-            "Equipped Bag Item: " + (bag.equipped || "None"),
-            "Bag Items: " + (bag.items.length ? bag.items.join(", ") : "Empty"),
-            "Date (Asia/Manila): " + new Date(localMs()).toISOString().slice(0, 10),
-            "",
-            "Room Checklist:"
-          ];
-          d.items.forEach(function (it) { lines.push((it.done ? "[x] " : "[ ] ") + it.t); });
-          lines.push("", "Room Notes:", d.notes || "");
-          var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain" }));
-          a.download = "handlevault-room-session.txt"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-          $("srSaveMsg").textContent = "Exported.";
-        });
-      }
-
-      function renderQuota() {
-        var m = isMember(), rows = "";
-        ["start", "save", "export"].forEach(function (a) {
-          var dots = ""; for (var i = 0; i < CFG.freeQuota[a]; i++) dots += '<i class="' + (i < left(a) ? "full" : "") + '"></i>';
-          rows += '<div class="sr-q"><span style="min-width:150px">' + { start: "Focus sessions", save: "Saves", export: "Exports" }[a] + '</span>' + (m ? '<strong>Unlimited</strong>' : dots + '<span>' + left(a) + " left today</span>") + '</div>';
-        });
-        $("srQuotaRows").innerHTML = rows;
-        $("srRefreshBtn").hidden = !m; $("srLeaveBtn").hidden = !m;
-        var plan = $("srPlanChip"); if (plan) { plan.textContent = m ? "Member: continuous access" : "Free plan"; plan.className = "sr-chip " + (m ? "ok" : "gold"); }
-        $("srSessions").textContent = st.sessions;
-      }
-      function renderChips() {
-        $("srChips").innerHTML = '<span class="sr-chip ok">Open 24/7</span><span class="sr-chip">Resets 00:00 ' + esc(CFG.timezone) + '</span><span class="sr-chip gold" id="srPlanChip">Free plan</span>';
-      }
-      function renderTerms() {
-        var M = CFG.membership, q = CFG.freeQuota;
-        $("srTerms").innerHTML =
-          "<li>Free: " + q.start + " focus sessions, " + q.save + " saves and " + q.export + " exports per day. Counters reset at 00:00 " + esc(CFG.timezone) + ". No site-wide lock or ban screen.</li>" +
-          "<li>Ko-fi membership: $" + M.minUsd + " minimum to $" + M.maxUsd + " maximum. Ko-fi's payment cap is $" + M.kofiCapUsd + (M.splitPayment ? ", with split payments when applicable" : "") + ". All payments are final" + (M.refunds ? "" : " (no refunds)") + ".</li>" +
-          "<li>Members receive continuous access and priority refresh.</li>" +
-          "<li>Digital utility only: not an investment or co-op, and no returns, shares, or profit-sharing.</li>" +
-          "<li>Counters use SHA-256 integrity seals and developer-controlled SHA-256 member code hashes.</li>";
-        $("srJoin").href = CFG.kofiUrl;
-        $("srService").textContent = "Available 24/7. Stated capacity ceiling: " + (CFG.monthlyUniqueIpCeiling / 1e6).toFixed(2) + "M unique IPs per month.";
-      }
-      function renderWeekend() {
-        var real = isRealWeekend(), show = real || previewWeekend;
-        $("srWeekend").hidden = !show; $("srWeekdayNote").hidden = show;
-        if (show) {
-          $("srWeekendTitle").textContent = "Weekend vacation: Sesame is on duty";
-          $("srWeekendText").textContent = "Developer is on vacation Saturday–Sunday (" + CFG.timezone + ") with auto-filter mode on while gray cat Sesame rests. Store and lobby stay open 24/7.";
-          var ms = real ? msToWeekendFlip() : 2 * MS_DAY; $("srWeekendCd").textContent = (real ? "ends in " : "preview ") + (real ? fmtLong(ms) : "");
-        }
-      }
-      function tickClock() {
-        if (st.day !== dayKey()) { st = loadState(); renderQuota(); $("srNotice").hidden = true; }
-        $("srCountdown").textContent = fmtHMS(msToReset());
-        renderWeekend();
-      }
-
-      $("srCodeBtn").addEventListener("click", function () {
-        var v = $("srCode").value.trim();
-        if (!v) { $("srCodeMsg").textContent = "Enter your member access code."; return; }
-        var h = sha256(v);
-        if (CFG.memberCodeHashes.indexOf(h) !== -1) { lsSet(KEY_MEM, h); $("srCode").value = ""; $("srCodeMsg").textContent = "Member access unlocked on this device."; $("srNotice").hidden = true; renderQuota(); }
-        else { $("srCodeMsg").textContent = "Code not recognized. After joining on Ko-fi, request your code from the developer."; }
-      });
-      $("srRefreshBtn").addEventListener("click", function () { st = loadState(); renderQuota(); $("srCodeMsg").textContent = "Refreshed at " + new Date().toLocaleTimeString() + "."; });
-      $("srLeaveBtn").addEventListener("click", function () { try { localStorage.removeItem(KEY_MEM); } catch (e) {} renderQuota(); $("srCodeMsg").textContent = "Code removed from this device."; });
-      $("srPreview").addEventListener("click", function () { previewWeekend = true; renderWeekend(); });
-
-      renderChips(); renderStoreAndBag(); updateDeskHeader(); renderInquireMenu(); syncFormInputs(); renderPresets(); renderList(); renderTerms(); renderQuota(); renderWeekend();
-      bindDeskAndRoom(); paintTimer(); tickClock(); setInterval(tickClock, 1000);
-    })();
-  </script>
-  <script>
-    (function () {
-      "use strict";
-      var wrap = document.getElementById("hv-interactive-apps");
-      var inspector = document.getElementById("hvAppInspector");
-      if (!wrap || !inspector) return;
-
-      var filterBtns = wrap.querySelectorAll("[data-app-filter]");
-      var vercelLinks = wrap.querySelectorAll("#hvVercelGrid [data-group]");
-      var githubRows = wrap.querySelectorAll("#hvGithubList .app-row[data-group]");
-
-      function applyFilter(group) {
-        filterBtns.forEach(function (b) {
-          b.classList.toggle("is-active", b.dataset.appFilter === group);
-        });
-        vercelLinks.forEach(function (el) {
-          el.style.display = (group === "all" || el.dataset.group === group) ? "" : "none";
-        });
-        githubRows.forEach(function (row) {
-          row.style.display = (group === "all" || row.dataset.group === group) ? "" : "none";
-        });
-      }
-
-      filterBtns.forEach(function (b) {
-        b.addEventListener("click", function () {
-          applyFilter(b.dataset.appFilter);
-          inspector.innerHTML = "<strong>Filtered: " + b.textContent + "</strong><p>Hover or focus any app link below to inspect its role or open it in a new tab.</p>";
-        });
-      });
-
-      wrap.querySelectorAll("a[data-info]").forEach(function (a) {
-        a.addEventListener("mouseenter", function () {
-          inspector.innerHTML = "<strong>" + a.textContent + "</strong><p>" + a.dataset.info + "</p>";
-        });
-        a.addEventListener("focus", function () {
-          inspector.innerHTML = "<strong>" + a.textContent + "</strong><p>" + a.dataset.info + "</p>";
-        });
-      });
-    })();
-  </script>
+  updateQuota();updateCountdown();setInterval(()=>{updateQuota();updateCountdown();},1000);
+  renderStore();renderTasks();drawTimer();renderApps(state.filter||"all");persist();
+})();
+</script>
 </body>
 </html>
