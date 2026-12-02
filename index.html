@@ -172,6 +172,119 @@ footer{color:#8fa2bd;text-align:center;font-size:12px;padding:14px}
   align-items:center;
   gap:8px;
   font-size:11px;
+<div id="app">
+  <div class="cat-switcher" role="group" aria-label="Choose your review companion">
+    <button type="button" class="cat-tab active" data-cat="sesame" aria-pressed="true">
+      🐱 Sesame (Gray)
+    </button>
+    <button type="button" class="cat-tab" data-cat="mochi" aria-pressed="false">
+      🤍 Mochi (White)
+    </button>
+  </div>
+
+  <header class="hero" aria-label="HandleVault lobby scene with companion POV">
+    <img id="lobbyImage" src="./assets/image_5c4ac9f4.jpg" alt="Cute gray cat Sesame looking up with a pink bow in a POV greeting. Click to enter the lobby." tabindex="0">
+    <div id="imageFallback" class="image-fallback hidden" tabindex="0">
+      <div><strong>HANDLEVAULT <span style="color:#06b6d4">×</span> CRISP SUITE</strong>
+      <p>The lobby artwork could not load. Your hub is still available. Click here to enter.</p></div>
+    </div>
+
+    <button type="button" id="sesamePovBox" class="poke-pov-box" aria-live="polite">
+      <span class="poke-pov-top">
+        <span id="povCatName" class="poke-name">SESAME · POV</span>
+        <span class="poke-hint">Click to cycle / enter ▾</span>
+      </span>
+      <span class="poke-pov-line">
+        <span class="poke-arrow" aria-hidden="true">▶</span>
+        <span id="sesamePovText">Welcome to HandleVault × Crisp Suite! Ready to check your 24/7 utility hub?</span>
+      </span>
+    </button>
+  </header>
+</div>
+
+<style>
+.cat-switcher{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  max-width:520px;
+  margin:0 auto 10px;
+}
+.cat-tab{
+  flex:1;
+  padding:9px 12px;
+  border:2px solid #475b7a;
+  border-radius:12px;
+  background:#101a2c;
+  color:#cbd5e1;
+  font:700 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;
+  cursor:pointer;
+  transition:border-color .14s ease,background .14s ease,color .14s ease,transform .14s ease;
+}
+.cat-tab:hover{
+  border-color:#67e8f9;
+  color:#f8fafc;
+}
+.cat-tab.active{
+  border-color:#67e8f9;
+  background:linear-gradient(180deg,#1a2c4a,#101a2c);
+  color:#67e8f9;
+  box-shadow:0 6px 18px #0006;
+}
+.cat-tab[data-cat="mochi"].active{
+  border-color:#f9a8d4;
+  color:#fbcfe8;
+}
+.hero{
+  position:relative;
+  max-width:520px;
+  margin:0 auto;
+  aspect-ratio:3 / 4;
+  border:2px solid #475b7a;
+  border-radius:16px;
+  overflow:hidden;
+  background:#101a2c;
+  box-shadow:0 18px 55px #0008;
+}
+#lobbyImage{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  cursor:pointer;
+}
+.poke-pov-box{
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  text-align:left;
+  padding:12px 14px;
+  border:3px solid #f8fafc;
+  outline:3px solid #0b1220;
+  border-radius:12px;
+  background:linear-gradient(180deg,rgba(18,32,56,.95),rgba(11,19,34,.97));
+  color:#f8fafc;
+  font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;
+  box-shadow:inset 0 0 0 2px #3b5278,0 10px 24px #0009;
+  cursor:pointer;
+  transition:transform .14s ease,border-color .14s ease;
+}
+.poke-pov-box:hover{
+  transform:translateY(-2px);
+  border-color:#67e8f9;
+}
+.poke-pov-box:focus-visible,
+.cat-tab:focus-visible{
+  outline:3px solid #67e8f9;
+  outline-offset:3px;
+}
+.poke-pov-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:11px;
   font-weight:800;
   letter-spacing:.05em;
   color:#67e8f9;
@@ -197,26 +310,79 @@ footer{color:#8fa2bd;text-align:center;font-size:12px;padding:14px}
 }
 @media(prefers-reduced-motion:reduce){
   .poke-arrow{animation:none;opacity:1}
-  .poke-pov-box{transition:none}
+  .poke-pov-box,.cat-tab{transition:none}
 }
 </style>
 
 <script>
 (() => {
-  const lines = [
-    "Welcome to HandleVault × Crisp Suite! Ready to check your 24/7 utility hub?",
-    "Free daily pace: 3 focus, 3 save, 2 export (resets 00:00 Asia/Manila). No site lock!",
-    "Weekend note: Sat–Sun (Asia/Manila) dev vacation on web, but chat replies stay active!"
-  ];
+  const companions = {
+    sesame: {
+      label: "SESAME · POV",
+      accent: "#67e8f9",
+      src: "./assets/image_5c4ac9f4.jpg",
+      alt: "Cute gray cat Sesame looking up with a pink bow in a POV greeting. Click to enter the lobby.",
+      lines: [
+        "Welcome to HandleVault × Crisp Suite! Ready to check your 24/7 utility hub?",
+        "Free daily pace: 3 focus, 3 save, 2 export (resets 00:00 Asia/Manila). No site lock!",
+        "Weekend note: Sat–Sun (Asia/Manila) dev vacation on web, but chat replies stay active!"
+      ]
+    },
+    mochi: {
+      label: "MOCHI · POV",
+      accent: "#f9a8d4",
+      src: "./assets/Screengrab-20261202-115127.png",
+      alt: "Cute white cat Mochi ready to accompany your review session. Click to enter the lobby.",
+      lines: [
+        "Hi! I'm Mochi — let's keep your review session calm, bright, and distraction-free!",
+        "Open your Room Doors for timer, checklist, notes, save, and export anytime.",
+        "Need a change of pace? Switch back to Sesame anytime — your progress stays safe!"
+      ]
+    }
+  };
+
+  let activeCat = localStorage.getItem("hv_companion") || "sesame";
+  if (!companions[activeCat]) activeCat = "sesame";
   let idx = 0;
+
   const povBox = document.getElementById("sesamePovBox");
+  const povName = document.getElementById("povCatName");
   const povText = document.getElementById("sesamePovText");
   const lobbyImg = document.getElementById("lobbyImage");
+  const fallback = document.getElementById("imageFallback");
+  const tabs = document.querySelectorAll(".cat-tab");
+
+  function renderCompanion(resetLine = true) {
+    const c = companions[activeCat];
+    if (resetLine) idx = 0;
+    povName.textContent = c.label;
+    povName.style.color = c.accent;
+    povText.textContent = c.lines[idx];
+    fallback?.classList.add("hidden");
+    lobbyImg.classList.remove("hidden");
+    lobbyImg.src = c.src;
+    lobbyImg.alt = c.alt;
+
+    tabs.forEach((btn) => {
+      const isMatch = btn.dataset.cat === activeCat;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-pressed", String(isMatch));
+    });
+  }
 
   function cyclePov() {
-    idx = (idx + 1) % lines.length;
-    povText.textContent = lines[idx];
+    const list = companions[activeCat].lines;
+    idx = (idx + 1) % list.length;
+    povText.textContent = list[idx];
   }
+
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.dataset.cat;
+      localStorage.setItem("hv_companion", activeCat);
+      renderCompanion(true);
+    });
+  });
 
   povBox.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -230,11 +396,13 @@ footer{color:#8fa2bd;text-align:center;font-size:12px;padding:14px}
 
   lobbyImg.addEventListener("error", () => {
     lobbyImg.classList.add("hidden");
-    document.getElementById("imageFallback")?.classList.remove("hidden");
+    fallback?.classList.remove("hidden");
   });
+
+  renderCompanion(true);
 })();
 </script>
-  
+
 </header>
  <div id="lobbyUI" class="hidden">
     <nav class="spot-grid" aria-label="Lobby locations">
