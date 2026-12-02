@@ -1,6 +1,6 @@
 # HandleVault × Crisp Suite
 
-![HandleVault 24/7 Night Store](./assets/handlevault-store-night.png)
+![HandleVault 24/7 Night Store](./assets/handlevault-store-night.gif)
 
 <p align="center">
   <svg width="100%" height="84" viewBox="0 0 940 84" role="img" aria-label="Flashing Neon Hub Announcement: Open 24/7 digital utility, Saturday-Sunday Sesame vacation mode on web, replies still active in chat">
