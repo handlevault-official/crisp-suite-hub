@@ -72,16 +72,143 @@ footer{color:#8fa2bd;text-align:center;font-size:12px;padding:14px}
 </style>
 </head>
 <body>
+  
 <div id="app">
-  <header class="hero" aria-label="HandleVault lobby scene">
-    <img id="lobbyImage" src="./assets/image_5c4ac9f4.jpg" alt="HandleVault and Crisp Suite lobby. Click to enter the lobby." tabindex="0">
+  <header class="hero" aria-label="HandleVault lobby scene with Sesame POV">
+    <img id="lobbyImage" src="./assets/image_5c4ac9f4.jpg" alt="Cute gray cat Sesame looking up with a pink bow in a POV greeting. Click to enter the lobby." tabindex="0">
     <div id="imageFallback" class="image-fallback hidden" tabindex="0">
       <div><strong>HANDLEVAULT <span style="color:#06b6d4">×</span> CRISP SUITE</strong>
       <p>The lobby artwork could not load. Your hub is still available. Click here to enter.</p></div>
     </div>
-  </header>
 
-  <div id="lobbyUI" class="hidden">
+    <button type="button" id="sesamePovBox" class="poke-pov-box" aria-live="polite">
+      <span class="poke-pov-top">
+        <span class="poke-name">SESAME · POV</span>
+        <span class="poke-hint">Click to cycle / enter ▾</span>
+      </span>
+      <span class="poke-pov-line">
+        <span class="poke-arrow" aria-hidden="true">▶</span>
+        <span id="sesamePovText">Welcome to HandleVault × Crisp Suite! Ready to check your 24/7 utility hub?</span>
+      </span>
+    </button>
+  </header>
+</div>
+
+<style>
+.hero{
+  position:relative;
+  max-width:520px;
+  margin:0 auto;
+  aspect-ratio:3 / 4;
+  border:2px solid #475b7a;
+  border-radius:16px;
+  overflow:hidden;
+  background:#101a2c;
+  box-shadow:0 18px 55px #0008;
+}
+#lobbyImage{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  cursor:pointer;
+}
+.poke-pov-box{
+  position:absolute;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  text-align:left;
+  padding:12px 14px;
+  border:3px solid #f8fafc;
+  outline:3px solid #0b1220;
+  border-radius:12px;
+  background:linear-gradient(180deg,rgba(18,32,56,.95),rgba(11,19,34,.97));
+  color:#f8fafc;
+  font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;
+  box-shadow:inset 0 0 0 2px #3b5278,0 10px 24px #0009;
+  cursor:pointer;
+  transition:transform .14s ease,border-color .14s ease;
+}
+.poke-pov-box:hover{
+  transform:translateY(-2px);
+  border-color:#67e8f9;
+}
+.poke-pov-box:focus-visible{
+  outline:3px solid #67e8f9;
+  outline-offset:3px;
+}
+.poke-pov-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.05em;
+  color:#67e8f9;
+  margin-bottom:4px;
+}
+.poke-hint{
+  color:#ffd58a;
+  font-weight:700;
+}
+.poke-pov-line{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-weight:600;
+}
+.poke-arrow{
+  color:#67e8f9;
+  font-weight:900;
+  animation:pokeBlink 1s steps(2,start) infinite;
+}
+@keyframes pokeBlink{
+  50%{opacity:.2}
+}
+@media(prefers-reduced-motion:reduce){
+  .poke-arrow{animation:none;opacity:1}
+  .poke-pov-box{transition:none}
+}
+</style>
+
+<script>
+(() => {
+  const lines = [
+    "Welcome to HandleVault × Crisp Suite! Ready to check your 24/7 utility hub?",
+    "Free daily pace: 3 focus, 3 save, 2 export (resets 00:00 Asia/Manila). No site lock!",
+    "Weekend note: Sat–Sun (Asia/Manila) dev vacation on web, but chat replies stay active!"
+  ];
+  let idx = 0;
+  const povBox = document.getElementById("sesamePovBox");
+  const povText = document.getElementById("sesamePovText");
+  const lobbyImg = document.getElementById("lobbyImage");
+
+  function cyclePov() {
+    idx = (idx + 1) % lines.length;
+    povText.textContent = lines[idx];
+  }
+
+  povBox.addEventListener("click", (e) => {
+    e.stopPropagation();
+    cyclePov();
+    if (typeof window.openLobby === "function") window.openLobby();
+  });
+
+  lobbyImg.addEventListener("click", () => {
+    if (typeof window.openLobby === "function") window.openLobby();
+  });
+
+  lobbyImg.addEventListener("error", () => {
+    lobbyImg.classList.add("hidden");
+    document.getElementById("imageFallback")?.classList.remove("hidden");
+  });
+})();
+</script>
+  
+</header>
+ <div id="lobbyUI" class="hidden">
     <nav class="spot-grid" aria-label="Lobby locations">
       <button class="btn spot-btn" data-spot="store">🛍️ Store Shelf &amp; Bag</button>
       <button class="btn spot-btn" data-spot="desk">📜 Front Desk</button>
