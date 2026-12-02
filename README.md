@@ -28,10 +28,19 @@
   </svg>
 </p>
 
-## Hub & Lobby Highlights
-- **Interactive Lobby & Sections:** Store Shelf & Bag (separate from Interactive Apps), Front Desk, Room Doors (timer, checklist, notes, save, export), and Sesame's Corner.
-- **Daily Free Quota & Reset:** 3 focus sessions, 3 saves, and 2 exports per day, resetting at `00:00 Asia/Manila` (`Reset due in...`) with no global site lock or ban screen.
-- **Ko-fi Membership:** `$2–$199` (`$100` Ko-fi cap with split payment when applicable; final / no refunds) for continuous access and priority refresh.
-- **Weekend Mode (Sesame) & Chat Replies:** Saturday–Sunday (`Asia/Manila`) developer vacation and auto-filter mode are shown on the web with gray cat Sesame, while replies and assistance remain active in chat.
-- **Capacity & Local Integrity:** 99.99M unique IPs/month stated capacity ceiling and local `SHA-256` integrity seal.
-- 
+<p align="center">
+  <a href="https://handlevault-official.github.io/handlevault/">
+    <img src="https://img.shields.io/badge/OPEN%20LIVE%20VIEW-06b6d4?style=for-the-badge&logoColor=white" alt="Open Live View">
+  </a>
+</p>
+
+<details>
+  <summary><strong>▶ Hub &amp; Lobby Highlights (Click to Expand / Collapse)</strong></summary>
+
+  - **Interactive Lobby &amp; Sections:** Store Shelf &amp; Bag (separate from Interactive Apps), Front Desk, Room Doors (timer, checklist, notes, save, export), and Sesame's Corner.
+  - **Daily Free Quota &amp; Reset:** 3 focus sessions, 3 saves, and 2 exports per day, resetting at `00:00 Asia/Manila` (`Reset due in...`) with no global site lock or ban screen.
+  - **Ko-fi Membership:** `$2–$199` (`$100` Ko-fi cap with split payment when applicable; final / no refunds) for continuous access and priority refresh.
+  - **Weekend Mode (Sesame) &amp; Chat Replies:** Saturday–Sunday (`Asia/Manila`) developer vacation and auto-filter mode are shown on the web with gray cat Sesame, while replies and assistance remain active in chat.
+  - **Capacity &amp; Local Integrity:** 99.99M unique IPs/month stated capacity ceiling and local `SHA-256` integrity seal.
+
+</details>
