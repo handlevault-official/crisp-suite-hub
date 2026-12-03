@@ -3,126 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HandleVault — Blueprint & Concept Hub</title>
+  <title>HandleVault — Simple Blueprint Hub</title>
   <style>
     :root {
       --bg: #f8fafc;
-      --surface: #ffffff;
+      --card: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
       --accent: #2563eb;
-      --accent-soft: #eff6ff;
+      --soft: #eff6ff;
       --line: #e2e8f0;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 18px 14px 48px;
-      line-height: 1.45;
+      padding: 18px 14px 44px;
     }
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-    .header {
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-    .stores {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .pill-link {
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-    }
-    .concept-engine {
-      background: var(--surface);
-      border: 2px solid var(--accent);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .dna-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .concept-title {
-      margin: 0 0 6px;
-      font-size: 1.35rem;
-      color: var(--accent);
-    }
-    .concept-copy {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .dna-mixer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       gap: 8px;
       margin-bottom: 14px;
     }
-    .dna-label {
+    .brand { font-weight: 800; font-size: 1.05rem; }
+    .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-link {
+      text-decoration: none;
       font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .dna-chip {
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--card);
       border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .concept-card {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.25rem; color: var(--accent); }
+    .desc { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; }
+    .quick-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .quick-input {
+      flex: 1;
+      min-width: 190px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font: inherit;
+      font-size: 0.88rem;
       background: var(--bg);
       color: var(--ink);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.8rem;
+    }
+    .quick-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
-    .dna-chip.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
       text-decoration: none;
-      display: inline-block;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
       font-weight: 700;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: var(--card);
       color: var(--ink);
     }
     .btn.primary {
@@ -130,256 +106,186 @@
       color: #ffffff;
       border-color: var(--accent);
     }
-    .section-title {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-    .apps-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
     }
     .app-card {
-      background: var(--surface);
+      background: var(--card);
       border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 12px;
       cursor: pointer;
-      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .app-card:hover {
-      transform: translateY(-1px);
-    }
-    .app-card.selected {
+    .app-card.active {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
     }
-    .app-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .app-name {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-    .app-suite {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .app-desc {
-      margin: 0 0 10px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .app-card h2 { margin: 0 0 4px; font-size: 0.96rem; }
+    .app-card p { margin: 0 0 8px; font-size: 0.82rem; color: var(--muted); }
     .tag {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 2px 8px;
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 7px;
       border-radius: 999px;
       background: var(--bg);
       border: 1px solid var(--line);
+      margin-right: 4px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <div class="brand">HandleVault · Blueprint &amp; Concept Index</div>
-      <div class="stores">
-        <a class="pill-link" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi: 10 ZIP Planners</a>
-        <a class="pill-link" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad: 20 Invite Letters</a>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">HandleVault Hub</div>
+      <div class="top-links">
+        <a class="chip-link" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">10 ZIP Planners (Ko-fi)</a>
+        <a class="chip-link" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">10 Invite Letters (Gumroad)</a>
       </div>
     </header>
 
-    <section class="concept-engine" aria-live="polite">
-      <div class="dna-badge" id="dnaBadge">ACTIVE DNA: EVENTS + INVITES</div>
-      <h1 class="concept-title" id="conceptTitle">Nagbubuo ng Concept...</h1>
-      <p class="concept-copy" id="conceptCopy"></p>
+    <section class="concept-card" aria-live="polite">
+      <span class="badge" id="dnaBadge">DNA: EVENTS + INVITES</span>
+      <h1 id="conceptTitle">Blueprint Concept</h1>
+      <p class="desc" id="conceptDesc"></p>
 
-      <div class="dna-mixer">
-        <span class="dna-label">User DNA Focus:</span>
-        <button type="button" class="dna-chip" data-focus="auto">Auto (Mula sa App)</button>
-        <button type="button" class="dna-chip" data-focus="planners">10 ZIP Planners (Ko-fi)</button>
-        <button type="button" class="dna-chip" data-focus="invites">20 Invites (Gumroad)</button>
-        <button type="button" class="dna-chip" data-focus="render">Custom Render</button>
+      <div class="quick-row">
+        <input id="moodInput" class="quick-input" type="text" placeholder="Opsyonal: lagay ng mood o event (e.g. birthday, daily reset)" />
+        <button id="surpriseBtn" class="quick-btn" type="button">Quick Match</button>
       </div>
 
-      <div class="cta-row">
-        <a class="btn primary" id="launchBlueprintBtn" href="#" target="_blank" rel="noopener noreferrer">Buksan ang App Blueprint</a>
-        <a class="btn" id="primaryAssetBtn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Pumunta sa Ko-fi</a>
-        <a class="btn" id="secondaryAssetBtn" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">Pumunta sa Gumroad</a>
+      <div class="actions">
+        <a id="appLink" class="btn primary" href="#" target="_blank" rel="noopener noreferrer">Buksan ang App</a>
+        <a id="kofiLink" class="btn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi Planners</a>
+        <a id="gumroadLink" class="btn" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Invites</a>
       </div>
     </section>
 
-    <h2 class="section-title">6 App Blueprints (Vercel) — Pumili para mabuo ang Concept</h2>
-    <section class="apps-grid" id="appsGrid"></section>
+    <section id="appsGrid" class="grid"></section>
   </div>
 
   <script>
-    const HUB_INDEX = {
-      kofiUrl: "https://ko-fi.com/handlevaultofficial",
-      gumroadUrl: "https://vaultkeeper117.gumroad.com",
+    const HUB = {
+      kofi: "https://ko-fi.com/handlevaultofficial",
+      gumroad: "https://vaultkeeper117.gumroad.com",
       apps: [
         {
           id: "arawan-petsa-peligro",
           name: "Arawan Petsa Peligro",
-          suite: "Crisp Suite",
           url: "https://arawan-petsa-peligro.vercel.app",
           accent: "#dc2626",
           tags: ["events", "planning"],
-          blueprintRole: "Date & schedule risk blueprint para sa pagplano ng mahalagang araw o event."
+          note: "Gabay sa petsa at iskedyul bago mag-finalize ng plano o invite."
         },
         {
           id: "daily-reset-planner",
           name: "Daily Reset Planner",
-          suite: "Crisp Suite",
           url: "https://planners-daily-reset-planner.vercel.app",
           accent: "#0d9488",
           tags: ["planning", "routine"],
-          blueprintRole: "Daily reset & routine blueprint na tugma sa 10 ZIP planners sa Ko-fi."
+          note: "Pang-araw-araw na reset flow na tugma sa 10 ZIP planners sa Ko-fi."
         },
         {
           id: "kuryente-check",
           name: "Kuryente Check",
-          suite: "Crisp Pixel",
           url: "https://kuryente-check-zeta.vercel.app",
           accent: "#d97706",
           tags: ["planning", "render"],
-          blueprintRole: "Utility & readiness blueprint para sa maayos na event o schedule execution."
+          note: "Mabilis na check blueprint para hindi sumablay ang lakad o render."
         },
         {
           id: "garden-of-eden-notebook",
           name: "Garden of Eden Notebook",
-          suite: "Garden of Eden",
           url: "https://garden-of-eden-notebook.vercel.app",
           accent: "#16a34a",
           tags: ["planning", "routine"],
-          blueprintRole: "Notes & concept drafting blueprint bago i-package sa planner o invite."
+          note: "Lugar para ayusin ang ideya at notes bago i-pair sa planner o invite."
         },
         {
           id: "delusional-invite-studio",
           name: "Delusional Invite Studio",
-          suite: "Crisp Pixel",
           url: "https://delusional-invite-studio.vercel.app",
           accent: "#7c3aed",
           tags: ["invites", "render"],
-          blueprintRole: "Invite concept blueprint na direktang konektado sa 20 invite letters sa Gumroad."
+          note: "Blueprint peg para sa 10 invite letters sa Gumroad at custom render."
         },
         {
           id: "reimagined-couscous",
           name: "Reimagined Couscous",
-          suite: "Crisp Pixel",
           url: "https://reimagined-couscous-gold.vercel.app",
           accent: "#2563eb",
           tags: ["events", "render"],
-          blueprintRole: "Creative remix & custom render blueprint para sa distinct event/theme concepts."
+          note: "Creative twist blueprint para sa kakaibang event o custom render."
         }
       ]
     };
 
-    let selectedApp = HUB_INDEX.apps[0];
-    let userFocus = "auto";
-
-    const appsGrid = document.getElementById("appsGrid");
+    let activeApp = HUB.apps[0];
+    const grid = document.getElementById("appsGrid");
     const dnaBadge = document.getElementById("dnaBadge");
     const conceptTitle = document.getElementById("conceptTitle");
-    const conceptCopy = document.getElementById("conceptCopy");
-    const launchBlueprintBtn = document.getElementById("launchBlueprintBtn");
-    const primaryAssetBtn = document.getElementById("primaryAssetBtn");
-    const secondaryAssetBtn = document.getElementById("secondaryAssetBtn");
+    const conceptDesc = document.getElementById("conceptDesc");
+    const moodInput = document.getElementById("moodInput");
+    const appLink = document.getElementById("appLink");
+    const kofiLink = document.getElementById("kofiLink");
+    const gumroadLink = document.getElementById("gumroadLink");
 
-    function buildConcept(app, focus) {
-      const tagSet = new Set(app.tags);
-      if (focus === "planners") tagSet.add("zip-planners");
-      if (focus === "invites") tagSet.add("invite-letters");
-      if (focus === "render") tagSet.add("custom-render");
+    function updateConcept() {
+      const cue = moodInput.value.trim();
+      const hasInvite = activeApp.tags.includes("invites") || /invite|party|event|bday|birthday/i.test(cue);
+      const hasPlanner = activeApp.tags.includes("planning") || /plan|reset|routine|daily|schedule/i.test(cue);
 
-      const dnaList = Array.from(tagSet).map((t) => t.toUpperCase()).join(" + ");
-      dnaBadge.textContent = `ACTIVE DNA: ${dnaList}`;
+      document.documentElement.style.setProperty("--accent", activeApp.accent);
+      dnaBadge.textContent = `DNA: ${activeApp.tags.map((t) => t.toUpperCase()).join(" + ")}`;
 
-      let title = `${app.name} → Blueprint & Render Concept`;
-      let nextStep = "Gamitin ang app bilang live blueprint, tapos piliin ang planner sa Ko-fi o invite letter sa Gumroad.";
+      conceptTitle.textContent = cue
+        ? `${activeApp.name} — Concept para sa "${cue}"`
+        : `${activeApp.name} — Ready Blueprint Concept`;
 
-      if (focus === "planners" || app.tags.includes("planning")) {
-        title = `${app.name} + 10 ZIP Planners Concept`;
-        nextStep = `Subukan muna ang daloy sa ${app.name}, tapos i-download ang katugmang ZIP planner sa Ko-fi (10 planners) para sa structured planning.`;
-      }
-      if (focus === "invites" || app.tags.includes("invites")) {
-        title = `${app.name} + 10 Invite Letters Concept`;
-        nextStep = `Gamiting gabay ang ${app.name} para sa tema at detalye, tapos kunin ang tugmang invite letter sa Gumroad (20 invites).`;
-      }
-      if (focus === "render") {
-        title = `${app.name} · Custom Render Blueprint`;
-        nextStep = `Gawing sample blueprint ang ${app.name} para i-customize at i-render ang sariling bersyon o pack ng user.`;
-      }
+      const suggestedStore = hasInvite
+        ? "10 invite letters sa Gumroad"
+        : "10 ZIP planners sa Ko-fi";
 
-      conceptTitle.textContent = title;
-      conceptCopy.textContent = `${app.blueprintRole} ${nextStep}`;
+      conceptDesc.textContent =
+        `${activeApp.note} Gamitin ang app bilang blueprint, tapos silipin ang ${suggestedStore}` +
+        (hasInvite && hasPlanner ? " at ang katugmang planner/invite pack" : "") +
+        " para sa sarili mong kopya o custom render.";
 
-      launchBlueprintBtn.href = app.url;
-      launchBlueprintBtn.textContent = `Buksan Blueprint: ${app.name}`;
+      appLink.href = activeApp.url;
+      appLink.textContent = `Buksan: ${activeApp.name}`;
+      kofiLink.href = HUB.kofi;
+      gumroadLink.href = HUB.gumroad;
 
-      if (focus === "invites" || (focus === "auto" && app.tags.includes("invites"))) {
-        primaryAssetBtn.href = HUB_INDEX.gumroadUrl;
-        primaryAssetBtn.textContent = "Buksan 10 Invite Letters (Gumroad)";
-        secondaryAssetBtn.href = HUB_INDEX.kofiUrl;
-        secondaryAssetBtn.textContent = "Buksan 10 ZIP Planners (Ko-fi)";
-      } else {
-        primaryAssetBtn.href = HUB_INDEX.kofiUrl;
-        primaryAssetBtn.textContent = "Buksan 10 ZIP Planners (Ko-fi)";
-        secondaryAssetBtn.href = HUB_INDEX.gumroadUrl;
-        secondaryAssetBtn.textContent = "Buksan 10 Invite Letters (Gumroad)";
-      }
+      document.querySelectorAll(".app-card").forEach((el) => {
+        el.classList.toggle("active", el.dataset.id === activeApp.id);
+      });
     }
 
-    function renderAll() {
-      document.documentElement.style.setProperty("--accent", selectedApp.accent);
-
-      document.querySelectorAll(".dna-chip").forEach((chip) => {
-        chip.classList.toggle("active", chip.dataset.focus === userFocus);
+    HUB.apps.forEach((app) => {
+      const card = document.createElement("article");
+      card.className = "app-card";
+      card.dataset.id = app.id;
+      card.innerHTML = `
+        <h2>${app.name}</h2>
+        <p>${app.note}</p>
+        <div>${app.tags.map((t) => `<span class="tag">#${t}</span>`).join("")}</div>
+      `;
+      card.addEventListener("click", () => {
+        activeApp = app;
+        updateConcept();
       });
-
-      appsGrid.innerHTML = "";
-      HUB_INDEX.apps.forEach((app) => {
-        const card = document.createElement("article");
-        card.className = "app-card" + (app.id === selectedApp.id ? " selected" : "");
-        card.innerHTML = `
-          <div class="app-top">
-            <h3 class="app-name">${app.name}</h3>
-            <span class="app-suite">${app.suite}</span>
-          </div>
-          <p class="app-desc">${app.blueprintRole}</p>
-          <div class="tags">${app.tags.map((t) => `<span class="tag">#${t}</span>`).join("")}</div>
-        `;
-        card.addEventListener("click", () => {
-          selectedApp = app;
-          renderAll();
-        });
-        appsGrid.appendChild(card);
-      });
-
-      buildConcept(selectedApp, userFocus);
-    }
-
-    document.querySelectorAll(".dna-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        userFocus = chip.dataset.focus;
-        renderAll();
-      });
+      grid.appendChild(card);
     });
 
-    renderAll();
+    moodInput.addEventListener("input", updateConcept);
+    document.getElementById("surpriseBtn").addEventListener("click", () => {
+      const nextIndex = (HUB.apps.findIndex((a) => a.id === activeApp.id) + 1) % HUB.apps.length;
+      activeApp = HUB.apps[nextIndex];
+      updateConcept();
+    });
+
+    updateConcept();
   </script>
 </body>
 </html>
