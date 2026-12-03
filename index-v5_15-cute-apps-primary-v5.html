@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clean">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HandleVault Apps Hub (v5.15) · Cute Red & Yellow-Green Power Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Cute Red & Yellow-Green Power Combination (Apple / Strawberry Red + Matcha / Lime Yellow-Green on Warm Cream) */
+  --page:#FFF0F3;
+  --chrome:#FFFDFD;
+  --chrome-ink:#36131B;
+  --line:#FFB8C6;
+  --muted-chrome:#7A3B49;
+  --cute-red:#FF3B5C;
+  --cute-red-soft:#FFE5EA;
+  --cute-yg:#7ED321;
+  --cute-yg-deep:#4A8B14;
+  --cute-yg-soft:#EAF9D4;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="dark"]{
+  /* Dark Mode Cute Red & Yellow-Green Neon Berry */
+  --page:#1C0F13;
+  --chrome:#29161C;
+  --chrome-ink:#FCEEF1;
+  --line:#572B37;
+  --muted-chrome:#D6B4BD;
+  --cute-red:#FF5C77;
+  --cute-red-soft:#3B1B23;
+  --cute-yg:#9BE63B;
+  --cute-yg-deep:#A8F04D;
+  --cute-yg-soft:#26381B;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top right,#FFE8ED 0,var(--page) 48%,#E9F8D2 100%);
+  color:var(--chrome-ink);
+  font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:14px 12px 72px;
+  transition:background .2s ease,color .2s ease;
+}
+:root[data-theme="dark"] body{
+  background:radial-gradient(circle at top right,#2E171D 0,var(--page) 50%,#1B2914 100%);
+}
+main{width:100%;max-width:520px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.theme-toggle{display:inline-flex;align-items:center;gap:4px;background:var(--chrome);border:1.5px solid var(--line);border-radius:99px;padding:4px}
+.theme-toggle button{border:0;background:transparent;color:var(--chrome-ink);font:inherit;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;cursor:pointer}
+.theme-toggle button[aria-pressed="true"]{background:#8AE62E;color:#17290A}
+:root[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#9BE63B;color:#141C10}
+.wallet-pills{display:flex;gap:6px;align-items:center}
+.pill-stat{background:var(--chrome);border:1.5px solid var(--line);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700}
+.topup-btn{background:linear-gradient(135deg,#8AE62E,#68C215);color:#17290A;border:1.5px solid #56A80E;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(126,211,33,.28)}
+.nav{display:flex;gap:4px;background:var(--chrome);border:1.5px solid var(--line);border-radius:99px;padding:5px;margin-bottom:12px}
+.nav button{flex:1;border:0;background:transparent;font:inherit;padding:9px 6px;border-radius:99px;font-size:12px;font-weight:700;color:var(--chrome-ink);cursor:pointer;transition:all .15s ease}
+.nav button[aria-current="page"]{background:linear-gradient(135deg,#8AE62E 0%,#6CC41D 100%);color:#17290A;box-shadow:0 3px 10px rgba(126,211,33,.28)}
+:root[data-theme="dark"] .nav button[aria-current="page"]{background:linear-gradient(135deg,#FF5C77 0%,#9BE63B 100%);color:#141C10}
+.room{display:none;border-radius:28px;padding:22px 20px 28px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 8px 28px rgba(74,139,20,.08)}
+.room.on{display:block}
+.bento-bento{display:grid;gap:10px}
+.bento-span-2{grid-column:1 / -1}
+.design-source-strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.source-chip{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:9px 11px}
+.source-chip strong{display:block;font-size:12px}
+.source-chip span{display:block;font-size:11px;color:var(--mut);margin-top:2px;line-height:1.3}
+
+:root[data-era="v1v2"]{
+  --page:#FFF3F5;
+  --chrome:#FFFFFF;
+  --chrome-ink:#3B1B22;
+  --line:#F5CED6;
+  --muted-chrome:#7D4A54;
+}
+:root[data-era="v1v2"][data-theme="dark"]{
+  --page:#221318;
+  --chrome:#2E1B22;
+  --chrome-ink:#FCEEF1;
+  --line:#52323D;
+  --muted-chrome:#D4B2BC;
+}
+:root[data-era="v1v2"] .lobby{--bg:#FFF6F7;--ink:#3B1B22;--mut:#7D4A54;--card:#FFFFFF;--soft:#E9F8D4;--acc:#FF3B5C}
+:root[data-era="v1v2"] .study{--bg:#F4FCEB;--ink:#233B16;--mut:#557344;--acc:#5CB818;--soft:#FFE6EB;--card:#FFFFFF}
+:root[data-era="v1v2"] .store{--bg:#FFF5F6;--ink:#4A1B24;--mut:#844954;--acc:#FF3B5C;--soft:#E7F7D0;--card:#FFFFFF}
+:root[data-era="v1v2"] .apps-room{--bg:#F6FDE9;--ink:#213615;--mut:#4F6E3D;--acc:#FF3B5C;--soft:#E5F7CC;--card:#FFFFFF}
+:root[data-era="v1v2"][data-theme="dark"] .lobby{--bg:#2B1920;--ink:#FCEEF1;--mut:#D4B2BC;--card:#38212A;--soft:#283B1D;--acc:#FF6B85}
+:root[data-era="v1v2"][data-theme="dark"] .study{--bg:#1B2915;--ink:#ECFAE0;--mut:#B0CC9B;--card:#25381D;--soft:#3D1E26;--acc:#9BE63B}
+:root[data-era="v1v2"][data-theme="dark"] .store{--bg:#2B191F;--ink:#FCEEF1;--mut:#D4B2BC;--card:#382129;--soft:#273A1C;--acc:#FF6B85}
+:root[data-era="v1v2"][data-theme="dark"] .apps-room{--bg:#1A2614;--ink:#ECFAE0;--mut:#B0CC9B;--card:#23331B;--soft:#3B1E26;--acc:#9BE63B}
+.evo-list{display:grid;gap:10px;margin-top:12px}
+.evo-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:13px 14px}
+.evo-card.current{border-color:var(--acc)}
+.evo-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.evo-badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.evo-card.current .evo-badge{background:var(--acc);color:#fff}
+:root[data-theme="dark"] .evo-card.current .evo-badge{color:#141C10}
+.evo-bullets{margin:6px 0 0;padding-left:18px;font-size:12px;color:var(--mut);line-height:1.45}
+.evo-bullets li{margin-bottom:3px}
+.feat-grid{display:grid;grid-template-columns:1fr;gap:5px;max-height:290px;overflow:auto;margin-top:10px;padding-right:4px}
+.feat-chip{font-size:11px;padding:6px 9px;border-radius:10px;background:rgba(126,211,33,.08);border:1px solid var(--line)}
+
+/* Cute Red Backdrop/Accents + Yellow-Green Primary Buttons across ALL Rooms */
+.lobby,.study,.store,.apps-room{--bg:#FFF3F5;--ink:#36131B;--mut:#7A3B49;--acc:#FF3B5C;--soft:#E7F8CE;--card:#FFFFFF}
+:root[data-theme="dark"] .lobby,:root[data-theme="dark"] .study,:root[data-theme="dark"] .store,:root[data-theme="dark"] .apps-room{--bg:#261419;--ink:#FCEEF1;--mut:#D6B4BD;--card:#331B22;--soft:#243819;--acc:#FF5C77}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0}
+h1{font-size:31px;line-height:1.1}
+h2{font-size:26px;line-height:1.12}
+p{margin:0}
+.mut{color:var(--mut);font-size:13px}
+.small{font-size:12px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px}
+.top button{border:0;background:transparent;font:inherit;color:var(--acc);font-weight:700;cursor:pointer;padding:0}
+.scene-frame{border-radius:22px;overflow:hidden;border:1.5px solid var(--line);background:var(--card);margin:12px 0 14px}
+.scene-frame svg{display:block;width:100%;height:184px}
+.scene-caption{padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
+.scene-caption strong{display:block;font-size:14px}
+.btn{border:1.5px solid #56A80E;background:linear-gradient(135deg,#8AE62E,#68C215);color:#17290A!important;font:inherit;font-weight:800;font-size:13px;padding:9px 16px;border-radius:99px;cursor:pointer;box-shadow:0 3px 10px rgba(126,211,33,.24)}
+:root[data-theme="dark"] .btn{background:linear-gradient(135deg,#9BE63B,#76C918);border-color:#8AE62E;color:#141C10!important}
+.store .btn{color:#17290A!important}
+:root[data-theme="dark"] .store .btn{color:#141C10!important}
+.btn.alt{background:#FFE4E9!important;border:1.5px solid #FF3B5C;color:#36131B!important;box-shadow:none}
+:root[data-theme="dark"] .btn.alt{background:#3D1E26!important;border-color:#FF5C77;color:#FCEEF1!important}
+.mini-btn{border:1px solid #68C215;background:#E7F8CE;color:#1F380C;font:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer;transition:transform .12s ease,background .15s ease}
+.mini-btn:hover{background:#8AE62E;color:#17290A}
+:root[data-theme="dark"] .mini-btn{background:#243819;border-color:#76C918;color:#D9F99D}
+:root[data-theme="dark"] .mini-btn:hover{background:#9BE63B;color:#141C10}
+.space-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.space-card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.space-card svg{display:block;width:100%;height:96px}
+.space-body{padding:11px 12px;display:flex;flex-direction:column;gap:6px;flex:1;justify-content:space-between}
+.space-title{font-weight:700;font-size:14px;line-height:1.2}
+.space-price{font-size:11.5px;font-weight:800;color:#D61F42;background:#FFE4E9;border:1px solid #FFB8C6;padding:3px 9px;border-radius:99px;align-self:flex-start}
+.timer-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center;margin:12px 0}
+.ring{width:138px;height:138px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:conic-gradient(var(--acc) var(--p,0%),var(--soft) 0)}
+.ring div{width:112px;height:112px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:"DM Serif Display",Georgia,serif;font-size:34px}
+.seg{display:flex;gap:6px;margin:12px 0 10px;flex-wrap:wrap}
+.seg button{border:1px solid rgba(255,59,92,.35);font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:99px;background:#FFE4E9;color:#36131B;cursor:pointer}
+.seg button[aria-selected="true"]{background:linear-gradient(135deg,#8AE62E,#68C215);border-color:#56A80E;color:#17290A;box-shadow:0 2px 8px rgba(126,211,33,.28)}
+:root[data-theme="dark"] .seg button{background:#3D1E26;border-color:#632E3B;color:#FCEEF1}
+:root[data-theme="dark"] .seg button[aria-selected="true"]{background:#9BE63B;border-color:#8AE62E;color:#141C10}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;font-size:14px;min-height:96px}
+.panel label{display:flex;gap:9px;align-items:center;padding:5px 0}
+.panel input[type=checkbox]{width:17px;height:17px;accent-color:var(--acc)}
+.panel textarea,.panel input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font:inherit;font-size:13px;color:var(--ink);background:transparent;margin-top:6px}
+.panel textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.row .btn{flex:1}
+.app-grid{display:grid;gap:9px;margin-top:12px}
+.app-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.app-item strong{display:block;font-size:14px}
+.app-item span{font-size:11px;color:var(--mut)}
+.app-showcase-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.app-hero-card{background:var(--card);border:2px solid #FFB8C6;border-radius:22px;padding:14px 15px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 18px rgba(255,59,92,.07);transition:transform .16s ease,border-color .16s ease}
+.app-hero-card:hover{transform:translateY(-2px);border-color:#FF3B5C}
+:root[data-theme="dark"] .app-hero-card{border-color:#344829;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+:root[data-theme="dark"] .app-hero-card:hover{border-color:#9BE63B}
+.app-card-top{display:flex;align-items:center;gap:12px}
+.app-icon-pill{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:24px;flex:none;background:linear-gradient(135deg,#FFE4E9 0%,#E6F8CC 100%);border:1.5px solid #FF3B5C}
+:root[data-theme="dark"] .app-icon-pill{background:linear-gradient(135deg,#3D1E26 0%,#263A1B 100%);border-color:#9BE63B}
+.app-cat-pill{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:#EAF9D4;color:#3E7A10;border:1px solid #C5E599}
+:root[data-theme="dark"] .app-cat-pill{background:#273B1C;color:#A8F04D;border-color:#3F5E2D}
+.app-red-badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:#FFE4E9;color:#D61F42;border:1px solid #FFB8C6}
+:root[data-theme="dark"] .app-red-badge{background:#3D1E26;color:#FF7A91;border-color:#632E3B}
+.btn-yg{background:linear-gradient(135deg,#FF3B5C,#E02446);color:#FFFFFF!important;border:0;font:inherit;font-weight:700;font-size:12px;padding:8px 14px;border-radius:99px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 3px 10px rgba(255,59,92,.28)}
+.btn-red{background:linear-gradient(135deg,#8AE62E,#68C215);color:#17290A!important;border:1.5px solid #56A80E;font:inherit;font-weight:700;font-size:12px;padding:7px 14px;border-radius:99px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 3px 10px rgba(126,211,33,.25)}
+
+@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mochi-float{animation:floatSoft 2.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,11,22,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal-backdrop.on{display:flex}
+.modal-card{width:100%;max-width:410px;background:var(--chrome);color:var(--chrome-ink);border:1px solid var(--line);border-radius:22px;padding:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#26332A;color:#fff;font-size:13px;padding:9px 16px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+button.feat-chip{text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:44px;width:100%}
+button.feat-chip em{font-style:normal;opacity:.7;font-size:11px}
+.fx-calm .room{line-height:1.75}.fx-big{font-size:112%}.fx-compact .panel{padding:8px}.fx-contrast{filter:contrast(1.15)}
+.fx-sepia body{filter:sepia(.35)}.fx-gray body{filter:grayscale(.85)}.fx-glow .panel{box-shadow:0 0 18px rgba(244,160,127,.35)}.fx-zen .panel:not(:hover){opacity:.82}
+.fold{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:0 12px 12px;background:var(--card)}.fold>summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px;min-height:44px;list-style:none}.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:" +";float:right}.fold[open]>summary::after{content:" −"}
+</style>
+<!-- Google Tag Manager & Google Analytics 4 (GA4) -->
+<script>
+  var GA_MEASUREMENT_ID = "G-MD145YHSEB";
+  var GTM_CONTAINER_ID = "GTM-NCH45NF3";
+  window.HV_GA_MEASUREMENT_ID = GA_MEASUREMENT_ID;
+  window.HV_GTM_CONTAINER_ID = GTM_CONTAINER_ID;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  window.hvTrack = function(eventName, params){
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+      if (typeof window.gtag === "function" && /^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID)) {
+        window.gtag("event", eventName, params || {});
+      }
+    } catch(e){}
+  };
+
+  if (/^GTM-[A-Z0-9]+$/i.test(GTM_CONTAINER_ID)) {
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer',GTM_CONTAINER_ID);
+  }
+
+  if (/^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID)) {
+    var gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
+    document.head.appendChild(gaScript);
+    gtag("js", new Date());
+    gtag("config", GA_MEASUREMENT_ID, { send_page_view: true });
+  }
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NCH45NF3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<main>
+  <div class="top-bar">
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" id="themeCleanBtn" aria-pressed="true">Clean</button>
+      <button type="button" id="themeDarkBtn" aria-pressed="false">Dark</button>
+    </div>
+    <div class="wallet-pills">
+      <span class="pill-stat" id="starsDisplay">30 Stars</span>
+      <span class="pill-stat" id="gemsDisplay">40 Gems</span>
+      <button type="button" class="topup-btn" id="openTopupBtn">+ Top Up</button>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <button type="button" data-v="apps" aria-current="page">Apps Hub ★</button>
+    <button type="button" data-v="lobby">Lobby</button>
+    <button type="button" data-v="study">Study (2nd)</button>
+    <button type="button" data-v="store">Rent (33)</button>
+    <button type="button" data-v="evo">v1–v5</button>
+  </nav>
+
+  <!-- LOBBY -->
+  <section class="room lobby" id="v-lobby" aria-label="Lobby">
+    <div class="space-card" style="flex-direction:row;align-items:center;gap:8px;padding:10px 12px;margin-bottom:12px">
+      <svg class="mochi-float" width="52" height="52" viewBox="0 0 54 54" style="width:52px;height:52px;flex:none" aria-hidden="true">
+        <circle cx="27" cy="29" r="20" fill="#fff" stroke="#EBD6C9" stroke-width="2"/>
+        <circle cx="20" cy="29" r="2.6" fill="#3B2F2A"/><circle cx="34" cy="29" r="2.6" fill="#3B2F2A"/>
+        <ellipse cx="15" cy="34" rx="4" ry="2.5" fill="#FFB59A"/><ellipse cx="39" cy="34" rx="4" ry="2.5" fill="#FFB59A"/>
+        <path d="M23 35q4 3 8 0" stroke="#3B2F2A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M13 12l8 4-8 4z" fill="#F4A07F"/>
+      </svg>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><strong style="font-size:14px;display:block">Welcome kay Mochi!</strong><span class="evo-badge" id="lobbyDutyReceptionistBadge" style="font-size:10px;padding:2px 8px">PR #1 · Mochi</span></div>
+        <span class="mut small" id="mochiWelcomeIntro">Pick a door. I'll hold your coffee—pili ka sa Study Space, Store, Apps, o Rent the Space.</span>
+      </div>
+      <span id="lobbyDutyReceptionistAvatar" style="display:inline-flex"></span>
+    </div>
+    <div class="panel" id="lobbyReceptionistShowcase" style="margin-bottom:12px;padding:9px 11px;min-height:0;display:flex;align-items:center;gap:10px"></div>
+
+    <h1>HandleVault Apps First!</h1>
+    <p class="mut" style="margin-top:5px">Primary focus ang lahat ng <strong>Apps</strong> natin (Planner, Petsa Peligro, Kuryente Check, Notebook, Invite Studio, Couscous, Pomodoro) sa cute <strong>Red &amp; Yellow-Green</strong> power combi—secondary lounge lang ang Study Room!</p>
+    <div class="space-grid" style="margin-top:8px">
+      <button type="button" class="space-card" id="lobbyDoor3Btn" style="text-align:left;cursor:pointer;padding:0;background:linear-gradient(135deg,#FFE4E9,#EAF9D4);color:#233417;border:2px solid #FF3B5C">
+        <div class="space-body">
+          <div>
+            <div class="small" style="font-weight:700;color:#D61F42">★ Primary Hub</div>
+            <div class="space-title" style="margin-top:2px;font-family:'DM Serif Display',Georgia,serif;font-size:20px;font-weight:400">All Apps Showcase</div>
+            <div class="small" style="margin-top:4px;opacity:.9">Planner, Petsa Peligro, Kuryente, Notebook, Invite Studio &amp; more.</div>
+          </div>
+          <div class="space-price" style="display:inline-block;background:#8AE62E;color:#17290A;padding:4px 10px;border-radius:99px;border:1px solid #56A80E">Open Apps -&gt;</div>
+        </div>
+      </button>
+
+      <button type="button" class="space-card" id="lobbyDoor1Btn" style="text-align:left;cursor:pointer;padding:0;background:#FFF8F9;color:#36131B;border:1.5px solid #FF3B5C">
+        <div class="space-body">
+          <div>
+            <div class="small" style="opacity:.8">Secondary Lounge</div>
+            <div class="space-title" style="margin-top:2px;font-family:'DM Serif Display',Georgia,serif;font-size:20px;font-weight:400">Study Room (2nd)</div>
+            <div class="small" style="margin-top:4px;opacity:.85">Optional timer, tasks, notes, at flashcards habang nag-a-apps.</div>
+          </div>
+          <div class="space-price" style="display:inline-block;background:#8AE62E;color:#17290A;padding:4px 10px;border-radius:99px;border:1px solid #56A80E">Enter Lounge -&gt;</div>
+        </div>
+      </button>
+
+      <button type="button" class="space-card" id="lobbyDoor2Btn" style="text-align:left;cursor:pointer;padding:0;background:#FFE4E9;color:#36131B;border:1.5px solid #FF3B5C">
+        <div class="space-body">
+          <div>
+            <div class="small" style="opacity:.8">Cute Items</div>
+            <div class="space-title" style="margin-top:2px;font-family:'DM Serif Display',Georgia,serif;font-size:20px;font-weight:400">Rent a Thing (33)</div>
+            <div class="small" style="margin-top:4px;opacity:.85">Sounds, pets, gear, at desk treats para sa hub.</div>
+          </div>
+          <div class="space-price" style="display:inline-block;background:#8AE62E;color:#17290A;padding:4px 10px;border-radius:99px;border:1px solid #56A80E">Browse -&gt;</div>
+        </div>
+      </button>
+
+      <button type="button" class="space-card" id="lobbyDoor4Btn" style="text-align:left;cursor:pointer;padding:0;background:#FFF8F9;color:#36131B;border:1.5px solid #FF3B5C">
+        <div class="space-body">
+          <div>
+            <div class="small" style="opacity:.8">Backgrounds</div>
+            <div class="space-title" style="margin-top:2px;font-family:'DM Serif Display',Georgia,serif;font-size:20px;font-weight:400">Rent a Space (33)</div>
+            <div class="small" style="margin-top:4px;opacity:.85">Zen Garden, Flower/Fruit, Gubat, Painting, Past &amp; Future Era.</div>
+          </div>
+          <div class="space-price" style="display:inline-block;background:#8AE62E;color:#17290A;padding:4px 10px;border-radius:99px;border:1px solid #56A80E">Spaces -&gt;</div>
+        </div>
+      </button>
+    </div>
+
+    <details class="fold" id="lookFeelFold"><summary>Look &amp; feel · Mochi scene + 1933 palette</summary>
+<div class="panel" id="sanzoPaletteCard" style="margin-top:10px;padding:10px 12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:13px">1933 Japanese Color Book · Top Combi</strong>
+          <div class="mut small" id="sanzoCombiLabel">Combi #148: Kinari Ivory · Slate Indigo · Moss · Vermilion Shu</div>
+        </div>
+        <div style="display:flex;gap:5px;align-items:center" aria-label="Sanzo Wada Swatches">
+          <span title="Kinari Ivory #FBF8F1" style="width:18px;height:18px;border-radius:50%;background:#FBF8F1;border:1px solid #C8BFA8;display:inline-block"></span>
+          <span title="Ai Slate Indigo #384A5E" style="width:18px;height:18px;border-radius:50%;background:#384A5E;display:inline-block"></span>
+          <span title="Uguisu Moss #4A7058" style="width:18px;height:18px;border-radius:50%;background:#4A7058;display:inline-block"></span>
+          <span title="Shu Vermilion #C85A32" style="width:18px;height:18px;border-radius:50%;background:#C85A32;display:inline-block"></span>
+          <span title="Kitsune Ochre #C89B54" style="width:18px;height:18px;border-radius:50%;background:#C89B54;display:inline-block"></span>
+        </div>
+      </div>
+      <div class="design-source-strip" aria-label="Design Sources Blueprint">
+        <div class="source-chip">
+          <strong>Japanese Bento Grid</strong>
+          <span>Compartmented cards &amp; calm whitespace</span>
+        </div>
+        <div class="source-chip">
+          <strong>Godly &amp; SiteInspire</strong>
+          <span>Editorial serif + clean sans hierarchy</span>
+        </div>
+        <div class="source-chip">
+          <strong>Mobbin &amp; Apple HIG</strong>
+          <span>Clear touch targets &amp; smooth flows</span>
+        </div>
+        <div class="source-chip">
+          <strong>Material Design Tokens</strong>
+          <span>Clean &amp; Dark mode contrast balance</span>
+        </div>
+      </div>
+      <div class="row" style="margin-top:9px">
+        <button type="button" class="mini-btn" data-go="evo" style="flex:1">Buksan ang v1 – v5 Evolution &amp; Combined 33 Summary -&gt;</button>
+      </div>
+    </div>
+
+    <div class="scene-frame">
+      <div id="mochiMediaHost" style="position:relative;width:100%;height:184px;overflow:hidden">
+        <svg id="mochiLobbySvg" viewBox="0 0 420 184" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mochi companion animated scene"></svg>
+      </div>
+      <div class="scene-caption">
+        <div>
+          <strong id="lobbySpaceName">Zen Garden (Free)</strong>
+          <span class="mut small" id="lobbySpaceNote">Free starter space: raked gravel, moss stones, bamboo water spout, at calm focus bench.</span>
+        </div>
+        <button type="button" class="btn" id="goStudyFromLobbyBtn">Enter Space</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:0;margin-bottom:10px">
+      <button type="button" class="mini-btn" data-mochi-gif="mochi-gif2-two-frame-room-save-quota.gif">Mochi GIF 2 (Room Save Quota)</button>
+      <button type="button" class="mini-btn" data-mochi-gif="mochi-gif1-two-frame-app-filter-inspector.gif">Mochi GIF 1 (App Filter Inspector)</button>
+      <label class="mini-btn" style="cursor:pointer">
+        Attach File
+        <input type="file" id="mochiAttachInput" accept="image/gif,video/mp4,video/webm,image/*" hidden>
+      </label>
+      <button type="button" class="mini-btn" id="clearMochiAttachBtn" hidden>Use Default Scene</button>
+    </div>
+
+    </details>
+
+    <div class="panel" id="dailyCheckinPanel" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:14px">Daily Check-In &amp; Bonus Rewards</strong>
+          <div class="mut small" id="checkinStatusText">Streak: 0 day(s) · Mag-check in araw-araw para sa maliit na bonus (+3 Stars, +10 Gems) habang may halaga ang top Apps.</div>
+        </div>
+        <button type="button" class="btn" id="claimDailyCheckinBtn" style="flex:0 0 auto">Daily Check-In (+3 Stars, +10 Gems)</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn alt" id="claimMilestoneBonusBtn">+ Milestone Bonus (+10 Stars, +20 Gems)</button>
+      </div>
+    </div>
+    <div class="panel" id="economyLedgerPanel" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:14px">Economy &amp; Activity Ledger</strong>
+          <div class="mut small" id="ledgerSummaryText">Malinaw na talaan ng kita, gastos, at top-up mo.</div>
+        </div>
+        <button type="button" class="mini-btn" id="resetProgressBtn">Reset Demo Data</button>
+      </div>
+      <div id="ledgerEntriesList" style="margin-top:8px;display:grid;gap:5px;max-height:132px;overflow:auto"></div>
+    </div>
+
+    <div class="row">
+      <button type="button" class="btn" id="goRentFromLobbyBtn">Rent the Space</button>
+      <button type="button" class="btn alt" id="cycleMochiSceneBtn">Next Mochi Scene</button>
+      <button type="button" class="mini-btn" id="openAwardsBtn">Awards</button>
+      <button type="button" class="mini-btn" id="openInviteBtn">Invite Friend</button>
+    </div>
+  </section>
+
+  <!-- ACTIVE PURPOSE STUDY SPACE -->
+  <section class="room study" id="v-study" aria-label="Study Space">
+    <div class="panel" id="studyDutyReceptionistBar" style="margin-bottom:10px"></div>
+    <div class="top">
+      <button type="button" data-go="apps">&lt;- Primary Apps Hub</button>
+      <span class="mut" id="studyPurposeTag">Secondary Lounge · Optional Study Space</span>
+      <button type="button" data-go="store">Switch / Rent Space -&gt;</button>
+    </div>
+    <h2 id="studySpaceTitle">Zen Garden (Free)</h2>
+    <p class="mut" id="studySpaceDesc" style="margin-top:4px">Free starter space: raked gravel, moss stones, bamboo water spout, at calm focus bench.</p>
+    <p class="mut small" id="equippedGearBar" style="margin-top:6px">Equipped: None yet (buy little things in Store)</p>
+
+    <div class="scene-frame">
+      <div id="spaceMediaHost" style="position:relative;width:100%;height:184px;overflow:hidden">
+        <svg id="activeSpaceSvg" viewBox="0 0 420 184" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Active study space illustration"></svg>
+      </div>
+      <div class="scene-caption">
+        <div>
+          <strong id="spaceSceneHeading">Pre-Decorated Environment</strong>
+          <span class="mut small" id="spaceSceneSub">Ready for deep work</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          <label class="mini-btn" style="cursor:pointer">
+            Attach Space GIF
+            <input type="file" id="spaceAttachInput" accept="image/gif,video/mp4,video/webm,image/*" hidden>
+          </label>
+          <button type="button" class="mini-btn" id="waterSpaceBtn">+ Growth</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="ambientSoundPanel" style="margin-top:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:14px">Ambient Sound</strong>
+          <div class="mut small" id="ambientSoundStatus">Off · Piliin ang tunog na bagay sa space mo.</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="mini-btn" id="sndBirdsBtn">Birds Sanctuary</button>
+          <button type="button" class="mini-btn" id="sndRainLofiBtn">Rain &amp; Lofi</button>
+          <button type="button" class="mini-btn" id="sndDripBtn">Faucet Drip (Optional)</button>
+          <button type="button" class="mini-btn" id="sndOffBtn">Mute</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-card">
+      <div class="ring" id="ring"><div id="clock">25:00</div></div>
+      <div class="row" style="justify-content:center">
+        <button type="button" class="btn" id="start" style="flex:0 0 auto">Start Focus</button>
+        <button type="button" class="btn alt" id="resetTimerBtn" style="flex:0 0 auto">Reset</button>
+      </div>
+    </div>
+
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-t="tasks">Tasks</button>
+      <button type="button" role="tab" aria-selected="false" data-t="notes">Notes</button>
+      <button type="button" role="tab" aria-selected="false" data-t="cards">Flashcards</button>
+    </div>
+
+    <div class="panel" id="p-tasks">
+      <div id="taskList"></div>
+      <div class="row">
+        <input type="text" id="newTaskInput" placeholder="Add a study task...">
+        <button type="button" class="btn" id="addTaskBtn" style="flex:0 0 auto">Add</button>
+      </div>
+    </div>
+
+    <div class="panel" id="p-notes" hidden>
+      <textarea id="notesArea" aria-label="Study notes" placeholder="Write session notes here..."></textarea>
+    </div>
+
+    <div class="panel" id="p-scan-review" style="margin-top:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:14px">Scan Your Review · 10 Pages / Scan</strong>
+          <div class="mut small" id="scanQuotaLabel">Quota: 10 pages kada scan · Puwedeng mag-attach ng file/photo o mag-log ng scanned review pages.</div>
+        </div>
+        <label class="mini-btn" style="cursor:pointer">
+          Scan / Attach Page
+          <input type="file" id="scanReviewFileInput" accept="image/*,application/pdf" multiple hidden>
+        </label>
+      </div>
+      <div class="row">
+        <input type="text" id="scanTopicInput" placeholder="Topic / Subject (e.g. Board Exam Reviewer)">
+        <button type="button" class="btn" id="logScanBatchBtn" style="flex:0 0 auto">Log 1 Scan (Up to 10 Pages)</button>
+      </div>
+      <div class="mut small" id="scanHistorySummary" style="margin-top:8px">Wala pang na-scan na review batch ngayon.</div>
+    </div>
+
+    <div class="panel" id="p-cards" hidden>
+      <div id="fcFront" style="font-weight:700">00:00 Asia/Manila</div>
+      <div class="mut small" id="fcBack" style="margin-top:4px">Daily reset time ng session quota.</div>
+      <div class="row">
+        <button type="button" class="mini-btn" id="prevCardBtn">Prev</button>
+        <button type="button" class="mini-btn" id="nextCardBtn">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORE & RENT PURPOSE SPACES -->
+  <section class="room store" id="v-store" aria-label="Store & Rent Purpose Spaces">
+    <div class="top">
+      <button type="button" data-go="apps">&lt;- Primary Apps Hub</button>
+      <span class="mut">Store &amp; Spaces</span>
+      <button type="button" data-go="study">Open Space -&gt;</button>
+    </div>
+    <h2 id="rentThingHeading">Rent a Thing (33)</h2>
+    <p class="mut" style="margin-top:4px">33 rentable things para sa study space mo—kasama na at kumpleto sa Lucky 33 standard.</p>
+    <div class="space-grid" id="storeItemsGrid"></div>
+
+    <h2 style="margin-top:22px" id="spacesHeading">Rent a Space (33)</h2>
+    <p class="mut" style="margin-top:4px">May Free Zen Garden, Flower &amp; Fruit Garden, Gubat, Inside Painting, Past Era, at Future Era (House, Lot &amp; Cars).</p>
+
+    <div class="space-grid" id="spacesGrid"></div>
+  </section>
+
+  <!-- CLEAN APPS -->
+  <section class="room apps-room on" id="v-apps" aria-label="Apps">
+    <div class="panel" id="appsDutyReceptionistBar" style="margin-bottom:10px"></div>
+    <div class="top">
+      <span class="app-red-badge">★ PRIMARY HUB · RED &amp; YELLOW-GREEN EDITION</span>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button type="button" data-go="lobby">Lobby</button>
+        <button type="button" data-go="study">Study Room (Secondary) -&gt;</button>
+      </div>
+    </div>
+    <div style="background:linear-gradient(135deg,#FF3B5C 0%,#FF5A76 58%,#7ED321 100%);border:2px solid #8AE62E;border-radius:22px;padding:15px 16px;margin-bottom:12px;color:#FFFFFF;box-shadow:0 8px 22px rgba(255,59,92,.24)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div style="flex:1;min-width:220px">
+          <div style="font-size:11px;font-weight:800;color:#E7FF9E;letter-spacing:.04em">★ HANDLEVAULT APPS HUB · RED × YELLOW-GREEN INVERTED</div>
+          <h2 id="appsHeading" style="margin-top:2px;color:#FFFFFF">Our Signature Apps (7)</h2>
+          <p style="margin-top:4px;font-size:12.5px;color:#FFF5F7;line-height:1.4">Primary spotlight sa lahat ng sarili nating apps—Planner, Petsa Peligro, Kuryente Check, Notebook, Invite Studio, Couscous, at Pomodoro. Secondary lounge lang ang Study Room sa kabila!</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+          <a class="btn-red" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi Storefront ↗</a>
+          <button type="button" class="btn-red" data-go="study">Secondary: Study Room</button>
+        </div>
+      </div>
+      <div class="seg" style="margin:10px 0 0" id="appCatFilterRow">
+        <button type="button" data-app-cat="all" aria-selected="true">All Apps (7)</button>
+        <button type="button" data-app-cat="planner">Planners &amp; Budget</button>
+        <button type="button" data-app-cat="creative">Notebook &amp; Invites</button>
+        <button type="button" data-app-cat="focus">Focus &amp; Break</button>
+      </div>
+    </div>
+    <div class="app-showcase-grid" id="cleanAppGrid"></div>
+
+    <details class="fold" id="labsFold"><summary>Labs · 33 Features · 33 Specials · 33 Advances · 33 Receptionists</summary>
+    <div class="panel" id="fx33OutBox" style="margin-top:14px;position:sticky;top:8px;z-index:5"><strong style="font-size:13px">Feature output</strong><pre id="fx33Out" aria-live="polite" style="white-space:pre-wrap;margin:6px 0 0;font:inherit;font-size:13px">Tap any feature below to run it.</pre></div>
+    <div class="panel" id="hubFeatures33Panel" style="margin-top:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:14px">33 Features ng Hub &amp; Suite</strong>
+          <div class="mut small">Sakto at malinaw na 33 features—kasama ang spaces, 33 rent-a-thing items, sounds, timer, scanner, at rewards.</div>
+        </div>
+        <span class="evo-badge">33 / 33 Features</span>
+      </div>
+      <div class="feat-grid" id="hubFeatures33List"></div>
+    </div>
+
+    <div class="panel" id="specialFeatures33Panel" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:14px">33 Special Features (v5)</strong>
+          <div class="mut small">Kumpletong 33 special features ng Mochi x Crisp Suite v5 hub.</div>
+        </div>
+        <span class="evo-badge">33 / 33 Special</span>
+      </div>
+      <div class="feat-grid" id="specialFeatures33List"></div>
+    </div>
+
+    <div class="panel" id="futuristicFeatures33Panel" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:14px">33 Advance / Futuristic Features (v5+)</strong>
+          <div class="mut small">Next-gen concepts &amp; futuristic hub capabilities para sa Mochi x Crisp Suite.</div>
+        </div>
+        <span class="evo-badge">33 / 33 Futuristic</span>
+      </div>
+      <div class="feat-grid" id="futuristicFeatures33List"></div>
+    </div>
+
+    <div class="panel" id="petReceptionists33Panel" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:14px">33 Pet Receptionists (Hindi lang si Mochi at Sesame)</strong>
+          <div class="mut small" id="activeReceptionistNote">Naka-duty ngayon sa lobby at spaces: PR #1 · Mochi (kasama sina Sesame at 31 pang pet receptionists).</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <span class="evo-badge" id="activeReceptionistBadge">PR #1 · Mochi</span>
+          <button type="button" class="mini-btn" id="cycleReceptionistBtn">Next Receptionist</button>
+        </div>
+      </div>
+      <div class="feat-grid" id="petReceptionists33List"></div>
+    </div>
+
+  </details>
+  </section>
+
+  <!-- BOARD PASSERS AWARD -->
+  <section class="room lobby" id="v-awards" aria-label="Board Passers Award">
+    <div class="top">
+      <button type="button" data-go="apps">&lt;- Primary Apps Hub</button>
+      <span class="mut">Board Passers Award</span>
+      <button type="button" data-go="study">Study Space -&gt;</button>
+    </div>
+    <h2>Board Passers Award</h2>
+    <p class="mut" style="margin-top:4px">Awtomatikong nag-a-update ang badge, medal, at bonus rewards mo kapag nakapasa sa board o naabot ang target milestones.</p>
+
+    <div class="space-card" style="margin-top:12px">
+      <div class="space-body">
+        <div>
+          <div class="mut small" id="awardTierTag">Tier: Board Review &amp; Preparation</div>
+          <div class="space-title" id="awardTitleText" style="margin-top:2px;font-size:18px">Board Passers Honor Roll</div>
+          <p class="mut small" id="awardDescText" style="margin-top:4px">I-toggle ang board exam pass status o ilagay ang exam/board details sa ibaba.</p>
+        </div>
+        <div class="space-price" id="awardRewardBadge">Status: In Review · Verify via prc.gov.ph</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <label style="font-weight:700">
+        <input type="checkbox" id="boardPassedCheckbox">
+        <span>Nakapasa na sa Board Exam (Auto-update Award + Bonus Gems &amp; Stars)</span>
+      </label>
+      <div class="row">
+        <input type="text" id="boardExamNameInput" placeholder="Board Exam / Profession (e.g. Board Exam Passer)">
+        <input type="text" id="boardResultDateInput" placeholder="Result Date / Source Note (e.g. PRC Official Result)">
+      </div>
+      <div class="row" style="align-items:center">
+        <a class="mini-btn" style="text-decoration:none" href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer">Official Source: PRC (prc.gov.ph)</a>
+        <a class="mini-btn" style="text-decoration:none" href="https://www.prc.gov.ph/examination-results" target="_blank" rel="noopener noreferrer">PRC Exam Results</a>
+      </div>
+    </div>
+
+    <div class="panel" id="virtualCertPanel" style="margin-top:12px">
+      <div class="small" style="font-weight:700">Virtual Certificate Preview</div>
+      <div id="certCardBox" style="margin-top:8px;padding:14px;border:1.5px dashed var(--line);border-radius:16px;background:rgba(255,255,255,.55)">
+        <div class="mut small" id="certHeaderLabel">MOCHI &amp; CRISP SUITE · COMMENDATION</div>
+        <div style="font-family:'DM Serif Display',Georgia,serif;font-size:21px;margin-top:4px" id="certMainTitle">Board Review Milestone Pass</div>
+        <p class="mut small" style="margin-top:4px" id="certBodyText">I-check ang "Nakapasa na sa Board Exam" sa itaas upang awtomatikong mapuno ang virtual certificate.</p>
+        <div class="small" style="margin-top:8px;font-weight:700" id="certFooterMeta">Verification Note: Para sa opisyal na lisensya/sertipiko, i-check ang prc.gov.ph.</div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn" id="printCertBtn">Print / Save PDF</button>
+        <button type="button" class="btn alt" id="downloadCertBtn">Download Certificate (.html)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVITE A FRIEND -->
+  <section class="room lobby" id="v-invite" aria-label="Invite a Friend">
+    <div class="top">
+      <button type="button" data-go="apps">&lt;- Primary Apps Hub</button>
+      <span class="mut">Invite a Friend</span>
+      <button type="button" data-go="store">Store -&gt;</button>
+    </div>
+    <h2>Invite a Friend · Earn Stars &amp; Gems</h2>
+    <p class="mut" style="margin-top:4px">I-share ang referral code mo sa kaibigan para mag-earn ng bonus Stars at Gems.</p>
+
+    <div class="space-card" style="margin-top:12px">
+      <div class="space-body">
+        <div>
+          <div class="mut small">Your Invite Reward</div>
+          <div class="space-title" style="margin-top:2px;font-size:18px">+10 Stars &amp; +25 Gems per Friend</div>
+          <p class="mut small" style="margin-top:4px">Mag-log ng invite kapag may na-refer ka o i-copy ang invite code mo.</p>
+        </div>
+        <div class="space-price" id="inviteCountSummary">Invites Logged: 0 · Earned: 0 Stars &amp; 0 Gems</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:12px">
+      <div class="small" style="font-weight:700">Your Referral Code</div>
+      <input type="text" id="inviteCodeDisplay" readonly value="MOCHI-STUDY-2026">
+      <div class="row">
+        <button type="button" class="btn alt" id="copyInviteCodeBtn">Copy Invite Code</button>
+        <button type="button" class="btn" id="claimInviteRewardBtn">+ Claim Friend Invite (+10 Stars, +25 Gems)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- V1 - V4 EVOLUTION & COMBINED 33 HUB -->
+  <section class="room lobby" id="v-evo" aria-label="v1 to v4 Evolution">
+    <div class="top">
+      <button type="button" data-go="apps">&lt;- Primary Apps Hub</button>
+      <span class="mut">v1 – v5 Evolution</span>
+      <button type="button" data-go="apps">Apps (7) -&gt;</button>
+    </div>
+    <h2>v1 hanggang v5 Evolution</h2>
+    <p class="mut" style="margin-top:4px">33 Rent a Space, 33 Rent a Thing, at 33 Interactive Apps (may tig-33+ features bawat app, kasama na at sobra sa 33).</p>
+
+    <div class="panel" style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <strong style="font-size:13px">Live Palette Era Previewer</strong>
+          <div class="mut small" id="eraPreviewStatus">Active: v3/v5 Sanzo Wada 1933 (Combi #148)</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="mini-btn" id="eraSanzoBtn" aria-pressed="true">v3/v5 Sanzo Wada</button>
+          <button type="button" class="mini-btn" id="eraWarmBtn" aria-pressed="false">v1/v2 Warm Cozy</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="evo-list">
+      <div class="evo-card">
+        <div class="evo-head">
+          <strong style="font-size:15px">v1 · Foundation &amp; Mochi Lobby</strong>
+          <span class="evo-badge">Base Build</span>
+        </div>
+        <ul class="evo-bullets">
+          <li>Unang layout ng <strong>Mochi Companion</strong>, 4-door navigation (Lobby, Study Space, Rent Spaces, Apps), Stars &amp; Gems wallet, Pomodoro timer, Tasks, Notes, Flashcards, at Web Audio ambient sounds.</li>
+        </ul>
+      </div>
+
+      <div class="evo-card">
+        <div class="evo-head">
+          <strong style="font-size:15px">v2 · Clean/Dark Mode &amp; Interactive Suite</strong>
+          <span class="evo-badge">Suite &amp; Mode</span>
+        </div>
+        <ul class="evo-bullets">
+          <li>Nagdagdag ng <strong>Clean &amp; Dark Theme Toggle</strong>, Daily Check-In streak, Milestone rewards, GCash Top-Up / Ko-fi modal, 10-page Review Scanner, Board Passers Award, at Friend Invite.</li>
+        </ul>
+      </div>
+
+      <div class="evo-card">
+        <div class="evo-head">
+          <strong style="font-size:15px">v3 · 1933 Sanzo Wada Color Book</strong>
+          <span class="evo-badge">Sanzo Wada</span>
+        </div>
+        <ul class="evo-bullets">
+          <li>Curated <strong>Sanzo Wada (1933)</strong> Light &amp; Night palettes (Kinari Ivory, Ai Slate Indigo, Uguisu Moss, Shu Vermilion, Kitsune Ochre) at 4-source Design Blueprint strip.</li>
+        </ul>
+      </div>
+
+      <div class="evo-card current">
+        <div class="evo-head">
+          <strong style="font-size:15px">v4 · Lucky 33 Combined Architecture</strong>
+          <span class="evo-badge">Current · v5</span>
+        </div>
+        <ul class="evo-bullets">
+          <li><strong>33 Rent a Space</strong> + <strong>33 Rent a Thing</strong> (kasama ang mga ambient sounds, gear, pets, at rides) + <strong>7 Real Apps</strong> + <strong>33 Hub Features</strong>.</li>
+          <li>Puwedeng i-click ang <strong>33+ Features</strong> button sa bawat app para makita agad ang kumpletong listahan ng features.</li>
+          <li>May <strong>Live Palette Era Previewer</strong> para i-compare ang v1/v2 Warm Cozy at v3/v5 Sanzo Wada 1933.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="featuresModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <strong id="featuresModalTitle" style="font-size:15px">App Features (33+)</strong>
+      <button type="button" class="mini-btn" id="closeFeaturesModalBtn">Close</button>
+    </div>
+    <p class="mut small" id="featuresModalSub" style="margin-top:4px"></p>
+    <div class="feat-grid" id="featuresModalList"></div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="topupModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:16px">GCash Top Up · Gems &amp; Stars</strong>
+      <button type="button" class="mini-btn" id="closeTopupBtn">Close</button>
+    </div>
+    <p class="mut small" style="margin-top:6px">GCash top-up ang gamit sa loob ng app para sa Gems/Stars/App Pass, habang sa Ko-fi direkta ang bayad para sa buong website.</p>
+    <div style="margin-top:10px;background:rgba(0,0,0,.04);border:1px solid var(--line);border-radius:14px;padding:10px 12px">
+      <div class="small" style="font-weight:700">GCash Receiving Details</div>
+      <div class="mut small" style="margin-top:2px">GCash: 09XX-XXX-XXXX (Sesame &amp; Mochi Hub)</div>
+      <label class="small" style="display:block;margin-top:8px;font-weight:700">GCash Ref / Sender Number (Optional)</label>
+      <input type="text" id="gcashRefInput" placeholder="e.g. 09171234567 or GCash Ref #" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;background:transparent;color:inherit;margin-top:4px">
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="addGems100Btn">GCash ₱49 -> +100 Gems</button>
+      <button type="button" class="btn alt" id="addGems250Btn">GCash ₱99 -> +250 Gems &amp; +25 Stars</button>
+    </div>
+    <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px">
+      <div class="small" style="font-weight:700">GCash App Pass vs. Ko-fi Full Website</div>
+      <div class="mut small" style="margin-top:2px" id="appPassStatus">Status: Standard Access</div>
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="mini-btn" id="rentAppPassBtn" style="flex:1">GCash ₱149 -> App Pass (30d + 300 Gems)</button>
+        <a class="mini-btn" id="openKofiFullSiteBtn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" style="text-decoration:none;flex:1;text-align:center">Ko-fi -> Buong Website</a>
+      </div>
+    </div>
+    <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px" id="kofiTopupBox">
+      <div class="small" style="font-weight:700">Ko-fi Top-Up / App Pass · ko-fi.com/handlevaultofficial</div>
+      <div class="mut small" style="margin-top:2px">1) Tap Open Ko-fi and support with your name/email as message. 2) Paste that Ko-fi name, email or transaction ref below. 3) Log it as PENDING; it is credited to your local ledger once verified. Offline demo: Confirm credits locally. For GCash, put your GCash ref in the GCash box above.</div>
+      <select id="kofiPkg" style="width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:12px;background:transparent;color:inherit"><option value="gems100">100 Gems</option><option value="gems250">250 Gems + 25 Stars</option><option value="pass30">30-Day App Pass (+300 Gems, +30 Stars)</option></select>
+      <input type="text" id="kofiRefInput" placeholder="Ko-fi name / email / transaction ref" style="width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:12px;background:transparent;color:inherit">
+      <div class="row" style="margin-top:8px"><a class="mini-btn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer" style="text-decoration:none;flex:1;text-align:center">Open Ko-fi</a><button type="button" class="mini-btn" id="kofiPendingBtn" style="flex:1">Log pending claim</button><button type="button" class="mini-btn" id="kofiConfirmBtn" style="flex:1">Confirm (demo)</button></div>
+      <div class="mut small" id="kofiPendingList" style="margin-top:6px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s);};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var KEY="hvPurposeSpacesV5";
+
+var SPACES=[
+  {
+    id:"zen-garden",
+    name:"Zen Garden (Free)",
+    tag:"Free Starter Space · Calm Outdoor Sanctuary",
+    price:0,
+    desc:"Libre at naka-unlock agad: raked gravel, moss stones, bamboo water spout, at calm focus bench.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="106" fill="#DCEEE4"/><circle cx="330" cy="36" r="22" fill="#FFF3C4" opacity=".85"/><path d="M0 106 Q110 86 220 106 T420 106 L420 184 L0 184 Z" fill="#A3C9A8"/><ellipse cx="210" cy="145" rx="165" ry="28" fill="#EFE7D6"/><path d="M65 145 Q210 132 355 145 M85 156 Q210 145 335 156" stroke="#C8BFA8" stroke-width="2" fill="none"/><ellipse cx="120" cy="128" rx="22" ry="12" fill="#689F7A"/><ellipse cx="305" cy="132" rx="26" ry="13" fill="#5B8E6C"/><rect x="176" y="114" width="68" height="10" rx="4" fill="#8D6748"/><rect x="184" y="124" width="6" height="12" fill="#6E4E34"/><rect x="230" y="124" width="6" height="12" fill="#6E4E34"/>';}
+  },
+  {
+    id:"library",
+    name:"Quiet Library",
+    tag:"Reading & Research Alcove",
+    price:45,
+    desc:"Warm wooden bookshelves, reading table, brass lamp, at peaceful archive light.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="#F2E5D5"/><rect x="24" y="20" width="110" height="104" rx="6" fill="#7D5236"/><rect x="286" y="20" width="110" height="104" rx="6" fill="#7D5236"/><g fill="#E07A5F"><rect x="34" y="30" width="14" height="32" rx="2"/><rect x="52" y="28" width="12" height="34" rx="2"/><rect x="68" y="32" width="16" height="30" rx="2"/></g><g fill="#5C8D89"><rect x="296" y="30" width="14" height="32" rx="2"/><rect x="314" y="28" width="14" height="34" rx="2"/><rect x="332" y="31" width="16" height="31" rx="2"/></g><rect x="0" y="128" width="420" height="56" fill="#CFA67E"/><rect x="135" y="106" width="150" height="12" rx="4" fill="#8D5B3C"/><rect x="148" y="118" width="8" height="24" fill="#6B4229"/><rect x="264" y="118" width="8" height="24" fill="#6B4229"/><circle cx="210" cy="96" r="10" fill="#FFE082" opacity=".75"/>';}
+  },
+  {
+    id:"sakura-park",
+    name:"Japanese Cherry Blossom Park",
+    tag:"Sakura Breeze & Bridge",
+    price:55,
+    desc:"Soft pink sakura canopies, drifting petals, wooden stream bridge, at serene park path.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#FCEEF2"/><rect x="0" y="114" width="420" height="70" fill="#DDF0E4"/><path d="M0 132 Q210 116 420 138 L420 158 Q210 138 0 154 Z" fill="#9AC7DF"/><path d="M140 134 Q210 108 280 134" stroke="#9C5A3C" stroke-width="8" fill="none"/><circle cx="72" cy="54" r="34" fill="#F8BBD0"/><circle cx="104" cy="44" r="28" fill="#F48FB1"/><circle cx="342" cy="50" r="36" fill="#F8BBD0"/><circle cx="310" cy="42" r="26" fill="#FCE4EC"/><circle cx="195" cy="36" r="3" fill="#F48FB1"/><circle cx="245" cy="58" r="2.5" fill="#F48FB1"/><circle cx="165" cy="74" r="2.5" fill="#F48FB1"/>';}
+  },
+  {
+    id:"dog-park",
+    name:"Sunny Dog Park",
+    tag:"Playful Meadow & Wagging Pals",
+    price:50,
+    desc:"Open green lawn, agility arch, sunny fence, at friendly pups near your study bench.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="112" fill="#E3F2FD"/><circle cx="352" cy="34" r="20" fill="#FFD54F"/><rect x="0" y="112" width="420" height="72" fill="#A5D6A7"/><path d="M20 112V92h380v20" stroke="#BCAAA4" stroke-width="5" fill="none"/><g transform="translate(128,124)"><ellipse cx="0" cy="12" rx="16" ry="9" fill="#D7A86E"/><circle cx="15" cy="5" r="8" fill="#D7A86E"/><path d="M-16 10q-8-8-4-14" stroke="#B6864E" stroke-width="3" fill="none"/></g><g transform="translate(274,130)"><ellipse cx="0" cy="10" rx="13" ry="8" fill="#FFF8E1" stroke="#8D6E63" stroke-width="1.5"/><circle cx="12" cy="4" r="7" fill="#FFF8E1" stroke="#8D6E63" stroke-width="1.5"/></g>';}
+  },
+  {
+    id:"cat-park",
+    name:"Whisker Cat Park",
+    tag:"Sunlit Garden & Purring Cats",
+    price:50,
+    desc:"Cozy garden steps, cat perch post, leafy bushes, at sleepy & curious cats.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#FFF4E6"/><rect x="0" y="114" width="420" height="70" fill="#CBE6C8"/><rect x="304" y="72" width="12" height="56" fill="#A1887F"/><rect x="292" y="66" width="36" height="9" rx="4" fill="#D7CCC8"/><g transform="translate(115,126)"><ellipse cx="0" cy="10" rx="14" ry="9" fill="#F4A261"/><circle cx="12" cy="3" r="8" fill="#F4A261"/><polygon points="7,-3 9,-10 13,-4" fill="#F4A261"/><polygon points="13,-3 16,-10 18,-2" fill="#F4A261"/></g><g transform="translate(232,132)"><ellipse cx="0" cy="9" rx="12" ry="8" fill="#4A4453"/><circle cx="10" cy="3" r="7" fill="#4A4453"/></g>';}
+  },
+  {
+    id:"classroom",
+    name:"Chalkboard Classroom",
+    tag:"Focused Study Hall",
+    price:40,
+    desc:"Classic green chalkboard, sunlit windows, clean study desk, at structured focus vibe.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="126" fill="#F7F2E7"/><rect x="115" y="22" width="190" height="78" rx="6" fill="#2E5A44" stroke="#8D6748" stroke-width="6"/><line x1="142" y1="46" x2="245" y2="46" stroke="#E8F5E9" stroke-width="2" stroke-dasharray="6 4"/><line x1="142" y1="64" x2="215" y2="64" stroke="#E8F5E9" stroke-width="2" stroke-dasharray="4 4"/><rect x="0" y="126" width="420" height="58" fill="#DFC39B"/><rect x="130" y="114" width="160" height="10" rx="3" fill="#B07D56"/>';}
+  },
+  {
+    id:"mars-outpost",
+    name:"Mars Dune Outpost",
+    tag:"Outer Space · Red Horizon & Dome Focus",
+    price:65,
+    desc:"Rust-red dunes, distant phobos glow, at calm crimson twilight study vista (walang gripo sound sa outer space).",
+    draw:function(){return '<rect x="0" y="0" width="420" height="112" fill="#3B1A16"/><circle cx="320" cy="46" r="24" fill="#FF8A65" opacity=".85"/><circle cx="110" cy="34" r="2.2" fill="#FFE0B2"/><circle cx="215" cy="24" r="1.8" fill="#FFE0B2"/><circle cx="380" cy="72" r="2" fill="#FFE0B2"/><path d="M0 112 Q125 90 250 112 T420 112 L420 184 L0 184 Z" fill="#B84A32"/><path d="M0 134 Q180 118 420 142 L420 184 L0 184 Z" fill="#8C3320"/>';}
+  },
+  {
+    id:"venus-cloud-terrace",
+    name:"Venus Golden Cloud Terrace",
+    tag:"Outer Space · Amber Sky & Floating Mist",
+    price:65,
+    desc:"Warm golden-apricot cloud layers, soft sun halo, at dreamy high-altitude focus deck.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#FFE3B3"/><circle cx="210" cy="54" r="32" fill="#FFF8DC" opacity=".8"/><path d="M0 114 Q105 94 210 114 T420 114 L420 184 L0 184 Z" fill="#F4A261"/><path d="M0 138 Q150 122 420 144 L420 184 L0 184 Z" fill="#E76F51" opacity=".75"/>';}
+  },
+  {
+    id:"moon-crater-lounge",
+    name:"Lunar Crater Sanctuary",
+    tag:"Outer Space · Silver Moonlit Quiet",
+    price:60,
+    desc:"Soft silver craters, Earthrise on the horizon, at zero-distraction night study view.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#141B2D"/><circle cx="112" cy="44" r="16" fill="#64B5F6" opacity=".9"/><circle cx="107" cy="40" r="6" fill="#81C784" opacity=".8"/><circle cx="265" cy="28" r="2" fill="#E3F2FD"/><circle cx="345" cy="54" r="2.2" fill="#E3F2FD"/><circle cx="195" cy="52" r="1.6" fill="#E3F2FD"/><path d="M0 114 Q140 96 280 114 T420 114 L420 184 L0 184 Z" fill="#6E768B"/><ellipse cx="145" cy="144" rx="34" ry="9" fill="#545C70"/><ellipse cx="295" cy="136" rx="24" ry="7" fill="#545C70"/>';}
+  },
+  {
+    id:"starlight-observatory",
+    name:"Starlight Constellation Deck",
+    tag:"Outer Space · Midnight Sky & Shooting Stars",
+    price:70,
+    desc:"Crisp indigo night sky, glowing constellations, at peaceful late-night review vibe.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="#181C3A"/><polyline points="60,42 118,28 168,58 225,36" stroke="#90CAF9" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/><circle cx="60" cy="42" r="3" fill="#FFF59D"/><circle cx="118" cy="28" r="3.5" fill="#FFF59D"/><circle cx="168" cy="58" r="2.8" fill="#FFF59D"/><circle cx="225" cy="36" r="3.2" fill="#FFF59D"/><line x1="290" y1="26" x2="346" y2="74" stroke="#FFE082" stroke-width="2" stroke-linecap="round"/><path d="M0 144 Q210 126 420 146 L420 184 L0 184 Z" fill="#252B54"/>';}
+  },
+  {
+    id:"deep-galaxy-nebula",
+    name:"Deep Galaxy Nebula",
+    tag:"Outer Space · Cosmic Violet & Stardust",
+    price:80,
+    desc:"Swirling violet & teal nebula clouds, glowing star clusters (walang gripo sound sa outer space).",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="#19122B"/><ellipse cx="155" cy="84" rx="115" ry="44" fill="#7E57C2" opacity=".45" transform="rotate(-14 155 84)"/><ellipse cx="275" cy="96" rx="95" ry="34" fill="#26A69A" opacity=".35" transform="rotate(12 275 96)"/><circle cx="88" cy="46" r="2.5" fill="#FFFFFF"/><circle cx="204" cy="72" r="3" fill="#F8BBD0"/><circle cx="332" cy="44" r="2.5" fill="#B2EBF2"/><circle cx="252" cy="134" r="2" fill="#FFF59D"/>';}
+  },
+  {
+    id:"mercury-sun-rim",
+    name:"Mercury Dawn Ridge",
+    tag:"Outer Space · Crisp Cratered Sunlit Rim",
+    price:60,
+    desc:"Silver-grey crater ridges bathed in bright morning sunlight for sharp, awake focus.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#1C2230"/><circle cx="348" cy="36" r="26" fill="#FFF176" opacity=".92"/><circle cx="95" cy="30" r="2" fill="#E0E7FF"/><circle cx="195" cy="48" r="1.8" fill="#E0E7FF"/><path d="M0 114 Q120 94 240 114 T420 114 L420 184 L0 184 Z" fill="#8D96A5"/><ellipse cx="145" cy="142" rx="30" ry="8" fill="#6B7380"/><ellipse cx="290" cy="134" rx="22" ry="6" fill="#6B7380"/>';}
+  },
+  {
+    id:"jupiter-band-overlook",
+    name:"Jupiter Cloud Band Overlook",
+    tag:"Outer Space · Warm Cream & Terracotta Stripes",
+    price:75,
+    desc:"Sweeping cream, amber, and rust-toned cloud bands for big-picture brainstorming.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="#F3DEC0"/><path d="M0 32 Q210 14 420 34 L420 56 Q210 38 0 54 Z" fill="#D49A6A"/><path d="M0 74 Q210 56 420 76 L420 104 Q210 86 0 102 Z" fill="#C96A4B"/><ellipse cx="268" cy="89" rx="24" ry="11" fill="#B84A32" opacity=".85"/><path d="M0 124 Q210 108 420 128 L420 184 L0 184 Z" fill="#E6C399"/>';}
+  },
+  {
+    id:"saturn-ring-horizon",
+    name:"Saturn Ring Horizon",
+    tag:"Outer Space · Golden Rings & Calm Orbit",
+    price:80,
+    desc:"Soft golden atmosphere with sweeping planetary rings across the horizon for steady focus.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="#231F36"/><circle cx="78" cy="38" r="2" fill="#FCE7F3"/><circle cx="348" cy="32" r="2.2" fill="#FEF3C7"/><circle cx="312" cy="138" r="1.8" fill="#E0E7FF"/><circle cx="210" cy="92" r="38" fill="#F2D096"/><ellipse cx="210" cy="92" rx="92" ry="20" fill="none" stroke="#E5B869" stroke-width="6" transform="rotate(-12 210 92)"/><path d="M0 148 Q210 132 420 150 L420 184 L0 184 Z" fill="#3A3254"/>';}
+  },
+  {
+    id:"uranus-ice-mist",
+    name:"Uranus Cyan Mist Deck",
+    tag:"Outer Space · Pale Aqua & Tilted Serenity",
+    price:75,
+    desc:"Cool pale-cyan atmospheric haze and tilted horizon lines for refreshing mental clarity.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="#D8F3F5"/><circle cx="210" cy="88" r="42" fill="#90E0EF" opacity=".85"/><ellipse cx="210" cy="88" rx="66" ry="10" fill="none" stroke="#CAF0F8" stroke-width="3" transform="rotate(68 210 88)"/><path d="M0 138 Q210 124 420 142 L420 184 L0 184 Z" fill="#A8DADC"/>';}
+  },
+  {
+    id:"neptune-azure-depths",
+    name:"Neptune Azure Storm Sanctuary",
+    tag:"Outer Space · Deep Cobalt & Wind Streaks",
+    price:85,
+    desc:"Rich sapphire-blue sky with high-altitude azure streaks for deep, immersive concentration.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="#162B54"/><circle cx="115" cy="36" r="2" fill="#BAE6FD"/><circle cx="335" cy="46" r="2.4" fill="#BAE6FD"/><circle cx="255" cy="26" r="1.8" fill="#E0F2FE"/><path d="M35 64 Q165 48 295 68" stroke="#38BDF8" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><path d="M110 102 Q245 86 385 106" stroke="#60A5FA" stroke-width="3.5" fill="none" opacity=".55" stroke-linecap="round"/><path d="M0 142 Q210 126 420 146 L420 184 L0 184 Z" fill="#1E3A70"/>';}
+  },
+  {
+    id:"spring-meadow",
+    name:"Spring Meadow Picnic",
+    tag:"4 Seasons - Fresh Spring",
+    price:50,
+    desc:"Lush green meadow, picnic blanket, wildflower bubbles, at fresh morning breeze.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#E8F6EC"/><circle cx="340" cy="36" r="22" fill="#FFF3B0"/><path d="M0 114 Q120 96 240 114 T420 114 L420 184 L0 184 Z" fill="#9ED69E"/><polygon points="150,148 270,148 292,168 128,168" fill="#FFF8F0" stroke="#E07A5F" stroke-width="2"/><circle cx="95" cy="134" r="7" fill="#FFE082" opacity=".75"/><circle cx="315" cy="126" r="9" fill="#B2EBF2" opacity=".7"/><circle cx="210" cy="72" r="6" fill="#FFFFFF" opacity=".65"/>';}
+  },
+  {
+    id:"summer-sun-deck",
+    name:"Summer Sun Picnic",
+    tag:"4 Seasons - Golden Summer",
+    price:55,
+    desc:"Bright golden sunlight, warm breezy grass, sunny picnic mat, at floating light bubbles.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#FFF2C6"/><circle cx="332" cy="38" r="28" fill="#FFD166"/><path d="M0 114 Q140 94 280 114 T420 114 L420 184 L0 184 Z" fill="#8CC665"/><polygon points="145,146 275,146 298,168 122,168" fill="#FF6B6B" opacity=".82"/><circle cx="118" cy="84" r="8" fill="#FFF9DB" opacity=".8"/><circle cx="268" cy="68" r="6" fill="#FFF9DB" opacity=".75"/>';}
+  },
+  {
+    id:"autumn-amber-grove",
+    name:"Autumn Amber Picnic",
+    tag:"4 Seasons - Crisp Autumn",
+    price:55,
+    desc:"Warm maple & amber foliage, cozy blanket, calm afternoon light, at floating amber bubbles.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#FDE8D7"/><circle cx="82" cy="56" r="32" fill="#E76F51"/><circle cx="112" cy="48" r="26" fill="#F4A261"/><circle cx="338" cy="54" r="34" fill="#E9C46A"/><circle cx="308" cy="46" r="25" fill="#E76F51"/><path d="M0 114 Q120 96 240 114 T420 114 L420 184 L0 184 Z" fill="#D49A6A"/><polygon points="152,148 268,148 290,168 130,168" fill="#F4F1DE" stroke="#BC6C25" stroke-width="2"/><circle cx="212" cy="66" r="7" fill="#FFE8CC" opacity=".75"/>';}
+  },
+  {
+    id:"winter-frost-hollow",
+    name:"Winter Frost Sanctuary",
+    tag:"4 Seasons - Crisp Winter",
+    price:60,
+    desc:"Soft snowy hills, crisp ice-blue sky, cozy warm lantern glow, at frosty crystal bubbles.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#DCEEF8"/><path d="M0 114 Q115 92 230 114 T420 114 L420 184 L0 184 Z" fill="#F4F9FC"/><path d="M0 138 Q180 122 420 144 L420 184 L0 184 Z" fill="#E3F2FD"/><circle cx="135" cy="76" r="7" fill="#FFFFFF" opacity=".85"/><circle cx="285" cy="64" r="5" fill="#FFFFFF" opacity=".8"/><circle cx="210" cy="118" r="8" fill="#E1F5FE" opacity=".75"/>';}
+  },
+  {
+    id:"rainy-lofi",
+    name:"Rainy Season & Lofi Sanctuary",
+    tag:"Rainy Season & Lofi Focus",
+    price:55,
+    desc:"Gentle rain streaks, warm lofi lamp glow, cozy study nook, at chill rainy-day beats vibe.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="116" fill="#2A263A"/><line x1="68" y1="22" x2="54" y2="62" stroke="#90CAF9" stroke-width="2" stroke-linecap="round" opacity=".75"/><line x1="138" y1="16" x2="124" y2="56" stroke="#90CAF9" stroke-width="2" stroke-linecap="round" opacity=".75"/><line x1="215" y1="28" x2="201" y2="68" stroke="#90CAF9" stroke-width="2" stroke-linecap="round" opacity=".75"/><line x1="295" y1="20" x2="281" y2="60" stroke="#90CAF9" stroke-width="2" stroke-linecap="round" opacity=".75"/><line x1="362" y1="30" x2="348" y2="70" stroke="#90CAF9" stroke-width="2" stroke-linecap="round" opacity=".75"/><circle cx="290" cy="68" r="26" fill="#FFB74D" opacity=".28"/><path d="M0 116 Q130 98 260 116 T420 116 L420 184 L0 184 Z" fill="#3B324C"/><rect x="115" y="122" width="190" height="10" rx="4" fill="#8D6748"/>';}
+  },
+  {
+    id:"sea-breeze-shore",
+    name:"Open Sea Shore",
+    tag:"Ocean Waves & Sea Breeze",
+    price:65,
+    desc:"Rolling turquoise sea waves, sandy shore, horizon mist, at relaxing ocean study spot.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="92" fill="#D8F3FF"/><rect x="0" y="92" width="420" height="52" fill="#48CAE4"/><path d="M0 108 Q70 100 140 108 T280 108 T420 108" stroke="#CAF0F8" stroke-width="3" fill="none"/><path d="M0 144 Q210 134 420 146 L420 184 L0 184 Z" fill="#F6E7C1"/><circle cx="165" cy="78" r="6" fill="#FFFFFF" opacity=".7"/><circle cx="275" cy="64" r="8" fill="#E0FBFC" opacity=".65"/>';}
+  },
+  {
+    id:"calm-lake-dock",
+    name:"Mirror Lake Overlook",
+    tag:"Still Water & Forest Reflection",
+    price:60,
+    desc:"Calm reflective lake, pine-lined shore, gentle water ripples, at peaceful lakeside review spot.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="86" fill="#E2EFEA"/><path d="M0 86 L65 56 L135 86 L215 52 L295 86 L365 58 L420 86 Z" fill="#74A57F"/><rect x="0" y="86" width="420" height="98" fill="#89C2D9"/><line x1="75" y1="118" x2="165" y2="118" stroke="#E0F7FA" stroke-width="2" opacity=".7"/><line x1="235" y1="142" x2="335" y2="142" stroke="#E0F7FA" stroke-width="2" opacity=".7"/>';}
+  },
+  {
+    id:"mountain-summit-peak",
+    name:"Mountain Summit Peak",
+    tag:"Tuktok ng Bundok & Cloud Sea",
+    price:75,
+    desc:"Sa tuktok ng bundok sa ibabaw ng ulap—preskong hangin, malawak na tanawin, at malinaw na isip.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="104" fill="#CFE8FF"/><circle cx="338" cy="34" r="22" fill="#FFF4B8"/><polygon points="0,184 135,76 265,184" fill="#6D8A74"/><polygon points="155,184 285,68 420,184" fill="#526E5B"/><ellipse cx="210" cy="146" rx="185" ry="26" fill="#FFFFFF" opacity=".82"/><circle cx="120" cy="58" r="6" fill="#FFFFFF" opacity=".75"/><circle cx="290" cy="48" r="5" fill="#FFFFFF" opacity=".7"/>';}
+  },
+  {
+    id:"flower-fruit-garden",
+    name:"Flower & Fruit Orchard Garden",
+    tag:"Blooming Flowers & Fruit Trees",
+    price:55,
+    desc:"Makukulay na bulaklak, namumungang puno ng prutas, at preskong hardin para sa magaan at masiglang review.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#EAF7EC"/><circle cx="340" cy="34" r="22" fill="#FFE082"/><path d="M0 114 Q120 96 240 114 T420 114 L420 184 L0 184 Z" fill="#A5D6A7"/><circle cx="92" cy="76" r="28" fill="#66BB6A"/><circle cx="116" cy="70" r="22" fill="#81C784"/><circle cx="84" cy="74" r="4.5" fill="#FF7043"/><circle cx="104" cy="82" r="4.5" fill="#FFEE58"/><circle cx="122" cy="72" r="4" fill="#FF5252"/><circle cx="322" cy="78" r="26" fill="#5CA863"/><circle cx="326" cy="82" r="4.5" fill="#FF8A65"/><circle cx="308" cy="76" r="4" fill="#FFD54F"/><circle cx="150" cy="144" r="6" fill="#F48FB1"/><circle cx="205" cy="152" r="6" fill="#CE93D8"/><circle cx="268" cy="142" r="6" fill="#FFAB91"/>';}
+  },
+  {
+    id:"deep-forest-gubat",
+    name:"Lush Forest & Gubat Canopy",
+    tag:"Gubat · Towering Trees & Moss",
+    price:60,
+    desc:"Malalim at preskong gubat na may matataas na puno, sinag ng araw sa dahon, at tahimik na batis sa ilalim.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="120" fill="#DCECE0"/><rect x="64" y="54" width="14" height="72" fill="#6D4C41"/><circle cx="71" cy="48" r="34" fill="#2E7D32"/><circle cx="94" cy="56" r="26" fill="#388E3C"/><rect x="196" y="42" width="16" height="84" fill="#5D4037"/><circle cx="204" cy="36" r="38" fill="#1B5E20"/><circle cx="176" cy="48" r="26" fill="#2E7D32"/><rect x="326" y="50" width="14" height="76" fill="#6D4C41"/><circle cx="333" cy="44" r="34" fill="#2E7D32"/><path d="M0 120 Q210 106 420 122 L420 184 L0 184 Z" fill="#4E7C53"/><path d="M135 184 Q185 152 245 184 Z" fill="#81D4FA" opacity=".75"/>';}
+  },
+  {
+    id:"inside-painting-world",
+    name:"Inside the Oil Painting",
+    tag:"Loob ng Kambas & Brushstrokes",
+    price:75,
+    desc:"Sa loob mismo ng isang buhay na pinta—may visible na brushstrokes, ginintuang frame border, at dreamy painterly sky.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="#F6E9D2"/><path d="M12 36 Q110 18 210 38 T408 32 L408 116 Q280 102 150 120 T12 114 Z" fill="#90CAF9"/><path d="M12 114 Q140 96 270 116 T408 112 L408 172 L12 172 Z" fill="#A5D6A7"/><path d="M45 62 L95 54 M255 48 L325 60 M140 136 L220 128 M270 148 L355 140" stroke="#FFF8E1" stroke-width="4" stroke-linecap="round" opacity=".65"/><rect x="10" y="10" width="400" height="164" rx="6" fill="none" stroke="#C69C4E" stroke-width="8"/>';}
+  },
+  {
+    id:"past-era-ancestral-courtyard",
+    name:"Past Era · Ancestral Stone Courtyard",
+    tag:"Historical Past Era · Old World",
+    price:70,
+    desc:"Lumang panahon na may bato-batong patyo, lumang lantern, at tradisyonal na kahoy na arkitektura.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#F3E5C8"/><polygon points="48,114 48,58 122,28 196,58 196,114" fill="#8D5B3C"/><rect x="104" y="72" width="36" height="42" rx="4" fill="#5D3A24"/><rect x="0" y="114" width="420" height="70" fill="#D8C3A5"/><line x1="0" y1="138" x2="420" y2="138" stroke="#BFA582" stroke-width="2"/><line x1="0" y1="160" x2="420" y2="160" stroke="#BFA582" stroke-width="2"/><circle cx="295" cy="66" r="14" fill="#FFE082" opacity=".7"/>';}
+  },
+  {
+    id:"past-era-vintage-study",
+    name:"Past Era · Candlelit Parchment Study",
+    tag:"Historical Past Era · Classic Archive",
+    price:75,
+    desc:"Sinaunang study room na may kandila, lumang mapa, at matibay na oak desk para sa malalim na pagbabasa.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="122" fill="#2E2219"/><rect x="74" y="34" width="118" height="68" rx="4" fill="#E6CFA3" stroke="#8D6748" stroke-width="4"/><line x1="94" y1="54" x2="168" y2="54" stroke="#7D5A3C" stroke-width="2"/><line x1="94" y1="72" x2="152" y2="72" stroke="#7D5A3C" stroke-width="2"/><rect x="284" y="68" width="12" height="38" fill="#FFF8E1"/><circle cx="290" cy="58" r="8" fill="#FFB74D"/><rect x="0" y="122" width="420" height="62" fill="#6E472B"/>';}
+  },
+  {
+    id:"past-era-roman-colonnade",
+    name:"Past Era · Ancient Marble Colonnade",
+    tag:"Historical Past Era · Classical Pillars",
+    price:80,
+    desc:"Sinaunang marble pillars at tahimik na courtyard sa ilalim ng malinaw na langit ng nakalipas na panahon.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="118" fill="#E3F2FD"/><rect x="54" y="34" width="24" height="94" fill="#F5F3EE" stroke="#D6D0C4" stroke-width="2"/><rect x="172" y="34" width="24" height="94" fill="#F5F3EE" stroke="#D6D0C4" stroke-width="2"/><rect x="290" y="34" width="24" height="94" fill="#F5F3EE" stroke="#D6D0C4" stroke-width="2"/><rect x="38" y="22" width="292" height="14" fill="#E6E1D6"/><rect x="0" y="128" width="420" height="56" fill="#D7CCC8"/>';}
+  },
+  {
+    id:"future-era-sky-penthouse",
+    name:"Future Era · Sky Penthouse & Horizon View",
+    tag:"Future Era · Dream House & Lot",
+    price:85,
+    desc:"Pangarap na modern sky-deck home at malawak na view ng hinaharap—inspirasyon para sa house and lot goals mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="114" fill="#1B2A4A"/><circle cx="332" cy="36" r="20" fill="#7DD3FC" opacity=".85"/><rect x="76" y="44" width="268" height="72" rx="10" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3"/><rect x="94" y="58" width="68" height="36" rx="4" fill="#38BDF8" opacity=".55"/><rect x="176" y="58" width="68" height="36" rx="4" fill="#38BDF8" opacity=".55"/><rect x="258" y="58" width="68" height="36" rx="4" fill="#38BDF8" opacity=".55"/><rect x="0" y="114" width="420" height="70" fill="#334155"/><line x1="20" y1="148" x2="400" y2="148" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 8"/>';}
+  },
+  {
+    id:"future-era-dream-estate-cars",
+    name:"Future Era · Dream House, Lot & Sleek Cars Garage",
+    tag:"Future Era · House, Lot & Cars Goal",
+    price:90,
+    desc:"Vision board space para sa pangarap na house and lot at sleek cars—malinis, moderno, at naka-focus sa long-term goals.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="112" fill="#E0F2FE"/><polygon points="48,112 118,52 188,112" fill="#0F172A"/><rect x="64" y="112" width="108" height="32" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/><rect x="0" y="144" width="420" height="40" fill="#1E293B"/><line x1="0" y1="164" x2="420" y2="164" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="12 10"/><path d="M214 142 L236 126 L282 126 L298 142 Z" fill="#EF4444"/><circle cx="234" cy="144" r="7" fill="#0F172A"/><circle cx="280" cy="144" r="7" fill="#0F172A"/>';}
+  },
+  {
+    id:"future-era-neon-highway-cruiser",
+    name:"Future Era · Neon Highway & Smart Cruiser",
+    tag:"Future Era · Cars & Open Road",
+    price:85,
+    desc:"Malawak na highway sa hinaharap kasama ang sleek electric cruiser—para sa mga gustong ma-achieve ang future car at lifestyle goals.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="110" fill="#1E1B4B"/><circle cx="92" cy="36" r="24" fill="#F472B6" opacity=".45"/><polygon points="150,110 270,110 385,184 35,184" fill="#1E293B"/><line x1="210" y1="112" x2="210" y2="184" stroke="#38BDF8" stroke-width="3" stroke-dasharray="12 10"/><path d="M168 148 L192 132 L238 132 L254 148 Z" fill="#22D3EE"/><circle cx="188" cy="150" r="7" fill="#090D16"/><circle cx="236" cy="150" r="7" fill="#090D16"/>';}
+  }
+];
+
+var RENT_A_THING=[
+  {
+    id:"thing-snd-birds",
+    name:"Sound: Birds Sanctuary",
+    tag:"Rent a Thing · Morning Chirp & Forest Birds",
+    price:18,
+    desc:"Sound: Birds Sanctuary (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(0,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(0,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(0,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-snd-rain-lofi",
+    name:"Sound: Rain & Lofi Beats",
+    tag:"Rent a Thing · Soft Rain & Warm Lo-Fi",
+    price:20,
+    desc:"Sound: Rain & Lofi Beats (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(29,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(29,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(29,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-snd-drip",
+    name:"Sound: Faucet Drip",
+    tag:"Rent a Thing · Gentle Water Drip (Non-Space)",
+    price:15,
+    desc:"Sound: Faucet Drip (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(58,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(58,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(58,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-snd-forest",
+    name:"Sound: Forest Breeze",
+    tag:"Rent a Thing · Rustling Leaves & Woodland Wind",
+    price:18,
+    desc:"Sound: Forest Breeze (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(87,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(87,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(87,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-snd-crickets",
+    name:"Sound: Night Crickets",
+    tag:"Rent a Thing · Evening Meadow Crickets",
+    price:18,
+    desc:"Sound: Night Crickets (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(116,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(116,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(116,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-snd-ocean",
+    name:"Sound: Ocean Surf",
+    tag:"Rent a Thing · Calm Shore Waves",
+    price:22,
+    desc:"Sound: Ocean Surf (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(145,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(145,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(145,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-snd-cafe",
+    name:"Sound: Cozy Cafe Murmur",
+    tag:"Rent a Thing · Soft Cup & Room Ambience",
+    price:20,
+    desc:"Sound: Cozy Cafe Murmur (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(174,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(174,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(174,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-snd-fireplace",
+    name:"Sound: Crackling Hearth",
+    tag:"Rent a Thing · Warm Ember Sound",
+    price:22,
+    desc:"Sound: Crackling Hearth (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(203,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(203,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(203,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-snd-windchime",
+    name:"Sound: Bamboo Wind Chime",
+    tag:"Rent a Thing · Gentle Breeze Chimes",
+    price:20,
+    desc:"Sound: Bamboo Wind Chime (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(232,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(232,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(232,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-snd-train",
+    name:"Sound: Night Train Glide",
+    tag:"Rent a Thing · Distant Rail Rhythm",
+    price:24,
+    desc:"Sound: Night Train Glide (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(261,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(261,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(261,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-snd-brown-noise",
+    name:"Sound: Deep Brown Noise",
+    tag:"Rent a Thing · Low-Frequency Focus Bed",
+    price:16,
+    desc:"Sound: Deep Brown Noise (Ambient Sound) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(290,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(290,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(290,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-flashcards",
+    name:"Flashcards Deck",
+    tag:"Rent a Thing · Memory & Recall Cards",
+    price:25,
+    desc:"Flashcards Deck (Study Gear) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(319,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(319,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(319,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-upuan",
+    name:"Upuan (Cozy Chair)",
+    tag:"Rent a Thing · Ergonomic Study Seat",
+    price:35,
+    desc:"Upuan (Cozy Chair) (Seating) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(348,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(348,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(348,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-orasan",
+    name:"Orasan (Focus Clock)",
+    tag:"Rent a Thing · Pomodoro Desk Clock",
+    price:30,
+    desc:"Orasan (Focus Clock) (Timepiece) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(17,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(17,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(17,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-food-basket",
+    name:"Virtual Food Basket",
+    tag:"Rent a Thing · Snacks & Matcha Treat",
+    price:40,
+    desc:"Virtual Food Basket (Cozy) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(46,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(46,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(46,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-pet-shiba",
+    name:"Pet: Sunny Shiba Pup",
+    tag:"Rent a Thing · Loyal Study Buddy",
+    price:55,
+    desc:"Pet: Sunny Shiba Pup (Companion Pet) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(75,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(75,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(75,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-pet-cat",
+    name:"Pet: Velvet Cat",
+    tag:"Rent a Thing · Purring Desk Companion",
+    price:55,
+    desc:"Pet: Velvet Cat (Companion Pet) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(104,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(104,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(104,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-space-pod",
+    name:"Space Pod",
+    tag:"Rent a Thing · Orbit Capsule",
+    price:75,
+    desc:"Space Pod (Space Ride) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(133,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(133,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(133,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-boat",
+    name:"Wooden Boat",
+    tag:"Rent a Thing · Lake & River Glide",
+    price:65,
+    desc:"Wooden Boat (Water Ride) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(162,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(162,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(162,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-desk-lamp",
+    name:"Brass Study Lamp",
+    tag:"Rent a Thing · Warm Focus Glow",
+    price:22,
+    desc:"Brass Study Lamp (Desk Light) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(191,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(191,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(191,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-matcha-set",
+    name:"Matcha Whisk & Bowl Set",
+    tag:"Rent a Thing · Calm Sipping Set",
+    price:28,
+    desc:"Matcha Whisk & Bowl Set (Tea Ritual) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(220,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(220,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(220,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-cushion-mat",
+    name:"Tatami Seat Cushion",
+    tag:"Rent a Thing · Zen Floor Cushion",
+    price:24,
+    desc:"Tatami Seat Cushion (Floor Seat) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(249,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(249,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(249,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-bookshelf-mini",
+    name:"Mini Desktop Bookrack",
+    tag:"Rent a Thing · Book Organizer",
+    price:32,
+    desc:"Mini Desktop Bookrack (Study Shelf) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(278,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(278,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(278,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-fountain-pen",
+    name:"Calligraphy Fountain Pen",
+    tag:"Rent a Thing · Smooth Ink Pen",
+    price:26,
+    desc:"Calligraphy Fountain Pen (Writing Gear) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(307,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(307,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(307,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-terrarium",
+    name:"Glass Moss Terrarium",
+    tag:"Rent a Thing · Living Desk Terrarium",
+    price:38,
+    desc:"Glass Moss Terrarium (Mini Garden) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(336,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(336,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(336,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-incense-burner",
+    name:"Ceramic Incense Holder",
+    tag:"Rent a Thing · Soft Scent Burner",
+    price:25,
+    desc:"Ceramic Incense Holder (Aroma) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(5,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(5,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(5,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-vinyl-player",
+    name:"Retro Vinyl Turntable",
+    tag:"Rent a Thing · Lofi Record Player",
+    price:48,
+    desc:"Retro Vinyl Turntable (Sound Deck) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(34,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(34,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(34,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-planter-bonsai",
+    name:"Potted Mini Bonsai",
+    tag:"Rent a Thing · Mini Tree Accent",
+    price:34,
+    desc:"Potted Mini Bonsai (Plant) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(63,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(63,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(63,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-planner-folio",
+    name:"Leather Daily Planner",
+    tag:"Rent a Thing · Daily Task Folio",
+    price:27,
+    desc:"Leather Daily Planner (Organizer) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(92,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(92,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(92,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-telescope-mini",
+    name:"Brass Pocket Telescope",
+    tag:"Rent a Thing · Star & Sky Viewer",
+    price:42,
+    desc:"Brass Pocket Telescope (Sky Gear) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(121,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(121,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(121,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-camera-film",
+    name:"Vintage Rangefinder Camera",
+    tag:"Rent a Thing · Classic Snap Camera",
+    price:45,
+    desc:"Vintage Rangefinder Camera (Photo Gear) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(150,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(150,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(150,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-pet-owl",
+    name:"Pet: Snowy Little Owl",
+    tag:"Rent a Thing · Wise Night Owl",
+    price:60,
+    desc:"Pet: Snowy Little Owl (Companion Pet) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(179,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(179,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(179,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  },
+  {
+    id:"thing-ride-rover",
+    name:"Lunar Buggy Rover",
+    tag:"Rent a Thing · Crater Rover",
+    price:80,
+    desc:"Lunar Buggy Rover (Space Ride) para sa study space mo.",
+    draw:function(){return '<rect x="0" y="0" width="420" height="184" fill="hsl(208,42%,92%)"/><circle cx="210" cy="92" r="46" fill="hsl(208,52%,78%)"/><rect x="170" y="68" width="80" height="48" rx="14" fill="hsl(208,38%,40%)"/><circle cx="210" cy="92" r="10" fill="#FFFDF9"/>';}
+  }
+];
+
+var APPS=[
+  {id:"app-01",icon:"📅",cat:"planner",badge:"Petsa & Budget Alert",name:"Arawan Petsa Peligro",group:"Crisp Suite",desc:"Bantay-petsa para sa sweldo, bills, at due dates bago mag-petsa peligro.",url:"https://arawan-petsa-peligro.vercel.app",rentGems:75,hours:24},
+  {id:"app-02",icon:"✨",cat:"planner",badge:"Daily Planner",name:"Daily Reset Planner",group:"Crisp Suite",desc:"Cute daily reset checklist at fresh routine planner para maayos ang araw mo.",url:"https://planners-daily-reset-planner.vercel.app",rentGems:75,hours:24},
+  {id:"app-03",icon:"⚡",cat:"planner",badge:"Kuryente Tracker",name:"Kuryente Check",group:"Crisp Pixel",desc:"Mabilisang silip at estimate sa konsumo ng kuryente para walang gulat sa bill.",url:"https://kuryente-check-zeta.vercel.app",rentGems:75,hours:24},
+  {id:"app-04",icon:"🌿",cat:"creative",badge:"Themed Notebook",name:"Garden of Eden Notebook",group:"Garden of Eden",desc:"One-item-per-notebook organizer na may cute fruits, veggies, at nature themes.",url:"https://garden-of-eden-notebook.vercel.app",rentGems:75,hours:24},
+  {id:"app-05",icon:"💌",cat:"creative",badge:"Invite Maker",name:"Delusional Invite Studio",group:"Crisp Pixel",desc:"Gumawa ng witty, aesthetic, at memorable event invites o letters sa ilang tap.",url:"https://delusional-invite-studio.vercel.app",rentGems:75,hours:24},
+  {id:"app-06",icon:"🧗",cat:"focus",badge:"Stress-Break Climb",name:"Reimagined Couscous",group:"Crisp Pixel",desc:"Quick 2-minute playful climb break pampatanggal ng umay habang nagtatrabaho.",url:"https://reimagined-couscous-gold.vercel.app",rentGems:75,hours:24},
+  {id:"app-07",icon:"🍅",cat:"focus",badge:"Focus Timer",name:"Mochi Pomodoro Pulse",group:"Crisp Suite",desc:"Cute focus timer kasama si Mochi para sa steady at magaan na work sprints.",url:"https://mochi-pomodoro-pulse.vercel.app",rentGems:75,hours:24}
+];
+
+var HUB_FEATURES_33=["F01: Mochi Companion Welcome Lobby","F02: Clean & Dark Theme Toggle","F03: Sanzo Wada 1933 Palette & v1–v2 Era Switcher","F04: Stars & Gems Wallet Tracker","F05: GCash Top-Up Modal (+Gems / +Stars)","F06: 30-Day GCash App Pass Option","F07: Ko-fi Full Website Direct Link","F08: Daily Check-In Streak (+3 Stars, +10 Gems)","F09: Milestone Bonus Claim (+10 Stars, +20 Gems)","F10: Friend Invite Referral Code & Reward Claim","F11: Board Passers Award Toggle & PRC Verification Links","F12: Virtual Certificate Preview, Print & HTML Download","F13: 33 Purpose Study Spaces Catalog","F14: Free Zen Garden Starter Space","F15: Space Rental & Active Space Switcher","F16: Space Atmosphere & Growth Counter (+Growth)","F17: Custom GIF / Video / Image Attachment for Space","F18: Custom GIF / Video / Image Attachment for Mochi","F19: Mochi Scene Cycler (3 Scenes)","F20: 33 Rent a Thing Catalog (Sounds, Gear, Pets, Rides)","F21: Rent & Equip/Unequip Little Things in Space","F22: Web Audio Ambient Sound Player (Birds, Rain & Lofi, Drip)","F23: Outer Space Rule (Walang Gripo Sound sa Outer Space)","F24: 25-Minute Pomodoro Focus Timer with Progress Ring","F25: Start / Pause & Reset Timer Controls","F26: Focus Completion Reward (+10 Stars & +15% Growth)","F27: Study Tasks Checklist & Add Task Input","F28: Auto-Saved Session Notes Pad","F29: Review Flashcards Deck (Prev / Next)","F30: Scan Your Review (10 Pages per Scan Limit)","F31: Scan File/Photo Attachment & Batch Logger","F32: Real Apps Launcher (7 Apps · Rent 24h / Preview)","F33: Live 24-Hour App Rental Countdown & Expiration"];
+
+// RENT_A_THING holds 33 rentable items
+
+var OUTER_SPACE_IDS=["mars-outpost","deep-galaxy-nebula"];
+var APP_RENT_DURATION_MS=24*60*60*1000;
+
+var DEFAULT_STATE={
+  theme:"clean",
+  era:"sanzo",
+  stars:30,
+  gems:40,
+  rented:["zen-garden"],
+  activeSpace:"zen-garden",
+  growth:30,
+  mochiIdx:0,
+  ambientMode:"off",
+  ownedItems:[],
+  equippedItems:[],
+  rentedApps:{},
+  appPassActive:false,
+  tasks:[{text:"Outline study notes",done:false},{text:"Complete 25m focus block",done:false}],
+  notes:"",
+  cards:[
+    {front:"00:00 Asia/Manila",back:"Daily reset time ng session quota."},
+    {front:"Free Zen Garden + More Spaces",back:"Libre ang Zen Garden; puwedeng i-rent ang Flower/Fruit Garden, Gubat, Inside Painting, Past Era, at Future Era."}
+  ],
+  scanBatches:[],
+  checkinStreak:0,
+  checkinUnlockedAllApps:false,
+  adFreeActive:true,
+  lastCheckinDay:"",
+  milestoneBonusCount:0,
+  boardPassed:false,
+  boardExamName:"",
+  boardResultDate:"",
+  boardPassBonusClaimed:false,
+  invitesCount:0,
+  inviteEarnedStars:0,
+  inviteEarnedGems:0
+};
+
+var state={};
+for(var k in DEFAULT_STATE){state[k]=DEFAULT_STATE[k];}
+try{
+  var raw=window.localStorage.getItem(KEY);
+  if(raw){
+    var parsed=JSON.parse(raw);
+    if(parsed&&typeof parsed==="object"){
+      for(var x in parsed){state[x]=parsed[x];}
+    }
+  }
+}catch(e){}
+
+if(!Array.isArray(state.rented)||state.rented.indexOf("zen-garden")===-1){
+  state.rented=["zen-garden"].concat(Array.isArray(state.rented)?state.rented:[]);
+}
+if(!state.rentedApps||typeof state.rentedApps!=="object"||Array.isArray(state.rentedApps)){
+  state.rentedApps={};
+}
+
+function showToast(msg){
+  var t=$("#toast");
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.add("on");
+  window.clearTimeout(showToast._t);
+  showToast._t=window.setTimeout(function(){t.classList.remove("on");},1800);
+}
+
+function findSpace(id){
+  for(var i=0;i<SPACES.length;i++){
+    if(SPACES[i].id===id)return SPACES[i];
+  }
+  return SPACES[0];
+}
+
+function isOuterSpace(spaceId){
+  return OUTER_SPACE_IDS.indexOf(spaceId)!==-1;
+}
+
+function formatRemainingTime(ms){
+  if(ms<=0)return "00:00:00";
+  var totalSec=Math.floor(ms/1000);
+  var h=Math.floor(totalSec/3600);
+  var m=Math.floor((totalSec%3600)/60);
+  var s=totalSec%60;
+  return (h<10?"0"+h:String(h))+":"+(m<10?"0"+m:String(m))+":"+(s<10?"0"+s:String(s));
+}
+
+function formatExpirationDate(ts){
+  var d=new Date(ts);
+  try{
+    return d.toLocaleString("en-PH",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
+  }catch(e){
+    return d.toDateString()+" "+d.toTimeString().slice(0,5);
+  }
+}
+
+function getAppExpiry(appName){
+  var exp=state.rentedApps[appName];
+  if(!exp||typeof exp!=="number")return null;
+  if(Date.now()>=exp){
+    delete state.rentedApps[appName];
+    return null;
+  }
+  return exp;
+}
+
+function save(){
+  try{window.localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+  if($("#starsDisplay"))$("#starsDisplay").textContent=(state.stars||0)+" Stars";
+  if($("#gemsDisplay"))$("#gemsDisplay").textContent=(state.gems||0)+" Gems";
+}
+
+function applyTheme(t){
+  state.theme=(t==="dark")?"dark":"clean";
+  if(window.hvTrack)window.hvTrack("select_theme",{theme:state.theme});
+  document.documentElement.setAttribute("data-theme",state.theme);
+  if($("#themeCleanBtn"))$("#themeCleanBtn").setAttribute("aria-pressed",String(state.theme==="clean"));
+  if($("#themeDarkBtn"))$("#themeDarkBtn").setAttribute("aria-pressed",String(state.theme==="dark"));
+  save();
+}
+
+var VIEWS=["lobby","study","store","apps","evo","awards","invite"];
+function goRoom(v){
+  var target=VIEWS.indexOf(v)!==-1?v:"apps";
+  if(window.hvTrack)window.hvTrack("view_room",{room:target});
+  for(var i=0;i<VIEWS.length;i++){
+    var el=$("#v-"+VIEWS[i]);
+    if(el)el.classList.toggle("on",VIEWS[i]===target);
+  }
+  $$(".nav button").forEach(function(b){
+    if(b.getAttribute("data-v")===target)b.setAttribute("aria-current","page");
+    else b.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+
+// Ambient Sound Web Audio
+var audioCtx=null,ambientTimer=null,rainNode=null,rainGain=null;
+function ensureAudioCtx(){
+  var Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return null;
+  if(!audioCtx)audioCtx=new Ctx();
+  if(audioCtx.state==="suspended")audioCtx.resume().catch(function(){});
+  return audioCtx;
+}
+function stopAmbientAudio(){
+  if(ambientTimer){clearInterval(ambientTimer);ambientTimer=null;}
+  if(rainNode){try{rainNode.stop();}catch(e){}try{rainNode.disconnect();}catch(e){}rainNode=null;}
+  if(rainGain){try{rainGain.disconnect();}catch(e){}rainGain=null;}
+}
+function playBirdChirp(ctx){
+  var now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+  var f=1950+Math.random()*1100;
+  osc.type="sine";
+  osc.frequency.setValueAtTime(f,now);
+  osc.frequency.exponentialRampToValueAtTime(f*1.2,now+0.08);
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.linearRampToValueAtTime(0.025,now+0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+0.15);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(now);osc.stop(now+0.16);
+}
+function playWaterDrip(ctx){
+  var now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+  var f=640+Math.random()*220;
+  osc.type="sine";
+  osc.frequency.setValueAtTime(f,now);
+  osc.frequency.exponentialRampToValueAtTime(f*1.6,now+0.09);
+  gain.gain.setValueAtTime(0.0001,now);
+  gain.gain.linearRampToValueAtTime(0.04,now+0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001,now+0.11);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(now);osc.stop(now+0.12);
+}
+function startRainLofi(ctx){
+  var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0),last=0;
+  for(var i=0;i<len;i++){var w=Math.random()*2-1;data[i]=(last+0.04*w)/1.04;last=data[i];data[i]*=2.4;}
+  var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+  var flt=ctx.createBiquadFilter();flt.type="bandpass";flt.frequency.value=920;flt.Q.value=0.7;
+  var g=ctx.createGain();g.gain.value=0.04;
+  src.connect(flt);flt.connect(g);g.connect(ctx.destination);src.start();
+  rainNode=src;rainGain=g;
+}
+function renderAmbientSoundUI(){
+  var spId=state.activeSpace||"zen-garden";
+  var outer=isOuterSpace(spId);
+  var dripBtn=$("#sndDripBtn");
+  if(dripBtn){dripBtn.disabled=outer;dripBtn.style.opacity=outer?"0.45":"1";}
+  var st=$("#ambientSoundStatus");
+  if(!st)return;
+  if(outer&&state.ambientMode==="off")st.textContent="Outer Space mode · Walang gripo sound dito.";
+  else if(state.ambientMode==="birds")st.textContent="Playing: Birds Sanctuary";
+  else if(state.ambientMode==="rain-lofi")st.textContent="Playing: Rain & Lofi";
+  else if(state.ambientMode==="drip")st.textContent="Playing: Faucet Drip (Optional)";
+  else st.textContent="Off · Muted";
+}
+function applyAmbientSound(mode,notify){
+  stopAmbientAudio();
+  var spId=state.activeSpace||"zen-garden";
+  if(mode==="drip"&&isOuterSpace(spId)){
+    state.ambientMode="off";save();renderAmbientSoundUI();
+    if(notify)showToast("Walang gripo sound sa Outer Space.");
+    return;
+  }
+  state.ambientMode=mode||"off";
+  save();
+  if(state.ambientMode!=="off"){
+    var ctx=ensureAudioCtx();
+    if(ctx){
+      if(state.ambientMode==="birds"){playBirdChirp(ctx);ambientTimer=setInterval(function(){if(Math.random()<0.75)playBirdChirp(ctx);},1600);}
+      else if(state.ambientMode==="rain-lofi"){startRainLofi(ctx);}
+      else if(state.ambientMode==="drip"){playWaterDrip(ctx);ambientTimer=setInterval(function(){playWaterDrip(ctx);},1450);}
+    }
+  }
+  renderAmbientSoundUI();
+  if(notify)showToast("Ambient: "+state.ambientMode);
+}
+
+// Media attachment helpers
+var attachedMochiUrl="",attachedMochiIsVideo=false,attachedSpaceMap={};
+function renderAttachedMedia(hostEl,fallbackSvgEl,url,isVideo){
+  if(!hostEl||!fallbackSvgEl)return;
+  Array.prototype.slice.call(hostEl.querySelectorAll(".custom-media-el")).forEach(function(n){n.remove();});
+  if(!url){fallbackSvgEl.style.display="block";return;}
+  var el=document.createElement(isVideo?"video":"img");
+  el.className="custom-media-el";
+  el.style.cssText="width:100%;height:184px;object-fit:cover;display:block;";
+  if(isVideo){
+    el.autoplay=true;el.loop=true;el.muted=true;el.playsInline=true;
+    el.onerror=function(){el.remove();fallbackSvgEl.style.display="block";};
+    el.onloadeddata=function(){fallbackSvgEl.style.display="none";};
+    el.src=url;
+  }else{
+    el.alt="Attached scene";
+    el.onerror=function(){el.remove();fallbackSvgEl.style.display="block";};
+    el.onload=function(){fallbackSvgEl.style.display="none";};
+    el.src=url;
+  }
+  hostEl.appendChild(el);
+}
+
+var MOCHI_SCENES=[
+  {title:"Mochi & Strawberry Matcha",note:"Cute Red & Yellow-Green companion for your hub.",bg:"#FFE4E9",accent:"#68C215"},
+  {title:"Mochi & Lime Study Notes",note:"Ready whenever you open a purpose space.",bg:"#EAF9D4",accent:"#FF3B5C"},
+  {title:"Mochi & Berry Evening Lamp",note:"Warm strawberry glow for steady review sessions.",bg:"#FFD6DF",accent:"#56A80E"}
+];
+
+function renderMochiLobby(){
+  var m=MOCHI_SCENES[(state.mochiIdx||0)%MOCHI_SCENES.length];
+  var sp=findSpace(state.activeSpace);
+  if($("#lobbySpaceName"))$("#lobbySpaceName").textContent=sp.name;
+  if($("#lobbySpaceNote"))$("#lobbySpaceNote").textContent=sp.desc;
+  var svg=$("#mochiLobbySvg");
+  if(!svg)return;
+  svg.innerHTML=
+    '<rect x="0" y="0" width="420" height="184" fill="'+m.bg+'"/>'+
+    '<ellipse cx="210" cy="154" rx="170" ry="22" fill="#DFCBB7"/>'+
+    '<g class="mochi-float" transform="translate(115,104)">'+
+    '<circle cx="0" cy="0" r="34" fill="#FFFDF9" stroke="#E8D2C2" stroke-width="2.5"/>'+
+    '<circle cx="-11" cy="-2" r="3.6" fill="#3B2F2A"/><circle cx="11" cy="-2" r="3.6" fill="#3B2F2A"/>'+
+    '<ellipse cx="-18" cy="6" rx="5" ry="3" fill="#FFB59A"/><ellipse cx="18" cy="6" rx="5" ry="3" fill="#FFB59A"/>'+
+    '<path d="M-6 8q6 4 12 0" stroke="#3B2F2A" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+
+    '<polygon points="-18,-28 -8,-22 -18,-16" fill="#F4A07F"/>'+
+    '</g>'+
+    '<text x="172" y="76" fill="#3B2F2A" font-family="DM Serif Display,Georgia,serif" font-size="20">'+m.title+'</text>'+
+    '<text x="172" y="98" fill="#6E5D53" font-family="DM Sans,sans-serif" font-size="12">'+m.note+'</text>'+
+    '<rect x="172" y="112" width="166" height="24" rx="12" fill="'+m.accent+'"/>'+
+    '<text x="255" y="128" text-anchor="middle" fill="#FFFFFF" font-family="DM Sans,sans-serif" font-size="11" font-weight="700">Active: '+sp.name+'</text>';
+}
+
+function renderActiveSpace(){
+  var sp=findSpace(state.activeSpace);
+  if(isOuterSpace(sp.id)&&state.ambientMode==="drip"){
+    state.ambientMode="off";
+    stopAmbientAudio();
+  }
+  if($("#studyPurposeTag"))$("#studyPurposeTag").textContent=sp.tag;
+  if($("#studySpaceTitle"))$("#studySpaceTitle").textContent=sp.name;
+  if($("#studySpaceDesc"))$("#studySpaceDesc").textContent=sp.desc;
+  if($("#spaceSceneHeading"))$("#spaceSceneHeading").textContent=sp.name;
+  if($("#spaceSceneSub"))$("#spaceSceneSub").textContent="Atmosphere & growth: "+(state.growth||30)+"%";
+  var svg=$("#activeSpaceSvg");
+  if(svg)svg.innerHTML=sp.draw();
+  var cur=attachedSpaceMap[sp.id];
+  renderAttachedMedia($("#spaceMediaHost"),svg,cur?cur.url:"",cur?cur.isVideo:false);
+  renderAmbientSoundUI();
+  renderMochiLobby();
+}
+
+function renderEquippedGear(){
+  var el=$("#equippedGearBar");
+  if(!el)return;
+  if(!state.equippedItems.length){
+    el.textContent="Equipped: None yet (buy little things in Store)";
+    return;
+  }
+  var names=state.equippedItems.map(function(id){
+    for(var i=0;i<RENT_A_THING.length;i++){if(RENT_A_THING[i].id===id)return RENT_A_THING[i].name;}
+    return id;
+  });
+  el.textContent="Equipped: "+names.join(" · ");
+}
+
+function renderStoreItems(){
+  var h=$("#rentThingHeading");
+  if(h)h.textContent="Rent a Thing ("+RENT_A_THING.length+")";
+  var el=$("#storeItemsGrid");
+  if(!el)return;
+  el.innerHTML=RENT_A_THING.map(function(it,idx){
+    var owned=state.ownedItems.indexOf(it.id)!==-1;
+    var eq=state.equippedItems.indexOf(it.id)!==-1;
+    var label=owned?(eq?"Equipped":"Equip"):("Rent ("+it.price+" Gems)");
+    return '<div class="space-card">'+
+      '<svg viewBox="0 0 420 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+it.draw()+'</svg>'+
+      '<div class="space-body">'+
+      '<div><div class="mut small">#'+(idx+1)+' · '+it.tag+'</div><div class="space-title" style="margin-top:2px">'+it.name+'</div><div class="mut small">'+it.desc+'</div></div>'+
+      '<div class="space-price">'+it.price+' Gems</div>'+
+      '<button type="button" class="btn '+(owned&&eq?"alt":"")+'" style="padding:8px 12px;font-size:12px" data-store-item="'+it.id+'">'+label+'</button>'+
+    '</div></div>';
+  }).join("");
+
+  $$("[data-store-item]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-store-item");
+      var it=RENT_A_THING.filter(function(x){return x.id===id;})[0];
+      if(!it)return;
+      var owned=state.ownedItems.indexOf(id)!==-1;
+      if(!owned){
+        if((state.gems||0)<it.price){showToast("Kulang ng Gems. Mag-GCash Top Up.");return;}
+        state.gems-=it.price;
+        logLedger("rent_item",0,-it.price,"Rented "+it.name);
+        state.ownedItems.push(id);
+        if(state.equippedItems.indexOf(id)===-1)state.equippedItems.push(id);
+        if(window.hvTrack)window.hvTrack("rent_item",{item_id:it.id,item_name:it.name,gems:it.price});
+        showToast("Na-rent & na-equip: "+it.name);
+      }else{
+        var idx=state.equippedItems.indexOf(id);
+        if(idx===-1){state.equippedItems.push(id);showToast("Equipped: "+it.name);}
+        else{state.equippedItems.splice(idx,1);showToast("Unequipped: "+it.name);}
+      }
+      save();renderStoreItems();renderEquippedGear();
+    });
+  });
+}
+
+var activeSpaceCat="all";
+function getSpaceCategory(sp){
+  if(isOuterSpace(sp.id))return "space";
+  if(sp.id.indexOf("past-era")===0||sp.id.indexOf("future-era")===0||sp.id==="inside-painting-world")return "era";
+  if(["zen-garden","sakura-park","dog-park","cat-park","sea-breeze-shore","calm-lake-dock","mountain-summit-peak","flower-fruit-garden","deep-forest-gubat"].indexOf(sp.id)!==-1)return "nature";
+  return "cozy";
+}
+function renderSpacesStore(){
+  var heading=$("#spacesHeading");
+  var filtered=SPACES.filter(function(sp){return activeSpaceCat==="all"||getSpaceCategory(sp)===activeSpaceCat;});
+  if(heading)heading.textContent="Rent a Study Space ("+filtered.length+" / "+SPACES.length+")";
+  var el=$("#spacesGrid");
+  if(!el)return;
+  el.innerHTML=filtered.map(function(sp){
+    var rented=state.rented.indexOf(sp.id)!==-1||sp.price===0;
+    var active=state.activeSpace===sp.id;
+    var label=active?"Inside Space":(rented?"Enter Space":("Rent ("+sp.price+" Gems)"));
+    var priceLabel=sp.price===0?"Free · Starter":(sp.price+" Gems");
+    return '<div class="space-card">'+
+      '<svg viewBox="0 0 420 184" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+sp.draw()+'</svg>'+
+      '<div class="space-body">'+
+        '<div>'+
+          '<div class="space-title">'+sp.name+'</div>'+
+          '<div class="mut small" style="margin-top:2px">'+sp.tag+'</div>'+
+          '<div class="mut small" style="margin-top:5px;font-size:11px;line-height:1.35">'+sp.desc+'</div>'+
+        '</div>'+
+        '<div class="space-price" style="margin-top:4px">'+priceLabel+'</div>'+
+        '<button type="button" class="btn '+(active?"alt":"")+'" style="padding:8px 12px;font-size:12px" data-space-action="'+sp.id+'">'+label+'</button>'+
+      '</div>'+
+    '</div>';
+  }).join("");
+
+  $$("[data-space-action]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var id=btn.getAttribute("data-space-action");
+      var sp=findSpace(id);
+      var rented=state.rented.indexOf(id)!==-1||sp.price===0;
+      if(!rented&&sp.price>0){
+        if((state.gems||0)<sp.price){showToast("Kulang ng Gems. Mag-GCash Top Up.");return;}
+        state.gems-=sp.price;
+        logLedger("rent_space",0,-sp.price,"Rented "+sp.name);
+        state.rented.push(id);
+        if(window.hvTrack)window.hvTrack("rent_space",{space_id:sp.id,space_name:sp.name,gems:sp.price});
+        showToast("Rented "+sp.name+"!");
+      }
+      state.activeSpace=id;
+      save();
+      renderSpacesStore();
+      renderActiveSpace();
+      goRoom("study");
+    });
+  });
+}
+
+var SPECIAL_FEATURES_33 = ['SF01: Mochi Companion Live Mood & Coffee Guard in Lobby', 'SF02: Instant 4-Door Sanctuary Routing (Study, Store, Apps, Rent)', 'SF03: Sanzo Wada 1933 Colorbook Combi Swatch Inspector', 'SF04: v1/v2 Warm Cozy vs. v3/v5 Sanzo Wada Live Era Switcher', 'SF05: Clean Daylight vs. Deep Sumi Dark Theme Engine', 'SF06: Dual-Currency Stars & Gems Wallet with Live Sync', 'SF07: GCash Top-Up Modal with Reference & Sender Tracker', 'SF08: 30-Day GCash App Pass Unlock + Bonus Gems/Stars', 'SF09: Ko-fi Full Website Direct Gateway', 'SF10: Daily Check-In Streak Engine (+3 Stars, +10 Gems)', 'SF11: On-Demand Milestone Bonus Booster (+10 Stars, +20 Gems)', 'SF12: Friend Referral Code Generator, Clipboard Copy & Reward Log', 'SF13: Board Passers Laureate Auto-Upgrade & Bonus Claim', 'SF14: Official PRC (prc.gov.ph) Verification Quick-Links', 'SF15: Virtual Certificate Builder with Print/PDF & HTML Export', 'SF16: 33 Curated Purpose Study Spaces (Zen, Nature, Space, Eras)', 'SF17: Always-Free Zen Garden Starter Sanctuary', 'SF18: Outer Space Acoustic Rule (No Faucet Drip in Space)', 'SF19: Space Atmosphere & Growth Meter (+10% & +15% Boosts)', 'SF20: Custom GIF, Image & Video Attachment per Space', 'SF21: Mochi GIF Presets + Custom Media Attachment & Reset', 'SF22: Mochi 3-Scene Mood & Lighting Cycler', 'SF23: 33 Rent a Thing Catalog (Sounds, Gear, Pets, Rides)', 'SF24: One-Tap Rent, Equip & Unequip Little Things in Space', 'SF25: Synthesized Web Audio Soundscape Engine (Birds, Rain & Lofi, Drip)', 'SF26: Visual Pomodoro Focus Ring with Start/Pause & Reset', 'SF27: Focus Session Completion Reward (+10 Stars & +15% Growth)', 'SF28: Interactive Study Task Checklist with Live Persistence', 'SF29: Real-Time Auto-Saved Study Session Scratchpad', 'SF30: Review Flashcards Deck with Prev/Next Navigation', 'SF31: Scan Your Review Batch Logger (Up to 10 Pages per Scan)', 'SF32: 7 Real Crisp Suite Apps with 24-Hour Rental & Preview', 'SF33: Live Second-by-Second App Rental Countdown & Auto-Expiry'];
+
+var FUTURISTIC_FEATURES_33 = ['AF01: Neural Focus Wave Cadence (Adaptive Deep-Work Pacing)', 'AF02: Quantum Space Time-Dilator (Micro vs. Macro Session Blocks)', 'AF03: Holographic Study Blueprint Projector (Auto-Outline Tasks)', 'AF04: Biometric Burnout Shield (Gentle Break & Rest Guard)', 'AF05: Chrono-Archive Memory Vault (Instant Past-Session Recall)', 'AF06: Multi-Verse Space Resonator (Blend Nature & Sci-Fi Ambience)', 'AF07: Zero-Gravity Desk Organizer (Clutter-Free Priority Stack)', 'AF08: Photon Lamp Circadian Shifter (Dawn to Midnight Glow)', 'AF09: Star-Map Syllabus Navigator (Topic-by-Topic Constellation)', 'AF10: Telepathic Flashcard Spaced-Repetition Engine', 'AF11: Holo-Scanner OCR Batch Compressor (10-Page Smart Stack)', 'AF12: Sub-Space Sound Isolation (Block Distraction Frequencies)', 'AF13: Astro-Weather Mood Telemetry (Calm, Spark, Deep, Rest)', 'AF14: Future House-Lot-Car Vision Planner (Goal Milestones)', 'AF15: Temporal Era Bridge (Seamless Past-Present-Future Shift)', 'AF16: Mochi AI Co-Pilot Companion (Smart Nudges & Encouragement)', 'AF17: Gem & Star Treasury Forecaster (Reward Growth Projection)', 'AF18: Instant GCash & Pass Quantum Sync (Wallet State Continuity)', 'AF19: Board Exam Readiness Radar (Topic Confidence Tracker)', 'AF20: Automated Laureate Certificate Minting (Printable & HTML)', 'AF21: Referral Wormhole Linker (One-Tap Friend Invite Boost)', 'AF22: Adaptive Pomodoro Flow State Lock (Distraction-Free Ring)', 'AF23: Exo-Planet Acoustic Filter (Space vs. Earth Sound Rules)', 'AF24: Living Space Growth Terraforming (+Growth Ecosystem)', 'AF25: Kinetic Gear Loadout Preset (Instant Study Setup)', 'AF26: Hologram Sticky Note Pinboard (Quick Scratchpad)', 'AF27: Deep-Focus Streak Reactor (Daily Consistency Multiplier)', 'AF28: Smart Quota Reset Clock (00:00 Asia/Manila Sync)', 'AF29: Cross-App Crisp Suite Portal (7 Apps Unified Launcher)', 'AF30: Live Rental Countdown Telemetry (Real-Time Expiry Watch)', 'AF31: Custom Media Holodeck (GIF, Image & Video Space Skins)', 'AF32: Sanzo Wada Spectral Matrix (1933 Colorbook + Dark Mode)', 'AF33: Offline LocalStorage Resilience Vault (Zero-Loss Save)'];
+
+var PET_RECEPTIONISTS_33 = ['PR01: Mochi (Rice Cake Spirit · Lobby & Matcha Greeter)', 'PR02: Sesame (Black Seed Companion · Wallet & GCash Guide)', 'PR03: Pip (Sunny Shiba Pup · Study Door & Focus Cheerleader)', 'PR04: Miso (Warm Tabby Cat · Cozy Notes & Purr Keeper)', 'PR05: Koko (Snowy Little Owl · Late-Night Review Warden)', 'PR06: Taro (Purple Dumpling Bunny · Flashcard Pace Buddy)', 'PR07: Boba (Tapioca Pearl Hamster · Break & Snack Guardian)', 'PR08: Yuzu (Citrus Finch · Morning Check-In Singer)', 'PR09: Pebble (Moss Garden Tortoise · Slow & Steady Timer Pacer)', 'PR10: Dewdrop (Frosted Axolotl · Zen & Calm Water Host)', 'PR11: Bramble (Forest Red Panda · Gubat & Tree Canopy Guide)', 'PR12: Sol (Golden Corgi · Sunny Deck & Energy Booster)', 'PR13: Nimbus (Cloud Puff Pomeranian · Soft Sky & Breeze Host)', 'PR14: Clover (Meadow Lop Rabbit · Spring & Fruit Garden Keeper)', 'PR15: Ember (Hearth Calico Cat · Rainy Lofi & Lamp Host)', 'PR16: Coral (Tidepool Otter · Sea Shore & Lake Dock Greeter)', 'PR17: Summit (Mountain Goat · High Peak & Cloud Sea Guide)', 'PR18: Nova (Starlight Chinchilla · Moon & Constellation Host)', 'PR19: Quasar (Nebula Fennec Fox · Deep Galaxy Navigator)', 'PR20: Canvas (Painterly Chameleon · Inside Oil Painting Curator)', 'PR21: Archive (Vintage Hound · Past Era & Parchment Steward)', 'PR22: Marble (Colonnade Gecko · Classical Courtyard Greeter)', 'PR23: Horizon (Skyline Lynx · Future House & Lot Vision Host)', 'PR24: Turbo (Cruiser Husky · Future Car & Highway Guide)', 'PR25: Quill (Library Barn Swallow · Reading Alcove Librarian)', 'PR26: Chalk (Classroom Hedgehog · Task & Syllabus Coach)', 'PR27: Ledger (Counting Squirrel · Stars & Gems Treasurer)', 'PR28: Laurel (Honor Roll Falcon · Board Exam Milestone Herald)', 'PR29: Beacon (Lantern Badger · Daily Streak Lighthouse Keeper)', 'PR30: Scanner (Page-Flip Lemur · 10-Page Review Batch Helper)', 'PR31: Holo (Prism Sugar Glider · GIF, Media & Space Skin Host)', 'PR32: Sumi (Inkwell Crow · Sanzo Wada Colorbook Archivist)', 'PR33: Vault (Anchor Pangolin · Offline Save & Quota Sentinel)'];
+var activeReceptionistIdx = 0;
+
+var PET_RECEPTIONISTS_META = [['Mochi', 'Rice Cake Spirit · Lobby & Matcha Greeter', '#FFFDF9', '#F4A07F', '#8FB89C', 'mochi'], ['Sesame', 'Black Seed Companion · Wallet & GCash Guide', '#3B3532', '#A89F91', '#E2A878', 'cat'], ['Pip', 'Sunny Shiba Pup · Study Door & Focus Cheerleader', '#E8A85C', '#FFF6E5', '#4A7058', 'dog'], ['Miso', 'Warm Tabby Cat · Cozy Notes & Purr Keeper', '#F2A663', '#FFE4C4', '#C85A32', 'cat'], ['Koko', 'Snowy Little Owl · Late-Night Review Warden', '#F5F7FA', '#E0B973', '#384A5E', 'owl'], ['Taro', 'Purple Dumpling Bunny · Flashcard Pace Buddy', '#C9A8E8', '#F3E5F5', '#6B5B95', 'bunny'], ['Boba', 'Tapioca Pearl Hamster · Break & Snack Guardian', '#E6C8A0', '#4A3525', '#C89B54', 'hamster'], ['Yuzu', 'Citrus Finch · Morning Check-In Singer', '#F7D358', '#FF8F00', '#5A7D66', 'bird'], ['Pebble', 'Moss Garden Tortoise · Slow & Steady Timer Pacer', '#6B8E78', '#A3C9A8', '#3B2F2A', 'turtle'], ['Dewdrop', 'Frosted Axolotl · Zen & Calm Water Host', '#F7B2BD', '#E06D85', '#5C6B73', 'axolotl'], ['Bramble', 'Forest Red Panda · Gubat & Tree Canopy Guide', '#C85A32', '#FFFDF9', '#4A7058', 'fox'], ['Sol', 'Golden Corgi · Sunny Deck & Energy Booster', '#E5A95C', '#FFFDF9', '#C89B54', 'dog'], ['Nimbus', 'Cloud Puff Pomeranian · Soft Sky & Breeze Host', '#FBF8F1', '#E6DFD3', '#5C6B73', 'dog'], ['Clover', 'Meadow Lop Rabbit · Spring & Fruit Garden Keeper', '#D7CCC8', '#8D6E63', '#5A7D66', 'bunny'], ['Ember', 'Hearth Calico Cat · Rainy Lofi & Lamp Host', '#F4A261', '#3B2F2A', '#C85A32', 'cat'], ['Coral', 'Tidepool Otter · Sea Shore & Lake Dock Greeter', '#8D6E63', '#D7CCC8', '#384A5E', 'otter'], ['Summit', 'Mountain Goat · High Peak & Cloud Sea Guide', '#ECEFF1', '#B0BEC5', '#5C6B73', 'goat'], ['Nova', 'Starlight Chinchilla · Moon & Constellation Host', '#CFD8DC', '#90A4AE', '#384A5E', 'bunny'], ['Quasar', 'Nebula Fennec Fox · Deep Galaxy Navigator', '#E8B878', '#FFF3E0', '#7E57C2', 'fox'], ['Canvas', 'Painterly Chameleon · Inside Oil Painting Curator', '#66BB6A', '#FFD54F', '#C85A32', 'chameleon'], ['Archive', 'Vintage Hound · Past Era & Parchment Steward', '#A1887F', '#5D4037', '#C89B54', 'dog'], ['Marble', 'Colonnade Gecko · Classical Courtyard Greeter', '#81C784', '#E8F5E9', '#5C6B73', 'gecko'], ['Horizon', 'Skyline Lynx · Future House & Lot Vision Host', '#B0BEC5', '#37474F', '#384A5E', 'cat'], ['Turbo', 'Cruiser Husky · Future Car & Highway Guide', '#90A4AE', '#FFFFFF', '#22D3EE', 'dog'], ['Quill', 'Library Barn Swallow · Reading Alcove Librarian', '#384A5E', '#FFF8E1', '#C85A32', 'bird'], ['Chalk', 'Classroom Hedgehog · Task & Syllabus Coach', '#8D6E63', '#F5E6D3', '#4A7058', 'hedgehog'], ['Ledger', 'Counting Squirrel · Stars & Gems Treasurer', '#C87A4B', '#F5E6D3', '#C89B54', 'squirrel'], ['Laurel', 'Honor Roll Falcon · Board Exam Milestone Herald', '#5D4037', '#FFF8E1', '#C89B54', 'bird'], ['Beacon', 'Lantern Badger · Daily Streak Lighthouse Keeper', '#37474F', '#FFFFFF', '#FFB74D', 'badger'], ['Scanner', 'Page-Flip Lemur · 10-Page Review Batch Helper', '#90A4AE', '#FFFFFF', '#4B6378', 'lemur'], ['Holo', 'Prism Sugar Glider · GIF, Media & Space Skin Host', '#B0BEC5', '#FFFDF9', '#7E57C2', 'glider'], ['Sumi', 'Inkwell Crow · Sanzo Wada Colorbook Archivist', '#2A2623', '#5C6B73', '#C85A32', 'bird'], ['Vault', 'Anchor Pangolin · Offline Save & Quota Sentinel', '#8D7B68', '#D7CCC8', '#384A5E', 'pangolin']];
+
+function getPetAvatarSvg(idx, size){
+  var s = size || 44;
+  var total = PET_RECEPTIONISTS_META.length;
+  var normIdx = ((idx % total) + total) % total;
+  var m = PET_RECEPTIONISTS_META[normIdx];
+  var name = m[0], role = m[1], bodyCol = m[2], accCol = m[3], ringCol = m[4], kind = m[5];
+
+  var ears = '';
+  if(kind === 'cat' || kind === 'fox' || kind === 'glider'){
+    ears = '<polygon points="10,20 15,7 22,17" fill="'+bodyCol+'" stroke="#2A2623" stroke-width="1.5"/>' +
+           '<polygon points="38,20 33,7 26,17" fill="'+bodyCol+'" stroke="#2A2623" stroke-width="1.5"/>' +
+           '<polygon points="13,18 16,10 20,17" fill="'+accCol+'"/>' +
+           '<polygon points="35,18 32,10 28,17" fill="'+accCol+'"/>';
+  }else if(kind === 'bunny'){
+    ears = '<ellipse cx="17" cy="10" rx="4.2" ry="9.5" fill="'+bodyCol+'" stroke="#2A2623" stroke-width="1.4"/>' +
+           '<ellipse cx="31" cy="10" rx="4.2" ry="9.5" fill="'+bodyCol+'" stroke="#2A2623" stroke-width="1.4"/>' +
+           '<ellipse cx="17" cy="11" rx="2" ry="6" fill="'+accCol+'"/>' +
+           '<ellipse cx="31" cy="11" rx="2" ry="6" fill="'+accCol+'"/>';
+  }else if(kind === 'dog' || kind === 'otter' || kind === 'lemur'){
+    ears = '<ellipse cx="10" cy="23" rx="5" ry="9" fill="'+accCol+'" stroke="#2A2623" stroke-width="1.4"/>' +
+           '<ellipse cx="38" cy="23" rx="5" ry="9" fill="'+accCol+'" stroke="#2A2623" stroke-width="1.4"/>';
+  }else if(kind === 'bird' || kind === 'owl'){
+    ears = '<polygon points="14,15 19,10 22,16" fill="'+accCol+'"/>' +
+           '<polygon points="34,15 29,10 26,16" fill="'+accCol+'"/>';
+  }else if(kind === 'axolotl'){
+    ears = '<path d="M9,19 L4,15 M9,24 L3,24 M9,29 L4,33" stroke="'+accCol+'" stroke-width="2.5" stroke-linecap="round"/>' +
+           '<path d="M39,19 L44,15 M39,24 L45,24 M39,29 L44,33" stroke="'+accCol+'" stroke-width="2.5" stroke-linecap="round"/>';
+  }else if(kind === 'turtle' || kind === 'pangolin'){
+    ears = '<path d="M11,21 Q24,10 37,21" fill="'+accCol+'" stroke="#2A2623" stroke-width="1.4"/>';
+  }else if(kind === 'goat'){
+    ears = '<path d="M15,15 Q11,7 16,6" stroke="#8D6E63" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+           '<path d="M33,15 Q37,7 32,6" stroke="#8D6E63" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  }else{
+    ears = '<circle cx="13" cy="14" r="5" fill="'+accCol+'" stroke="#2A2623" stroke-width="1.3"/>' +
+           '<circle cx="35" cy="14" r="5" fill="'+accCol+'" stroke="#2A2623" stroke-width="1.3"/>';
+  }
+
+  var propBadge = '';
+  var mod = normIdx % 6;
+  if(mod === 0){
+    // Leaf / matcha sprout on head
+    propBadge = '<path d="M24,11 Q28,5 32,9 Q28,13 24,11 Z" fill="#5A7D66" stroke="#2A2623" stroke-width="1.1"/>';
+  }else if(mod === 1){
+    // Round glasses
+    propBadge = '<circle cx="19" cy="23" r="4.4" fill="none" stroke="#2A2623" stroke-width="1.2"/>' +
+                '<circle cx="29" cy="23" r="4.4" fill="none" stroke="#2A2623" stroke-width="1.2"/>' +
+                '<line x1="23.4" y1="23" x2="24.6" y2="23" stroke="#2A2623" stroke-width="1.2"/>';
+  }else if(mod === 2){
+    // Starry headband / halo mark
+    propBadge = '<circle cx="24" cy="9" r="2.2" fill="#F59E0B" stroke="#2A2623" stroke-width="0.9"/>';
+  }else if(mod === 3){
+    // Cozy scarf / collar
+    propBadge = '<path d="M15,37 Q24,42 33,37" stroke="#C85A32" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+  }else if(mod === 4){
+    // Ribbon bow
+    propBadge = '<polygon points="24,12 19,9 19,15" fill="#E06D85" stroke="#2A2623" stroke-width="1"/>' +
+                '<polygon points="24,12 29,9 29,15" fill="#E06D85" stroke="#2A2623" stroke-width="1"/>' +
+                '<circle cx="24" cy="12" r="1.8" fill="#FFFDF9"/>';
+  }else{
+    // Lantern / badge dot
+    propBadge = '<circle cx="36" cy="36" r="4.5" fill="#FFB74D" stroke="#2A2623" stroke-width="1.1"/>';
+  }
+
+  var beakOrNose = (kind === 'bird' || kind === 'owl')
+    ? '<polygon points="24,25 21,29 27,29" fill="#F59E0B"/>'
+    : '<ellipse cx="24" cy="26" rx="2.6" ry="2" fill="#2A2623"/>';
+
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48" style="width:'+s+'px;height:'+s+'px;flex:none;border-radius:14px;background:'+ringCol+'22;border:1.5px solid '+ringCol+'" role="img" aria-label="'+name+' - '+role+'">' +
+    ears +
+    '<circle cx="24" cy="25" r="14.5" fill="'+bodyCol+'" stroke="#2A2623" stroke-width="1.6"/>' +
+    propBadge +
+    '<circle cx="19" cy="23" r="2.2" fill="#2A2623"/>' +
+    '<circle cx="29" cy="23" r="2.2" fill="#2A2623"/>' +
+    '<circle cx="18.3" cy="22.3" r="0.8" fill="#FFFFFF"/>' +
+    '<circle cx="28.3" cy="22.3" r="0.8" fill="#FFFFFF"/>' +
+    '<ellipse cx="14.5" cy="27.5" rx="3" ry="1.8" fill="#FF9E87" opacity=".75"/>' +
+    '<ellipse cx="33.5" cy="27.5" rx="3" ry="1.8" fill="#FF9E87" opacity=".75"/>' +
+    beakOrNose +
+    '<path d="M20.5,30.5 Q24,33.5 27.5,30.5" stroke="#2A2623" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+    '</svg>';
+}
+function setActiveReceptionist(idx, notify){
+  var totalR = PET_RECEPTIONISTS_33.length;
+  activeReceptionistIdx = ((idx % totalR) + totalR) % totalR;
+  var rName = PET_RECEPTIONISTS_33[activeReceptionistIdx];
+  var badge = $("#activeReceptionistBadge");
+  var note = $("#activeReceptionistNote");
+  var lobbyBadge = $("#lobbyDutyReceptionistBadge");
+  var studyBar = $("#studyDutyReceptionistBar");
+  var shortLabel = "PR #" + (activeReceptionistIdx + 1) + " · " + rName.split(":")[1].split("(")[0].trim();
+  if(badge) badge.textContent = "PR #" + (activeReceptionistIdx + 1) + " · " + rName;
+  if(note) note.textContent = "Naka-duty ngayon sa lobby at spaces: " + rName + " (kasama pa rin sina Mochi at Sesame!).";
+  if(lobbyBadge) lobbyBadge.textContent = shortLabel;
+  if(studyBar) studyBar.textContent = "On Duty Receptionist: " + rName;
+  var lobbyCardAvatar = $("#lobbyDutyReceptionistAvatar");
+  var lobbyShowcase = $("#lobbyReceptionistShowcase");
+  if(lobbyCardAvatar) lobbyCardAvatar.outerHTML = '<span id="lobbyDutyReceptionistAvatar" style="display:inline-flex">' + getPetAvatarSvg(activeReceptionistIdx, 44) + '</span>';
+  if(lobbyShowcase){
+    var mMeta = PET_RECEPTIONISTS_META[activeReceptionistIdx] || PET_RECEPTIONISTS_META[0];
+    lobbyShowcase.innerHTML =
+      getPetAvatarSvg(activeReceptionistIdx, 52) +
+      '<div style="flex:1;min-width:0">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+          '<strong style="font-size:13px">PR #'+(activeReceptionistIdx+1)+' · '+mMeta[0]+'</strong>' +
+          '<button type="button" class="mini-btn" id="lobbyCycleReceptionistBtn" style="padding:4px 9px;font-size:10px">Next PR</button>' +
+        '</div>' +
+        '<div class="mut small" style="font-size:11px;line-height:1.3">'+mMeta[1]+'</div>' +
+      '</div>';
+    var lCycle = $("#lobbyCycleReceptionistBtn");
+    if(lCycle) lCycle.addEventListener("click", function(){ setActiveReceptionist(activeReceptionistIdx + 1, true); });
+  }
+  renderPetReceptionists33();
+  if(notify) showToast("Receptionist: " + rName);
+}
+
+function renderPetReceptionists33(){
+  var el = $("#petReceptionists33List");
+  if(!el) return;
+  el.innerHTML = PET_RECEPTIONISTS_33.map(function(pr, i){
+    var isDuty = (i === activeReceptionistIdx);
+    return '<div class="feat-chip" style="display:flex;justify-content:space-between;align-items:center;gap:8px;'+(isDuty?'border-color:var(--acc);font-weight:700;':'')+'">' +
+      '<span style="display:flex;align-items:center;gap:8px;min-width:0">' +
+        getPetAvatarSvg(i, 36) +
+        '<span style="line-height:1.3"><strong>PR #'+(i+1)+'</strong> · '+pr+'</span>' +
+      '</span>' +
+      '<button type="button" class="mini-btn" data-pr-idx="'+i+'" style="padding:4px 9px;font-size:10px;flex:none">'+(isDuty?'On Duty':'Call')+'</button>' +
+    '</div>';
+  }).join("");
+
+  $$("[data-pr-idx]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var i = Number(btn.getAttribute("data-pr-idx"));
+      setActiveReceptionist(i, true);
+    });
+  });
+}
+
+function renderFuturisticFeatures33(){
+  var el = $("#futuristicFeatures33List");
+  if(!el) return;
+  el.innerHTML = FUTURISTIC_FEATURES_33.map(function(af, i){
+    return '<div class="feat-chip"><strong>AF #'+(i+1)+'</strong> · '+af+'</div>';
+  }).join("");
+}
+
+function renderSpecialFeatures33(){
+  var el = $("#specialFeatures33List");
+  if(!el) return;
+  el.innerHTML = SPECIAL_FEATURES_33.map(function(sf, i){
+    return '<div class="feat-chip"><strong>SF #'+(i+1)+'</strong> · '+sf+'</div>';
+  }).join("");
+}
+
+function renderHubFeatures33(){
+  var el=$("#hubFeatures33List");
+  if(!el||typeof HUB_FEATURES_33==="undefined")return;
+  el.innerHTML=HUB_FEATURES_33.map(function(f,i){
+    return '<div class="feat-chip"><strong>#'+(i+1)+'</strong> · '+f+'</div>';
+  }).join("");
+}
+
+var activeAppCat="all";
+function renderAppsWithRent(){
+  var ah=$("#appsHeading");
+  var filtered=APPS.filter(function(a){return activeAppCat==="all"||a.cat===activeAppCat;});
+  if(ah)ah.textContent="Our Signature Apps ("+filtered.length+" / "+APPS.length+")";
+  var el=$("#cleanAppGrid");
+  if(!el)return;
+  var now=Date.now();
+  el.innerHTML=filtered.map(function(a){
+    var idx=APPS.indexOf(a);
+    var expTs=getAppExpiry(a.name);
+    var hasPass=!!state.appPassActive;
+    var isRented=hasPass||(expTs!==null);
+    var rentCost=a.rentGems||20;
+    var statusBadge="",subTimerLine="";
+    if(hasPass){
+      statusBadge='<span class="app-cat-pill">★ Unlocked · 30d Pass</span>';
+      subTimerLine='Active Pass · Ready anytime';
+    }else if(expTs!==null){
+      var rem=Math.max(0,expTs-now);
+      statusBadge='<span class="app-cat-pill">★ Rented · <span class="app-live-timer" data-exp="'+expTs+'">'+formatRemainingTime(rem)+'</span></span>';
+      subTimerLine='Exp: '+formatExpirationDate(expTs);
+    }else{
+      statusBadge='<span class="app-red-badge">'+a.badge+'</span>';
+      subTimerLine='Direct Open or Rent 24h ('+rentCost+' Gems)';
+    }
+    return '<article class="app-hero-card">'+
+      '<div class="app-card-top">'+
+        '<div class="app-icon-pill" aria-hidden="true">'+(a.icon||"✨")+'</div>'+
+        '<div style="flex:1;min-width:0">'+
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">'+
+            '<strong style="font-size:15.5px;line-height:1.25">#'+(idx+1)+' · '+a.name+'</strong>'+
+            statusBadge+
+          '</div>'+
+          '<div class="mut small" style="margin-top:4px;line-height:1.35">'+(a.desc||a.group)+'</div>'+
+        '</div>'+
+      '</div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line)">'+
+        '<span class="mut small" style="font-size:11px">'+a.group+' · '+subTimerLine+'</span>'+
+        '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+
+          '<a class="btn-red" href="'+a.url+'" target="_blank" rel="noopener noreferrer">Open App ↗</a>'+
+          (isRented
+            ? '<span class="mini-btn" style="background:var(--soft);cursor:default">Unlocked</span>'
+            : '<button type="button" class="btn-yg" data-rent-app="'+idx+'">Rent 24h ('+rentCost+' Gems)</button>')+
+        '</div>'+
+      '</div>'+
+    '</article>';
+  }).join("");
+
+  $$("[data-rent-app]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var idx=Number(btn.getAttribute("data-rent-app"));
+      var appObj=APPS[idx];
+      if(!appObj)return;
+      var cost=appObj.rentGems||20;
+      if((state.gems||0)<cost){
+        showToast("Kulang ng Gems. Mag-GCash Top Up.");
+        return;
+      }
+      state.gems-=cost;
+      logLedger("rent_app",0,-cost,"Rented "+appObj.name+" (24h)");
+      state.rentedApps[appObj.name]=Date.now()+APP_RENT_DURATION_MS;
+      save();
+      renderAppsWithRent();
+      renderHubFeatures33();
+      if(window.hvTrack)window.hvTrack("rent_app",{app_id:appObj.id,app_name:appObj.name,gems:cost});
+      showToast("Rented "+appObj.name+" (24h)");
+    });
+  });
+}
+
+$$("[data-app-cat]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    activeAppCat=btn.getAttribute("data-app-cat")||"all";
+    $$("[data-app-cat]").forEach(function(x){x.setAttribute("aria-selected",String(x===btn));});
+    renderAppsWithRent();
+  });
+});
+
+setInterval(function(){
+  var spans=$$(".app-live-timer");
+  if(!spans.length)return;
+  var now=Date.now(),anyExpired=false;
+  spans.forEach(function(sp){
+    var exp=Number(sp.getAttribute("data-exp")||"0");
+    var rem=exp-now;
+    if(rem<=0){anyExpired=true;sp.textContent="00:00:00";}
+    else{sp.textContent=formatRemainingTime(rem);}
+  });
+  if(anyExpired){
+    for(var k in state.rentedApps){
+      if(Object.prototype.hasOwnProperty.call(state.rentedApps,k)&&state.rentedApps[k]<=now){
+        delete state.rentedApps[k];
+      }
+    }
+    save();
+    renderAppsWithRent();
+renderHubFeatures33();
+  }
+},1000);
+
+// Timer
+var total=1500,left=1500,iv=null;
+function drawClock(){
+  var m=Math.floor(left/60),s=left%60;
+  if($("#clock"))$("#clock").textContent=m+":"+(s<10?"0"+s:String(s));
+  if($("#ring"))$("#ring").style.setProperty("--p",(((total-left)/total)*100)+"%");
+}
+if($("#start"))$("#start").addEventListener("click",function(){
+  var b=this;
+  if(iv){clearInterval(iv);iv=null;b.textContent="Start Focus";return;}
+  b.textContent="Pause";
+  iv=setInterval(function(){
+    left=Math.max(0,left-1);drawClock();
+    if(left===0){
+      clearInterval(iv);iv=null;b.textContent="Start Focus";
+      state.stars=(state.stars||0)+10;
+      state.growth=Math.min(100,(state.growth||30)+15);
+      save();renderActiveSpace();if(window.hvTrack)window.hvTrack("focus_complete",{minutes:Math.round(total/60),space:state.activeSpace});
+      showToast("Focus done! +10 Stars");
+    }
+  },1000);
+});
+if($("#resetTimerBtn"))$("#resetTimerBtn").addEventListener("click",function(){
+  if(iv){clearInterval(iv);iv=null;}
+  left=total;if($("#start"))$("#start").textContent="Start Focus";drawClock();
+});
+
+// Tasks, Notes, Flashcards
+$$(".seg button").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var t=btn.getAttribute("data-t");
+    $$(".seg button").forEach(function(x){x.setAttribute("aria-selected",String(x===btn));});
+    ["tasks","notes","cards"].forEach(function(k){var p=$("#p-"+k);if(p)p.hidden=(k!==t);});
+  });
+});
+function renderTasks(){
+  var el=$("#taskList");if(!el)return;
+  el.innerHTML=state.tasks.map(function(t,i){
+    return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0">'+
+      '<label style="flex:1;margin:0"><input type="checkbox" data-ti="'+i+'"'+(t.done?" checked":"")+'> <span>'+t.text+'</span></label>'+
+      '<button type="button" class="mini-btn" data-tdel="'+i+'" style="padding:4px 8px;font-size:11px">Del</button>'+
+    '</div>';
+  }).join("");
+  $$("[data-ti]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      var i=Number(cb.getAttribute("data-ti"));
+      if(state.tasks[i]){
+        var wasDone=!!state.tasks[i].done;
+        state.tasks[i].done=cb.checked;
+        if(!wasDone&&cb.checked&&!state.tasks[i].rewarded){
+          state.tasks[i].rewarded=true;
+          state.stars=(state.stars||0)+2;
+          state.gems=(state.gems||0)+5;
+          logLedger("task",2,5,"Task done: "+state.tasks[i].text);
+          showToast("Task completed! +2 Stars & +5 Gems");
+        }
+        save();renderCheckinPanel();renderLedgerPanel();
+      }
+    });
+  });
+  $$("[data-tdel]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var i=Number(btn.getAttribute("data-tdel"));
+      if(state.tasks[i]){state.tasks.splice(i,1);save();renderTasks();renderCheckinPanel();}
+    });
+  });
+}
+if($("#addTaskBtn"))$("#addTaskBtn").addEventListener("click",function(){
+  var inp=$("#newTaskInput");if(!inp)return;
+  var v=inp.value.trim();if(!v)return;
+  state.tasks.push({text:v,done:false});inp.value="";save();renderTasks();
+});
+if($("#notesArea")){
+  $("#notesArea").value=state.notes||"";
+  $("#notesArea").addEventListener("input",function(){state.notes=$("#notesArea").value;save();});
+}
+var cIdx=0;
+function renderCard(){
+  var c=state.cards[cIdx]||state.cards[0];if(!c)return;
+  if($("#fcFront"))$("#fcFront").textContent=c.front;
+  if($("#fcBack"))$("#fcBack").textContent=c.back;
+}
+if($("#prevCardBtn"))$("#prevCardBtn").addEventListener("click",function(){cIdx=(cIdx-1+state.cards.length)%state.cards.length;renderCard();});
+if($("#nextCardBtn"))$("#nextCardBtn").addEventListener("click",function(){cIdx=(cIdx+1)%state.cards.length;renderCard();});
+
+// Check-in, Scan, Awards, Invite, Topup
+function todayKey(){
+  try{
+    return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Manila",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  }catch(e){
+    var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  }
+}
+function logLedger(type,deltaStars,deltaGems,note){
+  if(!Array.isArray(state.ledger))state.ledger=[];
+  state.ledger.unshift({
+    ts:new Date().toISOString(),
+    type:type,
+    stars:deltaStars||0,
+    gems:deltaGems||0,
+    note:note||""
+  });
+  if(state.ledger.length>40)state.ledger=state.ledger.slice(0,40);
+}
+function renderCheckinPanel(){
+  var already=(state.lastCheckinDay===todayKey());
+  var completedTasks=(state.tasks||[]).filter(function(x){return x&&x.done;}).length;
+  var scansCount=(state.scanBatches||[]).length;
+  var claimed=state.milestoneBonusCount||0;
+  var needed=(claimed+1)*2;
+  var curProg=completedTasks+scansCount;
+  if($("#checkinStatusText"))$("#checkinStatusText").textContent="Streak: "+(state.checkinStreak||0)+"d · Milestone: "+claimed+"x (Progress: "+Math.min(curProg,needed)+"/"+needed+" tasks/scans) · "+(already?"Checked in na ngayon!":"Ready ang Daily Check-In (+3 Stars, +10 Gems).");
+  if($("#claimDailyCheckinBtn")){$("#claimDailyCheckinBtn").disabled=already;$("#claimDailyCheckinBtn").textContent=already?"Checked In Today":"Daily Check-In (+3 Stars, +10 Gems)";}
+}
+function renderScanReviewPanel(){
+  var count=state.scanBatches.length;
+  if($("#scanQuotaLabel"))$("#scanQuotaLabel").textContent="Limit: 10 pages kada scan · Na-scan: "+count+" scan(s) ("+(count*10)+" pages capacity)";
+  if($("#scanHistorySummary")){
+    if(!count)$("#scanHistorySummary").textContent="Wala pang na-scan na review batch ngayon.";
+    else{var last=state.scanBatches[count-1];$("#scanHistorySummary").textContent="Latest Scan #"+count+": "+(last.topic||"Review Notes")+" ("+last.pages+"/10 pages)";}
+  }
+}
+function renderAwardAndCert(){
+  var passed=!!state.boardPassed;
+  var exam=(state.boardExamName||"").trim()||"Board Licensure Examination";
+  var resDate=(state.boardResultDate||"").trim()||"Official Result Recorded";
+  if($("#boardPassedCheckbox"))$("#boardPassedCheckbox").checked=passed;
+  if($("#boardExamNameInput")&&document.activeElement!==$("#boardExamNameInput"))$("#boardExamNameInput").value=state.boardExamName||"";
+  if($("#boardResultDateInput")&&document.activeElement!==$("#boardResultDateInput"))$("#boardResultDateInput").value=state.boardResultDate||"";
+  if($("#awardTierTag"))$("#awardTierTag").textContent=passed?"Tier: Official Board Passer Laureate":"Tier: Board Review & Preparation";
+  if($("#awardTitleText"))$("#awardTitleText").textContent=passed?("Awarded: "+exam+" Passer"):"Board Passers Honor Roll";
+  if($("#awardRewardBadge"))$("#awardRewardBadge").textContent=passed?("PASSED · "+resDate):"Status: In Review · Verify via prc.gov.ph";
+  if($("#certHeaderLabel"))$("#certHeaderLabel").textContent=passed?"VIRTUAL BOARD PASSER CERTIFICATE":"VIRTUAL STUDY MILESTONE CARD";
+  if($("#certMainTitle"))$("#certMainTitle").textContent=passed?("Certificate of Recognition: "+exam+" Passer"):("Aspirant Progress Card: "+exam);
+  if($("#certBodyText"))$("#certBodyText").textContent=passed?("Kinikilala ang pagpasa sa "+exam+" ("+resDate+")."):"Patuloy ang iyong paghahanda para sa "+exam+".";
+}
+function renderInviteSection(){
+  if($("#inviteCountSummary"))$("#inviteCountSummary").textContent="Invites Logged: "+(state.invitesCount||0)+" · Earned: "+(state.inviteEarnedStars||0)+" Stars & "+(state.inviteEarnedGems||0)+" Gems";
+}
+function renderAppPassStatus(){
+  if($("#appPassStatus"))$("#appPassStatus").textContent=state.appPassActive?"Status: Active App Pass (30 Days Unlocked)":"Status: Standard Access (GCash App Pass available)";
+}
+
+// Event bindings
+if($("#themeCleanBtn"))$("#themeCleanBtn").addEventListener("click",function(){applyTheme("clean");});
+if($("#themeDarkBtn"))$("#themeDarkBtn").addEventListener("click",function(){applyTheme("dark");});
+$$(".nav button").forEach(function(b){b.addEventListener("click",function(){goRoom(b.getAttribute("data-v"));});});
+$$("[data-go]").forEach(function(b){b.addEventListener("click",function(){goRoom(b.getAttribute("data-go"));});});
+if($("#goStudyFromLobbyBtn"))$("#goStudyFromLobbyBtn").addEventListener("click",function(){goRoom("study");});
+if($("#goRentFromLobbyBtn"))$("#goRentFromLobbyBtn").addEventListener("click",function(){goRoom("store");});
+if($("#lobbyDoor1Btn"))$("#lobbyDoor1Btn").addEventListener("click",function(){goRoom("study");});
+if($("#lobbyDoor2Btn"))$("#lobbyDoor2Btn").addEventListener("click",function(){goRoom("store");});
+if($("#lobbyDoor3Btn"))$("#lobbyDoor3Btn").addEventListener("click",function(){goRoom("apps");});
+if($("#lobbyDoor4Btn"))$("#lobbyDoor4Btn").addEventListener("click",function(){goRoom("store");});
+if($("#cycleMochiSceneBtn"))$("#cycleMochiSceneBtn").addEventListener("click",function(){state.mochiIdx=((state.mochiIdx||0)+1)%MOCHI_SCENES.length;save();renderMochiLobby();});
+if($("#waterSpaceBtn"))$("#waterSpaceBtn").addEventListener("click",function(){state.growth=Math.min(100,(state.growth||30)+10);save();renderActiveSpace();showToast("Space atmosphere +10%");});
+
+if($("#sndBirdsBtn"))$("#sndBirdsBtn").addEventListener("click",function(){applyAmbientSound("birds",true);});
+if($("#sndRainLofiBtn"))$("#sndRainLofiBtn").addEventListener("click",function(){applyAmbientSound("rain-lofi",true);});
+if($("#sndDripBtn"))$("#sndDripBtn").addEventListener("click",function(){applyAmbientSound("drip",true);});
+if($("#sndOffBtn"))$("#sndOffBtn").addEventListener("click",function(){applyAmbientSound("off",true);});
+
+$$("[data-mochi-gif]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var g=btn.getAttribute("data-mochi-gif");if(!g)return;
+    attachedMochiUrl=g;attachedMochiIsVideo=false;
+    renderAttachedMedia($("#mochiMediaHost"),$("#mochiLobbySvg"),attachedMochiUrl,false);
+    if($("#clearMochiAttachBtn"))$("#clearMochiAttachBtn").hidden=false;
+    showToast("Loaded "+g);
+  });
+});
+if($("#mochiAttachInput"))$("#mochiAttachInput").addEventListener("change",function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  attachedMochiUrl=URL.createObjectURL(f);attachedMochiIsVideo=/^video\//i.test(f.type);
+  renderAttachedMedia($("#mochiMediaHost"),$("#mochiLobbySvg"),attachedMochiUrl,attachedMochiIsVideo);
+  if($("#clearMochiAttachBtn"))$("#clearMochiAttachBtn").hidden=false;
+  showToast("Mochi media attached!");e.target.value="";
+});
+if($("#clearMochiAttachBtn"))$("#clearMochiAttachBtn").addEventListener("click",function(){
+  attachedMochiUrl="";attachedMochiIsVideo=false;
+  renderAttachedMedia($("#mochiMediaHost"),$("#mochiLobbySvg"),"",false);
+  this.hidden=true;showToast("Back to default Mochi scene");
+});
+if($("#spaceAttachInput"))$("#spaceAttachInput").addEventListener("change",function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  var spId=state.activeSpace||"zen-garden";
+  attachedSpaceMap[spId]={url:URL.createObjectURL(f),isVideo:/^video\//i.test(f.type)};
+  renderActiveSpace();showToast("Space media attached!");e.target.value="";
+});
+
+if($("#claimDailyCheckinBtn"))$("#claimDailyCheckinBtn").addEventListener("click",function(){
+  var t=todayKey();if(state.lastCheckinDay===t){showToast("Na-claim mo na ang Daily Check-In ngayon (Asia/Manila).");return;}
+  state.lastCheckinDay=t;state.checkinStreak=(state.checkinStreak||0)+1;
+  state.checkinUnlockedAllApps=false;
+  state.stars=(state.stars||0)+3;state.gems=(state.gems||0)+10;
+  logLedger("checkin",3,10,"Daily Check-In ("+t+")");
+  save();renderCheckinPanel();renderAppsWithRent();renderLedgerPanel();if(window.hvTrack)window.hvTrack("daily_checkin",{streak:state.checkinStreak});
+  showToast("Daily Check-In! +3 Stars & +10 Gems");
+});
+if($("#claimMilestoneBonusBtn"))$("#claimMilestoneBonusBtn").addEventListener("click",function(){
+  var completedTasks=(state.tasks||[]).filter(function(x){return x&&x.done;}).length;
+  var scansCount=(state.scanBatches||[]).length;
+  var earnedMilestones=state.milestoneBonusCount||0;
+  var eligibleMilestones=Math.floor((completedTasks+scansCount)/2);
+  if(eligibleMilestones<=earnedMilestones){
+    showToast("Tapusin muna ang 2 tasks/scans kada 1 Milestone Bonus ("+earnedMilestones+" claimed).");
+    return;
+  }
+  state.milestoneBonusCount=earnedMilestones+1;
+  state.stars=(state.stars||0)+10;state.gems=(state.gems||0)+20;
+  logLedger("milestone",10,20,"Milestone #"+state.milestoneBonusCount);
+  save();renderCheckinPanel();renderLedgerPanel();showToast("Milestone bonus! +10 Stars & +20 Gems");
+});
+
+if($("#scanReviewFileInput"))$("#scanReviewFileInput").addEventListener("change",function(e){
+  var files=e.target.files?Array.prototype.slice.call(e.target.files):[];if(!files.length)return;
+  var pages=Math.min(10,files.length);
+  var topic=($("#scanTopicInput")&&$("#scanTopicInput").value.trim())||files[0].name;
+  state.scanBatches.push({topic:topic,pages:pages});
+  save();renderScanReviewPanel();showToast("Na-scan ang "+pages+" page(s)");e.target.value="";
+});
+if($("#logScanBatchBtn"))$("#logScanBatchBtn").addEventListener("click",function(){
+  var topic=($("#scanTopicInput")&&$("#scanTopicInput").value.trim())||"Review Sheet Batch";
+  state.scanBatches.push({topic:topic,pages:10});
+  if($("#scanTopicInput"))$("#scanTopicInput").value="";
+  save();renderScanReviewPanel();showToast("Logged 1 Scan (10 pages)");
+});
+
+if($("#openAwardsBtn"))$("#openAwardsBtn").addEventListener("click",function(){goRoom("awards");});
+if($("#boardPassedCheckbox"))$("#boardPassedCheckbox").addEventListener("change",function(){
+  state.boardPassed=!!this.checked;
+  if(state.boardPassed&&!state.boardPassBonusClaimed){
+    state.boardPassBonusClaimed=true;state.gems=(state.gems||0)+150;state.stars=(state.stars||0)+50;
+    showToast("Board Passer Award unlocked! +150 Gems & +50 Stars");
+  }
+  save();renderAwardAndCert();
+});
+if($("#boardExamNameInput"))$("#boardExamNameInput").addEventListener("input",function(){state.boardExamName=this.value;save();renderAwardAndCert();});
+if($("#boardResultDateInput"))$("#boardResultDateInput").addEventListener("input",function(){state.boardResultDate=this.value;save();renderAwardAndCert();});
+if($("#printCertBtn"))$("#printCertBtn").addEventListener("click",function(){window.print();});
+if($("#downloadCertBtn"))$("#downloadCertBtn").addEventListener("click",function(){
+  var exam=(state.boardExamName||"").trim()||"Board Licensure Examination";
+  var htmlDoc="<!DOCTYPE html><html><head><meta charset='utf-8'><title>Certificate</title></head><body style='font-family:Georgia,serif;padding:40px;text-align:center'><h1>"+exam+"</h1><p>Virtual Recognition Card · Verify via prc.gov.ph</p></body></html>";
+  var blob=new Blob([htmlDoc],{type:"text/html;charset=utf-8"});
+  var u=URL.createObjectURL(blob);var a=document.createElement("a");a.href=u;a.download="virtual-certificate.html";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);
+});
+
+if($("#openInviteBtn"))$("#openInviteBtn").addEventListener("click",function(){goRoom("invite");});
+if($("#copyInviteCodeBtn"))$("#copyInviteCodeBtn").addEventListener("click",function(){
+  var code=($("#inviteCodeDisplay")&&$("#inviteCodeDisplay").value)||"MOCHI-STUDY-2026";
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).catch(function(){});
+  showToast("Copied: "+code);
+});
+if($("#claimInviteRewardBtn"))$("#claimInviteRewardBtn").addEventListener("click",function(){
+  state.invitesCount=(state.invitesCount||0)+1;
+  state.inviteEarnedStars=(state.inviteEarnedStars||0)+10;
+  state.inviteEarnedGems=(state.inviteEarnedGems||0)+25;
+  state.stars=(state.stars||0)+10;state.gems=(state.gems||0)+25;
+  logLedger("invite",10,25,"Friend invite #"+state.invitesCount);
+  save();renderInviteSection();renderLedgerPanel();showToast("+10 Stars & +25 Gems!");
+});
+
+if($("#openTopupBtn"))$("#openTopupBtn").addEventListener("click",function(){if($("#topupModal"))$("#topupModal").classList.add("on");});
+if($("#closeTopupBtn"))$("#closeTopupBtn").addEventListener("click",function(){if($("#topupModal"))$("#topupModal").classList.remove("on");});
+if($("#addGems100Btn"))$("#addGems100Btn").addEventListener("click",function(){
+  var ref1=($("#gcashRefInput")&&$("#gcashRefInput").value.trim())||"GCash";
+  state.gems=(state.gems||0)+100;logLedger("topup",0,100,"Top-up +100 Gems ("+ref1+")");save();renderSpacesStore();renderAppsWithRent();renderLedgerPanel();
+  if($("#topupModal"))$("#topupModal").classList.remove("on");if(window.hvTrack)window.hvTrack("topup_gcash",{package:"gems100",gems:100});
+  showToast("GCash Top Up: +100 Gems");
+});
+if($("#addGems250Btn"))$("#addGems250Btn").addEventListener("click",function(){
+  var ref2=($("#gcashRefInput")&&$("#gcashRefInput").value.trim())||"GCash";
+  state.gems=(state.gems||0)+250;state.stars=(state.stars||0)+25;logLedger("topup",25,250,"Top-up +250 Gems & +25 Stars ("+ref2+")");save();renderSpacesStore();renderAppsWithRent();renderLedgerPanel();
+  if($("#topupModal"))$("#topupModal").classList.remove("on");if(window.hvTrack)window.hvTrack("topup_gcash",{package:"gems250",gems:250,stars:25});
+  showToast("GCash Top Up: +250 Gems & +25 Stars");
+});
+if($("#rentAppPassBtn"))$("#rentAppPassBtn").addEventListener("click",function(){
+  var ref3=($("#gcashRefInput")&&$("#gcashRefInput").value.trim())||"GCash";
+  state.appPassActive=true;state.gems=(state.gems||0)+300;state.stars=(state.stars||0)+30;logLedger("app_pass",30,300,"30d App Pass ("+ref3+")");save();renderAppPassStatus();
+renderLedgerPanel();renderAppsWithRent();renderLedgerPanel();
+  if($("#topupModal"))$("#topupModal").classList.remove("on");if(window.hvTrack)window.hvTrack("topup_gcash",{package:"app_pass_30d",gems:300,stars:30});
+  showToast("App Pass Active via GCash!");
+});
+
+$$("[data-space-cat]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    activeSpaceCat=btn.getAttribute("data-space-cat")||"all";
+    $$("[data-space-cat]").forEach(function(x){x.setAttribute("aria-selected",String(x===btn));});
+    renderSpacesStore();
+  });
+});
+
+// Initial render
+renderHubFeatures33();
+renderPetReceptionists33();
+setActiveReceptionist(activeReceptionistIdx, false);
+renderSpecialFeatures33();
+renderFuturisticFeatures33();
+applyTheme(state.theme);
+
+if($("#cycleReceptionistBtn"))$("#cycleReceptionistBtn").addEventListener("click",function(){setActiveReceptionist(activeReceptionistIdx+1,true);});
+if($("#closeFeaturesModalBtn"))$("#closeFeaturesModalBtn").addEventListener("click",function(){
+  if($("#featuresModal"))$("#featuresModal").classList.remove("on");
+});
+
+function applyEra(era){
+  state.era=(era==="v1v2")?"v1v2":"sanzo";
+  document.documentElement.setAttribute("data-era",state.era);
+  if($("#eraSanzoBtn"))$("#eraSanzoBtn").setAttribute("aria-pressed",String(state.era==="sanzo"));
+  if($("#eraWarmBtn"))$("#eraWarmBtn").setAttribute("aria-pressed",String(state.era==="v1v2"));
+  if($("#eraPreviewStatus")){
+    $("#eraPreviewStatus").textContent=(state.era==="v1v2")
+      ? "Active: v1/v2 Warm Cozy Heritage (#EFE6DC / #3B2F2A)"
+      : "Active: v3/v5 Sanzo Wada 1933 (Combi #148)";
+  }
+  save();
+}
+if($("#eraSanzoBtn"))$("#eraSanzoBtn").addEventListener("click",function(){
+  applyEra("sanzo");
+  showToast("Switched to v3/v5 Sanzo Wada 1933 palette");
+});
+if($("#eraWarmBtn"))$("#eraWarmBtn").addEventListener("click",function(){
+  applyEra("v1v2");
+  showToast("Previewing v1/v2 Warm Cozy palette");
+});
+applyEra(state.era);
+
+renderMochiLobby();
+renderActiveSpace();
+renderEquippedGear();
+renderStoreItems();
+renderSpacesStore();
+renderAppsWithRent();
+renderTasks();
+renderCard();
+drawClock();
+renderCheckinPanel();
+renderScanReviewPanel();
+renderAwardAndCert();
+renderInviteSection();
+renderAppPassStatus();
+function renderLedgerPanel(){
+  var listEl=$("#ledgerEntriesList");
+  var sumEl=$("#ledgerSummaryText");
+  var entries=Array.isArray(state.ledger)?state.ledger:[];
+  if(sumEl){
+    sumEl.textContent="Balance: "+(state.stars||0)+" Stars · "+(state.gems||0)+" Gems · App Rent: 75 Gems (24h)";
+  }
+  if(!listEl)return;
+  if(!entries.length){
+    listEl.innerHTML='<div class="mut small">Wala pang activity entries ngayon. Mag-check in, mag-focus, o mag-rent para makita ang talaan.</div>';
+    return;
+  }
+  listEl.innerHTML=entries.slice(0,8).map(function(e){
+    var gSign=(e.gems>0?"+":"")+e.gems+" Gems";
+    var sSign=(e.stars>0?"+":"")+e.stars+" Stars";
+    return '<div class="feat-chip" style="display:flex;justify-content:space-between;align-items:center;gap:8px">'+
+      '<span><strong>'+e.note+'</strong></span>'+
+      '<span style="white-space:nowrap;font-weight:700">'+gSign+' · '+sSign+'</span>'+
+    '</div>';
+  }).join("");
+}
+if($("#resetProgressBtn"))$("#resetProgressBtn").addEventListener("click",function(){
+  try{window.localStorage.removeItem(KEY);}catch(e){}
+  window.location.reload();
+});
+
+save();
+/* ===== v5_14 engines: 33 Features · 33 Specials · 33 Advances · Ko-fi · Receptionists ===== */
+var KOFI="https://ko-fi.com/handlevaultofficial";
+state.fx=state.fx||{};state.use=state.use||{};state.kofiPending=state.kofiPending||[];
+function say(t){var o=$("#fx33Out");if(o)o.textContent=t;showToast(String(t).split("\n")[0].slice(0,90));}
+function clk(id){var e=$(id);if(e)e.click();}
+function go(v,sel){goRoom(v);var e=sel&&$(sel);if(e)setTimeout(function(){e.scrollIntoView({behavior:"smooth",block:"center"});},90);}
+function openTop(){var m=$("#topupModal");if(m)m.classList.add("on");}
+function openT(){return(state.tasks||[]).filter(function(t){return!t.done;});}
+function setMin(m){if(iv){clearInterval(iv);iv=null;if($("#start"))$("#start").textContent="Start Focus";}total=left=m*60;drawClock();}
+function segTo(t){$$(".seg button").forEach(function(b){if(b.getAttribute("data-t")===t)b.click();});}
+function hr(){return new Date().getHours();}
+function dayLeft(){var m=new Date(Date.now()+8*3600000);return 86400-(m.getUTCHours()*3600+m.getUTCMinutes()*60+m.getUTCSeconds());}
+function hms(s){function p(n){return(n<10?"0":"")+n;}return p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);}
+function pr(){return PET_RECEPTIONISTS_META[activeReceptionistIdx]||PET_RECEPTIONISTS_META[0];}
+function greet(i){var m=PET_RECEPTIONISTS_META[i==null?activeReceptionistIdx:i],p=m[1].split(" · ");return"Hi, I'm "+m[0]+" ("+p[0]+"). "+(p[1]||"Front desk")+" — need anything?";}
+function applyFx(){Object.keys(state.fx).forEach(function(c){document.documentElement.classList.toggle(c,!!state.fx[c]);});}
+function togFx(c,l){state.fx[c]=!state.fx[c];applyFx();save();say(l+": "+(state.fx[c]?"ON":"OFF"));}
+var T=function(m){return function(){setMin(m);say("Timer set to "+m+" min. Press Start Focus.");};};
+var X=function(c,l){return function(){togFx(c,l);};};
+var K=function(t){return function(){state.tasks.push({text:t,done:false});save();renderTasks();say("Task added: "+t);};};
+var N=function(t){return function(){state.notes=(state.notes||"")+t+"\n";if($("#notesArea"))$("#notesArea").value=state.notes;save();say("Note template added to Study notes.");};};
+var C=function(f,b){return function(){state.cards.push({front:f,back:b});save();say("Flashcard added: "+f);};};
+var B=function(id,l){return function(){clk(id);say(l);};};
+function swapF(id,fk,fa,tk,ta){return function(){var d=todayKey();if(state.use["sw"+id]===d){say("Swap used today. Resets 00:00 Asia/Manila.");return;}
+ if((state[fk]||0)<fa){say("Kulang ang "+fk+" ("+fa+" needed).");return;}
+ state[fk]-=fa;state[tk]=(state[tk]||0)+ta;state.use["sw"+id]=d;
+ logLedger("swap",(fk==="stars"?-fa:0)+(tk==="stars"?ta:0),(fk==="gems"?-fa:0)+(tk==="gems"?ta:0),"Swap "+fa+" "+fk+" to "+ta+" "+tk);
+ save();renderLedgerPanel();say("Swapped "+fa+" "+fk+" → "+ta+" "+tk+" (1x/day).");};}
+function growF(cost,n){return function(){if((state.stars||0)<cost){say("Kulang ang Stars ("+cost+").");return;}state.stars-=cost;state.growth=Math.min(100,(state.growth||30)+n);logLedger("boost",-cost,0,"Space growth +"+n+"%");save();renderActiveSpace();renderLedgerPanel();say("Space growth +"+n+"% → "+state.growth+"%");};}
+function download(name,txt){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+function ledgerTxt(n){return(state.ledger||[]).slice(0,n).map(function(l){return l.ts.slice(5,16)+" "+l.type+" ★"+l.stars+" ◆"+l.gems+" "+l.note;}).join("\n")||"Ledger is empty.";}
+
+/* F01-F33: core features → run the real feature */
+var FEAT=[
+function(){go("lobby");say(greet());},
+function(){applyTheme(state.theme==="dark"?"clean":"dark");say("Theme: "+state.theme);},
+function(){applyEra(state.era==="sanzo"?"v1v2":"sanzo");say("Era: "+state.era);},
+function(){say("Wallet: "+state.stars+" Stars · "+state.gems+" Gems");},
+function(){openTop();say("GCash / Ko-fi top-up opened.");},
+function(){openTop();say("App Pass: "+(state.appPassActive?"ACTIVE":"not active. GCash ₱149 or Ko-fi."));},
+function(){window.open(KOFI,"_blank","noopener");say("Ko-fi opened: handlevaultofficial");},
+B("#claimDailyCheckinBtn","Daily check-in tapped."),
+B("#claimMilestoneBonusBtn","Milestone bonus tapped."),
+B("#openInviteBtn","Invite room opened."),
+B("#openAwardsBtn","Board Passers Award opened."),
+function(){clk("#openAwardsBtn");setTimeout(function(){var e=$("#virtualCertPanel");if(e)e.scrollIntoView({block:"center"});},120);say("Certificate preview.");},
+function(){go("store","#spacesGrid");say("33 purpose spaces. Rented: "+(state.rented||[]).length);},
+function(){state.activeSpace="zen-garden";save();renderActiveSpace();go("study");say("Free Zen Garden is active.");},
+function(){go("store","#spacesGrid");say("Active space: "+state.activeSpace);},
+B("#waterSpaceBtn","Space watered: growth "+"+10%."),
+function(){var e=$("#spaceAttachInput");if(e)e.click();say("Pick a GIF/image/video for this space.");},
+function(){var e=$("#mochiAttachInput");if(e)e.click();say("Pick a GIF/image/video for Mochi.");},
+B("#cycleMochiSceneBtn","Mochi scene changed."),
+function(){go("store","#storeItemsGrid");say("33 rent-a-thing items.");},
+function(){go("store","#storeItemsGrid");say("Equipped: "+(state.equippedItems||[]).length+" · Owned: "+(state.ownedItems||[]).length);},
+function(){var ids=["#sndBirdsBtn","#sndRainLofiBtn","#sndDripBtn","#sndOffBtn"];var i=(state.use.snd||0)%4;state.use.snd=i+1;clk(ids[i]);say("Ambient: "+ids[i].slice(4,-3));},
+function(){say("Outer Space rule: no faucet-drip there. Active space: "+state.activeSpace);},
+function(){go("study","#ring");say("25-min Pomodoro ring.");},
+function(){clk("#start");say("Timer start/pause toggled.");},
+function(){setMin(1);go("study","#ring");say("1-min test set. Finish it for +10 Stars & +15% growth.");},
+function(){go("study","#newTaskInput");var e=$("#newTaskInput");if(e)e.focus();say("Add a task.");},
+function(){go("study");segTo("notes");var e=$("#notesArea");if(e)e.focus();say("Notes auto-save as you type.");},
+function(){go("study");segTo("cards");clk("#nextCardBtn");say("Next flashcard.");},
+function(){go("study","#scanQuotaLabel");say("Scan up to 10 pages per scan.");},
+function(){go("study","#scanTopicInput");var e=$("#scanTopicInput");if(e)e.focus();say("Add topic, attach file, log batch.");},
+function(){go("apps","#cleanAppGrid");say(APPS.length+" real apps.");},
+function(){go("apps","#cleanAppGrid");var n=0;for(var k in state.rentedApps)if(state.rentedApps[k]>Date.now())n++;say("Active rentals: "+n+" (24h live countdown).");}
+];
+
+/* SP01-SP33: specials = boosts, perks, drills with real effects */
+var SP=[
+["Micro Sprint · 5 min",T(5)],["Classic Pomodoro · 25 min",T(25)],["Deep Work · 50 min",T(50)],["Marathon · 90 min",T(90)],["Rest Break · 10 min",T(10)],["Power Nap Guard · 20 min",T(20)],
+["Calm Spacing (airy text)",X("fx-calm","Calm spacing")],["Big Text Mode",X("fx-big","Big text")],["Compact Density",X("fx-compact","Compact")],["High Contrast Boost",X("fx-contrast","High contrast")],["Sepia Reading Tint",X("fx-sepia","Sepia")],["Grayscale Focus",X("fx-gray","Grayscale")],["Soft Glow Cards",X("fx-glow","Glow")],["Zen Dim Panels",X("fx-zen","Zen dim")],
+["Task Drop · Active Recall 10 min",K("Active recall: 10 min, no notes")],["Task Drop · Teach-Back",K("Teach it back in 3 sentences")],["Task Drop · Past-Paper Run",K("Do 1 past-paper section")],["Task Drop · 2-Min Tidy",K("2-minute desk tidy")],
+["Note Template · Cornell",N("CUES | NOTES | SUMMARY")],["Note Template · 3 Wins",N("Today's 3 wins: 1) 2) 3)")],["Note Template · Question Log",N("Questions to ask: -")],
+["Card Drop · Feynman",C("Feynman method","Explain it simply, find gaps, simplify again.")],["Card Drop · Spaced Intervals",C("Review intervals","1 day, 3 days, 7 days, 14 days, 30 days.")],
+["Star→Gem Swap · 5→3 (1/day)",swapF(1,"stars",5,"gems",3)],["Gem→Star Swap · 10→4 (1/day)",swapF(2,"gems",10,"stars",4)],
+["Growth Boost · 3 Stars → +10%",growF(3,10)],["Super Growth · 10 Stars → +40%",growF(10,40)],
+["Birdsong Perk",B("#sndBirdsBtn","Birdsong on.")],["Rain & Lofi Perk",B("#sndRainLofiBtn","Rain & lofi on.")],["Silence Perk",B("#sndOffBtn","Sound off.")],
+["Scene Shuffle (Mochi)",B("#cycleMochiSceneBtn","Mochi scene shuffled.")],
+["Random Receptionist",function(){setActiveReceptionist(Math.floor(Math.random()*33),true);say(greet());}],
+["Ledger Snapshot · download",function(){download("hv-ledger.json",JSON.stringify(state.ledger||[],null,1));say("Ledger downloaded.");}]
+];
+var SPECIAL_FEATURES_33=SP.map(function(x,i){return"SP"+(i<9?"0":"")+(i+1)+": "+x[0];});
+
+/* AF01-AF33: advanced tools → client-side engines with output */
+var AF=[
+function(){var n=openT().length,b=n>3?25:n>1?35:50;setMin(b);say("Adaptive cadence: "+n+" open tasks → "+b+"-min block + "+Math.round(b/5)+"-min break.");},
+function(){var m=total>=3000;setMin(m?15:50);say(m?"Micro block 15 min.":"Macro block 50 min.");},
+function(){var t=openT();say("Blueprint:\n"+(t.length?t.map(function(x,i){return(i+1)+". "+x.text+" ("+(i%2?15:25)+"m)";}).join("\n"):"No open tasks. Add some first."));},
+function(){var h=hr(),late=h>=23||h<5;if(late)setMin(10);say(late?"Late night: rest. 10-min break set.":"Energy OK. Break every block.");},
+function(){say("Memory vault (last 5):\n"+ledgerTxt(5));},
+function(){clk((state.use.res=(state.use.res||0)+1)%2?"#sndBirdsBtn":"#sndRainLofiBtn");say("Resonator: ambience switched.");},
+function(){state.tasks.sort(function(a,b){return(a.done?1:0)-(b.done?1:0);});save();renderTasks();say("Priority stack: open tasks first.");},
+function(){var n=hr()>=18||hr()<5;state.fx["fx-sepia"]=n;applyFx();save();say("Circadian lamp: "+(n?"warm night glow":"daylight"));},
+function(){var t=openT();say("Constellation:\n"+(t.length?t.map(function(x){return"★ "+x.text;}).join(" → "):"Add tasks to chart stars."));},
+function(){var c=state.cards,i=0;c.forEach(function(x,k){if((x.seen||0)<(c[i].seen||0))i=k;});c[i].seen=(c[i].seen||0)+1;save();go("study");segTo("cards");cIdx=i;renderCard();say("Spaced queue: least-seen card #"+(i+1)+" shown.");},
+function(){var p=0;(state.scanBatches||[]).forEach(function(b){p+=Number(b.pages||b.count||0);});say("Scanner: "+(state.scanBatches||[]).length+" batches · ~"+p+" pages (max 10 per scan).");},
+function(){clk("#sndOffBtn");say("Sound isolated: all ambience off.");},
+function(){say("Mood telemetry: "+["Rest","Calm","Spark","Deep"][Math.floor(hr()/6)]+" ("+hr()+":00)");},
+function(){var l=(state.notes||"").split("\n").filter(Boolean).slice(0,5);say("Vision milestones:\n"+(l.length?l.map(function(x,i){return"M"+(i+1)+": "+x;}).join("\n"):"Write goals in Notes, one per line."));},
+function(){applyEra(state.era==="sanzo"?"v1v2":"sanzo");say("Era bridge → "+state.era);},
+function(){var o=openT().length;say(pr()[0]+": "+(o?o+" task(s) left. One small step now?":"All clear! Take a victory break."));},
+function(){var s=state.checkinStreak||0;say("7-day forecast (check-ins only):\n+"+21+" Stars, +"+70+" Gems → "+(state.stars+21)+" Stars, "+(state.gems+70)+" Gems (streak "+s+").");},
+function(){save();renderLedgerPanel();renderSpacesStore();renderAppsWithRent();say("Wallet synced: "+state.stars+" Stars · "+state.gems+" Gems.");},
+function(){var t=(state.tasks||[]),d=t.filter(function(x){return x.done;}).length,s=t.length?Math.round(d/t.length*100):0;say("Readiness radar: tasks "+s+"% · cards "+state.cards.length+" · scans "+(state.scanBatches||[]).length);},
+function(){if(state.boardPassed){clk("#downloadCertBtn");say("Certificate HTML minted.");}else{clk("#openAwardsBtn");say("Tick 'Board Passed' first to mint.");}},
+function(){clk("#openInviteBtn");setTimeout(function(){clk("#copyInviteCodeBtn");},200);say("Invite code copied.");},
+function(){togFx("fx-zen","Flow lock");if(!iv)clk("#start");},
+function(){var o=false;try{o=isOuterSpace(state.activeSpace);}catch(e){}if(o)clk("#sndOffBtn");say(o?"Outer space: drip blocked.":"Earth space: all sounds allowed.");},
+B("#waterSpaceBtn","Terraform: space growth +10%."),
+function(){state.equippedItems=(state.ownedItems||[]).slice(0,3);save();renderEquippedGear();say("Loadout: "+state.equippedItems.length+" item(s) equipped.");},
+function(){var d=new Date();N("📌 "+d.getHours()+":"+("0"+d.getMinutes()).slice(-2)+" pin: ")();},
+function(){var s=state.checkinStreak||0;say("Streak reactor ×"+Math.min(1.5,1+s*0.05).toFixed(2)+" (display only; rewards unchanged).");},
+function(){say("Quota resets in "+hms(dayLeft())+" (00:00 Asia/Manila).");},
+function(){go("apps","#cleanAppGrid");say(APPS.map(function(a){return a.name;}).join(" · "));},
+function(){var n=Date.now(),l=[];for(var k in state.rentedApps)if(state.rentedApps[k]>n)l.push(k+": "+formatRemainingTime(state.rentedApps[k]-n));say(l.length?"Rentals:\n"+l.join("\n"):"No active rentals.");},
+function(){var e=$("#spaceAttachInput");if(e)e.click();say("Holodeck: choose a skin.");},
+function(){var i=(state.use.sm=(state.use.sm||0)+1)%4;applyTheme(i%2?"dark":"clean");applyEra(i<2?"sanzo":"v1v2");say("Spectral matrix: "+state.theme+" + "+state.era);},
+function(){download("hv-backup.json",JSON.stringify(state));say("Backup downloaded ("+JSON.stringify(state).length+" bytes in localStorage).");}
+];
+
+function featGrid(id,names,fns,pre){var el=$(id);if(!el||typeof FEAT==="undefined"||!fns||!fns.length)return;
+ el.innerHTML=names.map(function(n,i){return'<button type="button" class="feat-chip" data-fx="'+pre+i+'"><strong>'+(pre==="F"?"F":pre)+(i+1)+'</strong> · '+n.replace(/^[A-Z]+\d+:\s*/,"")+(state.use[pre+i]?' <em>×'+state.use[pre+i]+'</em>':"")+'</button>';}).join("");}
+function renderHubFeatures33(){featGrid("#hubFeatures33List",HUB_FEATURES_33,FEAT,"F");}
+function renderSpecialFeatures33(){featGrid("#specialFeatures33List",SPECIAL_FEATURES_33,SP,"SP");}
+function renderFuturisticFeatures33(){featGrid("#futuristicFeatures33List",FUTURISTIC_FEATURES_33,AF,"AF");}
+["#hubFeatures33List","#specialFeatures33List","#futuristicFeatures33List"].forEach(function(id){var el=$(id);if(!el)return;el.addEventListener("click",function(e){var b=e.target.closest("[data-fx]");if(!b)return;
+ var k=b.getAttribute("data-fx"),m=k.match(/^([A-Z]+)(\d+)$/),i=Number(m[2]),f=m[1]==="F"?FEAT[i]:m[1]==="SP"?SP[i][1]:AF[i];
+ try{f();state.use[k]=(state.use[k]||0)+1;save();}catch(err){say("Error: "+err.message);}
+ var y=window.scrollY;renderHubFeatures33();renderSpecialFeatures33();renderFuturisticFeatures33();window.scrollTo(0,y);});});
+
+/* Receptionists: persist + greeting in Lobby, Study, Apps */
+var _sar=setActiveReceptionist;
+setActiveReceptionist=function(i,n){_sar(i,n);state.activeReceptionistIdx=activeReceptionistIdx;try{localStorage.setItem("activeReceptionistIdx",String(activeReceptionistIdx));}catch(e){}
+ var h='<span style="display:flex;gap:8px;align-items:center">'+getPetAvatarSvg(activeReceptionistIdx,34)+'<span style="font-size:12px;line-height:1.3">'+greet()+'</span></span>';
+ ["#studyDutyReceptionistBar","#appsDutyReceptionistBar"].forEach(function(s){var e=$(s);if(e)e.innerHTML=h;});save();};
+
+/* Ko-fi top-up / App Pass (offline demo credit; real verification hook below) */
+/* KOFI_WEBHOOK_READY: Ko-fi POSTs form field `data` (JSON: kofi_transaction_id, verification_token, amount, email, from_name, message) to the URL you set in Ko-fi > Settings > API.
+   Your server checks verification_token, stores the transaction, and exposes GET <endpoint>?ref=<ref> → {ok:true,pkg:"gems100|gems250|pass30",txn:"..."}.
+   Set KofiVerify.endpoint to that URL; empty endpoint = offline demo (credits locally). */
+var KofiVerify={endpoint:"",check:function(ref){if(!this.endpoint)return Promise.resolve({ok:true,demo:true});
+ return fetch(this.endpoint+"?ref="+encodeURIComponent(ref)).then(function(r){return r.json();}).catch(function(){return{ok:false};});}};
+function kofiRender(){var e=$("#kofiPendingList");if(e)e.textContent=state.kofiPending.length?"Pending: "+state.kofiPending.map(function(p){return p.ref+" ("+p.pkg+")";}).join(", "):"No pending Ko-fi claims.";}
+if($("#kofiPendingBtn"))$("#kofiPendingBtn").addEventListener("click",function(){var r=($("#kofiRefInput").value||"").trim();if(!r){showToast("Type your Ko-fi name/email/reference first.");return;}
+ state.kofiPending.push({ref:r,pkg:$("#kofiPkg").value,ts:Date.now()});logLedger("kofi_pending",0,0,"Pending Ko-fi claim: "+r+" ("+$("#kofiPkg").value+")");save();renderLedgerPanel();kofiRender();showToast("Claim logged as PENDING.");});
+if($("#kofiConfirmBtn"))$("#kofiConfirmBtn").addEventListener("click",function(){var p=state.kofiPending[0];if(!p){showToast("No pending claim.");return;}
+ KofiVerify.check(p.ref).then(function(v){if(!v||!v.ok){showToast("Not verified yet.");return;}state.kofiPending.shift();
+  var g=p.pkg==="gems100"?100:p.pkg==="gems250"?250:300,s=p.pkg==="gems100"?0:p.pkg==="gems250"?25:30;
+  state.gems=(state.gems||0)+g;state.stars=(state.stars||0)+s;if(p.pkg==="pass30"){state.appPassActive=true;renderAppPassStatus();}
+  logLedger("kofi_credit",s,g,"Ko-fi "+p.pkg+" ("+p.ref+")"+(v.demo?" [demo-confirmed]":" [verified]"));save();renderLedgerPanel();renderSpacesStore();renderAppsWithRent();kofiRender();showToast("Ko-fi credited: +"+g+" Gems"+(s?" +"+s+" Stars":""));});});
+
+applyFx();kofiRender();
+renderHubFeatures33();renderSpecialFeatures33();renderFuturisticFeatures33();
+setActiveReceptionist(Number(state.activeReceptionistIdx)||0,false);
+document.addEventListener("click",function(ev){
+  var appLink=ev.target.closest("[data-open-app]");
+  if(appLink&&window.hvTrack)window.hvTrack("open_app",{app_id:appLink.getAttribute("data-open-app"),url:appLink.getAttribute("href")});
+  var kofiLink=ev.target.closest('a[href*="ko-fi.com"]');
+  if(kofiLink&&window.hvTrack)window.hvTrack("click_kofi",{url:kofiLink.getAttribute("href")});
+});
+
+})();
+</script>
+</body>
+</html>
