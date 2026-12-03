@@ -316,7 +316,7 @@
         nextStep = `Subukan muna ang daloy sa ${app.name}, tapos i-download ang katugmang ZIP planner sa Ko-fi (10 planners) para sa structured planning.`;
       }
       if (focus === "invites" || app.tags.includes("invites")) {
-        title = `${app.name} + 20 Invite Letters Concept`;
+        title = `${app.name} + 10 Invite Letters Concept`;
         nextStep = `Gamiting gabay ang ${app.name} para sa tema at detalye, tapos kunin ang tugmang invite letter sa Gumroad (20 invites).`;
       }
       if (focus === "render") {
@@ -332,14 +332,14 @@
 
       if (focus === "invites" || (focus === "auto" && app.tags.includes("invites"))) {
         primaryAssetBtn.href = HUB_INDEX.gumroadUrl;
-        primaryAssetBtn.textContent = "Buksan 20 Invite Letters (Gumroad)";
+        primaryAssetBtn.textContent = "Buksan 10 Invite Letters (Gumroad)";
         secondaryAssetBtn.href = HUB_INDEX.kofiUrl;
         secondaryAssetBtn.textContent = "Buksan 10 ZIP Planners (Ko-fi)";
       } else {
         primaryAssetBtn.href = HUB_INDEX.kofiUrl;
         primaryAssetBtn.textContent = "Buksan 10 ZIP Planners (Ko-fi)";
         secondaryAssetBtn.href = HUB_INDEX.gumroadUrl;
-        secondaryAssetBtn.textContent = "Buksan 20 Invite Letters (Gumroad)";
+        secondaryAssetBtn.textContent = "Buksan 10 Invite Letters (Gumroad)";
       }
     }
 
