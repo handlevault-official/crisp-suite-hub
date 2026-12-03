@@ -3,10 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HandleVault — Blueprint & Concept Hub (Ko-fi)</title>
+  <title>HandleVault Store Studio — Blueprints & Ko-fi Packs</title>
+
+  <script>
+    var GA_MEASUREMENT_ID = "G-MD145YHSEB";
+    var GTM_CONTAINER_ID = "GTM-NCH45NF3";
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer',GTM_CONTAINER_ID);
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MD145YHSEB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', GA_MEASUREMENT_ID);
+  </script>
+
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f4f6fb;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
@@ -20,92 +45,135 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 18px 14px 48px;
-      line-height: 1.45;
+      padding: 20px 14px 56px;
+      line-height: 1.5;
     }
-    .wrap { max-width: 880px; margin: 0 auto; }
-    .top {
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .studio-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .brand { font-weight: 800; font-size: 1.08rem; }
-    .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip-link {
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 999px;
+      gap: 10px;
       background: var(--card);
       border: 1px solid var(--line);
-      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
     }
-    .concept-card {
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .studio-mark {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--soft);
+      color: var(--accent);
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.06rem;
+      letter-spacing: -0.02em;
+    }
+    .store-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .store-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .stage {
       background: var(--card);
       border: 2px solid var(--accent);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
     }
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .dna-pill {
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--soft);
       color: var(--accent);
-      margin-bottom: 6px;
     }
-    h1 { margin: 0 0 6px; font-size: 1.25rem; color: var(--accent); }
-    .desc { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
-    .style-note {
-      margin: 0 0 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink);
+    .spark-btn {
+      border: 1px solid var(--line);
       background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 11px;
-    }
-    .quick-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .quick-input {
-      flex: 1;
-      min-width: 190px;
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      font: inherit;
-      font-size: 0.88rem;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .quick-btn {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--card);
       color: var(--ink);
       font: inherit;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
       cursor: pointer;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.38rem;
+      color: var(--accent);
+    }
+    .concept-summary {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .pairing-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pair-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .pair-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .pair-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .btn {
       text-decoration: none;
-      padding: 9px 13px;
-      border-radius: 8px;
+      padding: 10px 14px;
+      border-radius: 9px;
       font-size: 0.86rem;
       font-weight: 700;
       border: 1px solid var(--line);
@@ -118,28 +186,43 @@
       color: #ffffff;
       border-color: var(--accent);
     }
+    .section-head {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
     }
     .app-card {
       background: var(--card);
       border: 1.5px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 14px;
       cursor: pointer;
+      transition: border-color 0.15s ease;
     }
     .app-card.active {
       border-color: var(--accent);
       box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
     }
-    .app-card h2 { margin: 0 0 4px; font-size: 0.96rem; }
-    .app-card p { margin: 0 0 8px; font-size: 0.82rem; color: var(--muted); }
+    .app-card h2 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+    }
+    .app-card p {
+      margin: 0 0 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
     .tag {
       display: inline-block;
       font-size: 0.72rem;
-      padding: 2px 7px;
+      font-weight: 600;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--bg);
       border: 1px solid var(--line);
@@ -148,66 +231,93 @@
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NCH45NF3"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <div class="wrap">
-    <header class="top">
-      <div class="brand">HandleVault Hub</div>
-      <div class="top-links">
-        <a class="chip-link" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi Store</a>
-        <a class="chip-link" href="https://ko-fi.com/s/6614b4f18c" target="_blank" rel="noopener noreferrer">11 Bundle</a>
-        <a class="chip-link" href="https://ko-fi.com/s/f32bfcaa5e" target="_blank" rel="noopener noreferrer">All Bundle</a>
+    <header class="studio-top">
+      <div class="brand-block">
+        <span class="studio-mark">Store Studio</span>
+        <span class="brand-name">HandleVault Store Studio</span>
       </div>
+      <nav class="store-bar" aria-label="Ko-fi Studio Links">
+        <a class="store-link" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi Storefront</a>
+        <a class="store-link" href="https://ko-fi.com/s/6614b4f18c" target="_blank" rel="noopener noreferrer">11 Bundle</a>
+        <a class="store-link" href="https://ko-fi.com/s/f32bfcaa5e" target="_blank" rel="noopener noreferrer">All Bundle</a>
+      </nav>
     </header>
 
-    <section class="concept-card" aria-live="polite">
-      <span class="badge" id="dnaBadge">DNA: EVENTS + PLANNING</span>
-      <h1 id="conceptTitle">Blueprint Concept</h1>
-      <p class="desc" id="conceptDesc"></p>
-      <p class="style-note" id="styleNote"></p>
+    <section class="stage" aria-live="polite">
+      <div class="meta-row">
+        <span class="dna-pill" id="dnaBadge">STUDIO SPARK · EVENTS + PLANNING</span>
+        <button id="sparkBtn" class="spark-btn" type="button">Spark Bagong Concept</button>
+      </div>
 
-      <div class="quick-row">
-        <input id="moodInput" class="quick-input" type="text" placeholder="Lagay ng style, mood, o okasyon (e.g. birthday, kawaii plushie, cozy cloud, wedding)" />
-        <button id="surpriseBtn" class="quick-btn" type="button">Next Idea Spark</button>
+      <h1 id="conceptTitle">Naglo-load ang Studio Concept...</h1>
+      <p class="concept-summary" id="conceptSummary"></p>
+
+      <div class="pairing-box">
+        <div class="pair-card">
+          <span class="pair-label">Style Pack Direction</span>
+          <span class="pair-value" id="styleMatchText">-</span>
+        </div>
+        <div class="pair-card">
+          <span class="pair-label">Occasion / Concept Pack</span>
+          <span class="pair-value" id="occasionMatchText">-</span>
+        </div>
       </div>
 
       <div class="actions">
         <a id="appLink" class="btn primary" href="#" target="_blank" rel="noopener noreferrer">Buksan Blueprint App</a>
-        <a id="kofiOccasionLink" class="btn" href="https://ko-fi.com/s/6614b4f18c" target="_blank" rel="noopener noreferrer">Ko-fi: 11 bundle</a>
-        <a id="kofiStyleLink" class="btn" href="https://ko-fi.com/s/f32bfcaa5e" target="_blank" rel="noopener noreferrer">Ko-fi: All bundle</a>
+        <a id="styleKofiLink" class="btn" href="https://ko-fi.com/s/f32bfcaa5e" target="_blank" rel="noopener noreferrer">Buksan Style sa Ko-fi</a>
+        <a id="occasionKofiLink" class="btn" href="https://ko-fi.com/s/6614b4f18c" target="_blank" rel="noopener noreferrer">Buksan Occasion sa Ko-fi</a>
         <button id="downloadIdeaBtn" class="btn" type="button">I-download ang Idea (.txt)</button>
       </div>
     </section>
 
+    <p class="section-head">6 Studio Blueprints — Pumili ng blueprint para makita ang nabubuong concept at tugmang Ko-fi pack</p>
     <section id="appsGrid" class="grid"></section>
   </div>
 
   <script>
+    function trackHubEvent(eventName, params) {
+      var payload = Object.assign({ event: eventName }, params || {});
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(payload);
+      if (typeof window.gtag === "function") {
+        window.gtag("event", eventName, params || {});
+      }
+    }
+
     const HUB = {
       kofiShop: "https://ko-fi.com/handlevaultofficial",
-      kofiOccasions: [
-        { title: "baby shower", url: "https://ko-fi.com/s/6c6236df1f", keys: ["baby", "shower", "sanggol"] },
-        { title: "Proposal", url: "https://ko-fi.com/s/d8bee6aa09", keys: ["proposal", "propose", "engage"] },
-        { title: "Career", url: "https://ko-fi.com/s/c73f28404e", keys: ["career", "job", "work", "trabaho"] },
-        { title: "Birthday", url: "https://ko-fi.com/s/64de8332e1", keys: ["birthday", "bday", "kaarawan"] },
-        { title: "Launch", url: "https://ko-fi.com/s/55f3ebd0a0", keys: ["launch", "opening", "release"] },
-        { title: "Milestone", url: "https://ko-fi.com/s/0ef80839c3", keys: ["milestone", "goal", "anniversary"] },
-        { title: "4 gate invite", url: "https://ko-fi.com/s/1916fbcf74", keys: ["4 gate", "gate", "invite"] },
-        { title: "Weeding", url: "https://ko-fi.com/s/b1d7d92c61", keys: ["weeding", "wedding", "kasal"] },
-        { title: "Mission", url: "https://ko-fi.com/s/b5b6f5d90d", keys: ["mission", "quest", "focus"] },
-        { title: "Date", url: "https://ko-fi.com/s/6614b4f18c", keys: ["date", "romantic", "night"] },
-        { title: "11 bundle", url: "https://ko-fi.com/s/6614b4f18c", keys: ["11 bundle", "bundle", "events", "invite"] }
+      occasions: [
+        { title: "baby shower", url: "https://ko-fi.com/s/6c6236df1f" },
+        { title: "Proposal", url: "https://ko-fi.com/s/d8bee6aa09" },
+        { title: "Career", url: "https://ko-fi.com/s/c73f28404e" },
+        { title: "Birthday", url: "https://ko-fi.com/s/64de8332e1" },
+        { title: "Launch", url: "https://ko-fi.com/s/55f3ebd0a0" },
+        { title: "Milestone", url: "https://ko-fi.com/s/0ef80839c3" },
+        { title: "4 gate invite", url: "https://ko-fi.com/s/1916fbcf74" },
+        { title: "Weeding", url: "https://ko-fi.com/s/b1d7d92c61" },
+        { title: "Mission", url: "https://ko-fi.com/s/b5b6f5d90d" },
+        { title: "Date", url: "https://ko-fi.com/s/6614b4f18c" },
+        { title: "11 bundle", url: "https://ko-fi.com/s/6614b4f18c" }
       ],
-      kofiStyles: [
-        { title: "Kawaii plushie", url: "https://ko-fi.com/s/ebb9ae78eb", keys: ["kawaii", "plushie", "cute", "delusional"] },
-        { title: "Cute aesthetic", url: "https://ko-fi.com/s/4e9bcbb41c", keys: ["cute aesthetic", "aesthetic", "pastel"] },
-        { title: "Blossom", url: "https://ko-fi.com/s/44f7885458", keys: ["blossom", "flower", "floral", "garden"] },
-        { title: "Cozy Cloud", url: "https://ko-fi.com/s/c3a7fbbc3f", keys: ["cozy cloud", "cloud", "soft", "reset"] },
-        { title: "Cozy Desk", url: "https://ko-fi.com/s/78fa859427", keys: ["cozy desk", "desk", "study", "routine", "planning"] },
-        { title: "Honeybee", url: "https://ko-fi.com/s/426cc73e69", keys: ["honeybee", "bee", "honey", "warm"] },
-        { title: "Pastierre", url: "https://ko-fi.com/s/770af6dfaa", keys: ["pastierre", "pastel", "bakery", "sweet"] },
-        { title: "Sunrise", url: "https://ko-fi.com/s/19ebf5aeea", keys: ["sunrise", "morning", "kuryente", "arawan"] },
-        { title: "Tea party", url: "https://ko-fi.com/s/cd1b6cde11", keys: ["tea party", "tea", "party", "couscous"] },
-        { title: "Starlight", url: "https://ko-fi.com/s/43bd2e72bd", keys: ["starlight", "star", "night", "dream"] },
-        { title: "All bundle", url: "https://ko-fi.com/s/f32bfcaa5e", keys: ["all bundle", "all", "complete", "render"] }
+      styles: [
+        { title: "Kawaii plushie", url: "https://ko-fi.com/s/ebb9ae78eb" },
+        { title: "Cute aesthetic", url: "https://ko-fi.com/s/4e9bcbb41c" },
+        { title: "Blossom", url: "https://ko-fi.com/s/44f7885458" },
+        { title: "Cozy Cloud", url: "https://ko-fi.com/s/c3a7fbbc3f" },
+        { title: "Cozy Desk", url: "https://ko-fi.com/s/78fa859427" },
+        { title: "Honeybee", url: "https://ko-fi.com/s/426cc73e69" },
+        { title: "Pastierre", url: "https://ko-fi.com/s/770af6dfaa" },
+        { title: "Sunrise", url: "https://ko-fi.com/s/19ebf5aeea" },
+        { title: "Tea party", url: "https://ko-fi.com/s/cd1b6cde11" },
+        { title: "Starlight", url: "https://ko-fi.com/s/43bd2e72bd" },
+        { title: "All bundle", url: "https://ko-fi.com/s/f32bfcaa5e" }
       ],
       apps: [
         {
@@ -216,7 +326,9 @@
           url: "https://arawan-petsa-peligro.vercel.app",
           accent: "#dc2626",
           tags: ["events", "planning"],
-          note: "Nagbibigay ng spark sa petsa at timeline bago piliin ang tugmang Ko-fi item."
+          styleIndex: 7,
+          occasionIndex: 5,
+          idea: "Timeline at petsa concept na nag-aayos ng schedule bago i-pair sa occasion o style pack."
         },
         {
           id: "daily-reset-planner",
@@ -224,7 +336,9 @@
           url: "https://planners-daily-reset-planner.vercel.app",
           accent: "#0d9488",
           tags: ["planning", "routine"],
-          note: "Nagbibigay ng spark para sa pang-araw-araw na routine at cozy style sa Ko-fi."
+          styleIndex: 3,
+          occasionIndex: 8,
+          idea: "Daily reset rhythm concept para sa kalmado at maayos na routine flow."
         },
         {
           id: "kuryente-check",
@@ -232,7 +346,9 @@
           url: "https://kuryente-check-zeta.vercel.app",
           accent: "#d97706",
           tags: ["planning", "render"],
-          note: "Blueprint spark para sa schedule readiness at tugmang Ko-fi pack."
+          styleIndex: 4,
+          occasionIndex: 4,
+          idea: "Readiness at execution concept para hindi sumablay ang plano o launch."
         },
         {
           id: "garden-of-eden-notebook",
@@ -240,7 +356,9 @@
           url: "https://garden-of-eden-notebook.vercel.app",
           accent: "#16a34a",
           tags: ["planning", "routine"],
-          note: "Space para mag-spark ng notes at concepts bago piliin ang style sa Ko-fi."
+          styleIndex: 2,
+          occasionIndex: 2,
+          idea: "Notebook concept spark para sa notes, reflection, at bagong yugto."
         },
         {
           id: "delusional-invite-studio",
@@ -248,7 +366,9 @@
           url: "https://delusional-invite-studio.vercel.app",
           accent: "#7c3aed",
           tags: ["invites", "render"],
-          note: "Nagbibigay ng spark para sa invite/occasion at style items sa Ko-fi."
+          styleIndex: 0,
+          occasionIndex: 3,
+          idea: "Expressive invite & celebration style spark na madaling i-tapat sa Ko-fi pack."
         },
         {
           id: "reimagined-couscous",
@@ -256,131 +376,129 @@
           url: "https://reimagined-couscous-gold.vercel.app",
           accent: "#2563eb",
           tags: ["events", "render"],
-          note: "Creative twist spark para sa kakaibang concept at Ko-fi items."
+          styleIndex: 8,
+          occasionIndex: 6,
+          idea: "Kakaibang creative twist concept para sa gathering, party, o custom style render."
         }
       ]
     };
 
-    let activeApp = HUB.apps[0];
+    let activeAppIndex = 0;
+    let sparkOffset = 0;
+
     const grid = document.getElementById("appsGrid");
     const dnaBadge = document.getElementById("dnaBadge");
     const conceptTitle = document.getElementById("conceptTitle");
-    const conceptDesc = document.getElementById("conceptDesc");
-    const styleNote = document.getElementById("styleNote");
-    const moodInput = document.getElementById("moodInput");
+    const conceptSummary = document.getElementById("conceptSummary");
+    const styleMatchText = document.getElementById("styleMatchText");
+    const occasionMatchText = document.getElementById("occasionMatchText");
     const appLink = document.getElementById("appLink");
-    const kofiOccasionLink = document.getElementById("kofiOccasionLink");
-    const kofiStyleLink = document.getElementById("kofiStyleLink");
+    const styleKofiLink = document.getElementById("styleKofiLink");
+    const occasionKofiLink = document.getElementById("occasionKofiLink");
     const downloadIdeaBtn = document.getElementById("downloadIdeaBtn");
 
-    function matchKofiItem(list, cue, fallback) {
-      const cleanCue = cue.trim().toLowerCase();
-      if (cleanCue) {
-        const direct = list.find((item) => item.keys.some((k) => cleanCue.includes(k)));
-        if (direct) return direct;
-      }
-      const appHay = `${activeApp.name} ${activeApp.tags.join(" ")}`.toLowerCase();
-      const byApp = list.find((item) => item.keys.some((k) => appHay.includes(k)));
-      return byApp || fallback;
+    function getCurrentPair() {
+      const app = HUB.apps[activeAppIndex];
+      const styleItem = HUB.styles[(app.styleIndex + sparkOffset) % HUB.styles.length];
+      const occasionItem = HUB.occasions[(app.occasionIndex + sparkOffset) % HUB.occasions.length];
+      return { app, styleItem, occasionItem };
     }
 
-    function updateConcept() {
-      const cue = moodInput.value.trim();
-      const occasionMatch = matchKofiItem(
-        HUB.kofiOccasions,
-        cue,
-        HUB.kofiOccasions[HUB.kofiOccasions.length - 1]
-      );
-      const styleMatch = matchKofiItem(
-        HUB.kofiStyles,
-        cue,
-        HUB.kofiStyles[HUB.kofiStyles.length - 1]
-      );
+    function updateHub() {
+      const { app, styleItem, occasionItem } = getCurrentPair();
 
-      document.documentElement.style.setProperty("--accent", activeApp.accent);
-      dnaBadge.textContent = `DNA: ${activeApp.tags.map((t) => t.toUpperCase()).join(" + ")}`;
+      document.documentElement.style.setProperty("--accent", app.accent);
+      dnaBadge.textContent = `STUDIO SPARK · ${app.tags.map((t) => t.toUpperCase()).join(" + ")}`;
 
-      conceptTitle.textContent = cue
-        ? `${activeApp.name} — Idea Spark para sa "${cue}"`
-        : `${activeApp.name} — Ready Idea & Style Spark`;
+      conceptTitle.textContent = `${app.name} — ${styleItem.title} × ${occasionItem.title}`;
+      conceptSummary.textContent =
+        `${app.idea} Nag-i-spark ito ng concept mula sa ${app.name} at itinatapat sa "${styleItem.title}" at "${occasionItem.title}" sa Ko-fi.`;
 
-      conceptDesc.textContent =
-        `${activeApp.note} Tugmang occasion/invite sa Ko-fi: ${occasionMatch.title}. Tugmang style/pack sa Ko-fi: ${styleMatch.title}.`;
+      styleMatchText.textContent = styleItem.title;
+      occasionMatchText.textContent = occasionItem.title;
 
-      styleNote.textContent = cue
-        ? `Style / Concept Direction ("${cue}"): Nakatapat sa "${styleMatch.title}" at "${occasionMatch.title}" sa Ko-fi.`
-        : `Style / Concept Direction: Nakatapat sa "${styleMatch.title}" at "${occasionMatch.title}" sa Ko-fi mula sa napiling blueprint.`;
+      appLink.href = app.url;
+      appLink.textContent = `Buksan: ${app.name}`;
 
-      appLink.href = activeApp.url;
-      appLink.textContent = `Buksan: ${activeApp.name}`;
-      kofiOccasionLink.href = occasionMatch.url;
-      kofiOccasionLink.textContent = `Ko-fi: ${occasionMatch.title}`;
-      kofiStyleLink.href = styleMatch.url;
-      kofiStyleLink.textContent = `Ko-fi: ${styleMatch.title}`;
+      styleKofiLink.href = styleItem.url;
+      styleKofiLink.textContent = `Style: ${styleItem.title} (Ko-fi)`;
 
-      document.querySelectorAll(".app-card").forEach((el) => {
-        el.classList.toggle("active", el.dataset.id === activeApp.id);
+      occasionKofiLink.href = occasionItem.url;
+      occasionKofiLink.textContent = `Occasion: ${occasionItem.title} (Ko-fi)`;
+
+      document.querySelectorAll(".app-card").forEach((el, idx) => {
+        el.classList.toggle("active", idx === activeAppIndex);
       });
     }
 
-    HUB.apps.forEach((app) => {
+    HUB.apps.forEach((app, idx) => {
       const card = document.createElement("article");
       card.className = "app-card";
-      card.dataset.id = app.id;
       card.innerHTML = `
         <h2>${app.name}</h2>
-        <p>${app.note}</p>
+        <p>${app.idea}</p>
         <div>${app.tags.map((t) => `<span class="tag">#${t}</span>`).join("")}</div>
       `;
       card.addEventListener("click", () => {
-        activeApp = app;
-        updateConcept();
+        activeAppIndex = idx;
+        sparkOffset = 0;
+        updateHub();
+        trackHubEvent("hub_app_select", { app_id: app.id, app_name: app.name });
       });
       grid.appendChild(card);
     });
 
-    moodInput.addEventListener("input", updateConcept);
-    document.getElementById("surpriseBtn").addEventListener("click", () => {
-      const nextIndex = (HUB.apps.findIndex((a) => a.id === activeApp.id) + 1) % HUB.apps.length;
-      activeApp = HUB.apps[nextIndex];
-      updateConcept();
+    document.getElementById("sparkBtn").addEventListener("click", () => {
+      sparkOffset += 1;
+      const { app, styleItem, occasionItem } = getCurrentPair();
+      updateHub();
+      trackHubEvent("hub_idea_spark", {
+        app_id: app.id,
+        style_item: styleItem.title,
+        occasion_item: occasionItem.title
+      });
+    });
+
+    [appLink, styleKofiLink, occasionKofiLink].forEach((el) => {
+      el.addEventListener("click", () => {
+        const { app } = getCurrentPair();
+        trackHubEvent("hub_outbound_click", {
+          link_id: el.id,
+          target_url: el.href,
+          app_id: app.id
+        });
+      });
     });
 
     downloadIdeaBtn.addEventListener("click", () => {
-      const cue = moodInput.value.trim();
-      const occasionMatch = matchKofiItem(
-        HUB.kofiOccasions,
-        cue,
-        HUB.kofiOccasions[HUB.kofiOccasions.length - 1]
-      );
-      const styleMatch = matchKofiItem(
-        HUB.kofiStyles,
-        cue,
-        HUB.kofiStyles[HUB.kofiStyles.length - 1]
-      );
-
+      const { app, styleItem, occasionItem } = getCurrentPair();
       const content = [
-        `Blueprint App: ${activeApp.name} (${activeApp.url})`,
-        `DNA: ${activeApp.tags.join(" + ")}`,
-        `Style / Occasion Cue: ${cue || "Default Spark"}`,
+        `Studio: HandleVault Store Studio`,
+        `Blueprint App: ${app.name} (${app.url})`,
         `Concept: ${conceptTitle.textContent}`,
-        `Details: ${conceptDesc.textContent}`,
-        `Ko-fi Occasion Link (${occasionMatch.title}): ${occasionMatch.url}`,
-        `Ko-fi Style Link (${styleMatch.title}): ${styleMatch.url}`
+        `Summary: ${conceptSummary.textContent}`,
+        `Style Pack (${styleItem.title}): ${styleItem.url}`,
+        `Occasion Pack (${occasionItem.title}): ${occasionItem.url}`
       ].join("\n");
 
       const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${activeApp.id}-kofi-idea.txt`;
+      a.download = `${app.id}-${styleItem.title.toLowerCase().replace(/\s+/g, "-")}.txt`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      trackHubEvent("hub_idea_download", {
+        app_id: app.id,
+        style_item: styleItem.title,
+        occasion_item: occasionItem.title
+      });
     });
 
-    updateConcept();
+    updateHub();
   </script>
 </body>
 </html>
