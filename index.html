@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HandleVault — Simple Blueprint Hub</title>
+  <title>HandleVault — Blueprint & Style Concept Hub</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -17,12 +17,13 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 18px 14px 44px;
+      padding: 18px 14px 48px;
+      line-height: 1.45;
     }
-    .wrap { max-width: 860px; margin: 0 auto; }
+    .wrap { max-width: 880px; margin: 0 auto; }
     .top {
       display: flex;
       justify-content: space-between;
@@ -31,7 +32,7 @@
       gap: 8px;
       margin-bottom: 14px;
     }
-    .brand { font-weight: 800; font-size: 1.05rem; }
+    .brand { font-weight: 800; font-size: 1.08rem; }
     .top-links { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip-link {
       text-decoration: none;
@@ -61,7 +62,17 @@
       margin-bottom: 6px;
     }
     h1 { margin: 0 0 6px; font-size: 1.25rem; color: var(--accent); }
-    .desc { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; }
+    .desc { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
+    .style-note {
+      margin: 0 0 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 11px;
+    }
     .quick-row {
       display: flex;
       gap: 8px;
@@ -100,6 +111,7 @@
       border: 1px solid var(--line);
       background: var(--card);
       color: var(--ink);
+      cursor: pointer;
     }
     .btn.primary {
       background: var(--accent);
@@ -146,19 +158,21 @@
     </header>
 
     <section class="concept-card" aria-live="polite">
-      <span class="badge" id="dnaBadge">DNA: EVENTS + INVITES</span>
+      <span class="badge" id="dnaBadge">DNA: EVENTS + PLANNING</span>
       <h1 id="conceptTitle">Blueprint Concept</h1>
       <p class="desc" id="conceptDesc"></p>
+      <p class="style-note" id="styleNote"></p>
 
       <div class="quick-row">
-        <input id="moodInput" class="quick-input" type="text" placeholder="Opsyonal: lagay ng mood o event (e.g. birthday, daily reset)" />
-        <button id="surpriseBtn" class="quick-btn" type="button">Quick Match</button>
+        <input id="moodInput" class="quick-input" type="text" placeholder="Lagay ng style, mood, o event (e.g. minimalist, birthday, daily reset)" />
+        <button id="surpriseBtn" class="quick-btn" type="button">Next Idea Spark</button>
       </div>
 
       <div class="actions">
-        <a id="appLink" class="btn primary" href="#" target="_blank" rel="noopener noreferrer">Buksan ang App</a>
-        <a id="kofiLink" class="btn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi Planners</a>
-        <a id="gumroadLink" class="btn" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">Gumroad Invites</a>
+        <a id="appLink" class="btn primary" href="#" target="_blank" rel="noopener noreferrer">Buksan Blueprint App</a>
+        <a id="kofiLink" class="btn" href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Kunin ZIP Planner (Ko-fi)</a>
+        <a id="gumroadLink" class="btn" href="https://vaultkeeper117.gumroad.com" target="_blank" rel="noopener noreferrer">Kunin / Render Invite (Gumroad)</a>
+        <button id="downloadIdeaBtn" class="btn" type="button">I-download ang Idea (.txt)</button>
       </div>
     </section>
 
@@ -176,7 +190,7 @@
           url: "https://arawan-petsa-peligro.vercel.app",
           accent: "#dc2626",
           tags: ["events", "planning"],
-          note: "Gabay sa petsa at iskedyul bago mag-finalize ng plano o invite."
+          note: "Nagbibigay ng idea sa petsa at timeline bago mag-finalize ng plano o invite."
         },
         {
           id: "daily-reset-planner",
@@ -184,7 +198,7 @@
           url: "https://planners-daily-reset-planner.vercel.app",
           accent: "#0d9488",
           tags: ["planning", "routine"],
-          note: "Pang-araw-araw na reset flow na tugma sa 10 ZIP planners sa Ko-fi."
+          note: "Nagbibigay ng spark para sa pang-araw-araw na routine at planner layout."
         },
         {
           id: "kuryente-check",
@@ -192,7 +206,7 @@
           url: "https://kuryente-check-zeta.vercel.app",
           accent: "#d97706",
           tags: ["planning", "render"],
-          note: "Mabilis na check blueprint para hindi sumablay ang lakad o render."
+          note: "Blueprint peg para sa maayos na schedule readiness at custom render."
         },
         {
           id: "garden-of-eden-notebook",
@@ -200,7 +214,7 @@
           url: "https://garden-of-eden-notebook.vercel.app",
           accent: "#16a34a",
           tags: ["planning", "routine"],
-          note: "Lugar para ayusin ang ideya at notes bago i-pair sa planner o invite."
+          note: "Space para mag-spark ng notes at concepts bago piliin ang tugmang planner."
         },
         {
           id: "delusional-invite-studio",
@@ -208,7 +222,7 @@
           url: "https://delusional-invite-studio.vercel.app",
           accent: "#7c3aed",
           tags: ["invites", "render"],
-          note: "Blueprint peg para sa 10 invite letters sa Gumroad at custom render."
+          note: "Nagbibigay ng style peg para sa 10 invite letters sa Gumroad o custom render."
         },
         {
           id: "reimagined-couscous",
@@ -216,7 +230,7 @@
           url: "https://reimagined-couscous-gold.vercel.app",
           accent: "#2563eb",
           tags: ["events", "render"],
-          note: "Creative twist blueprint para sa kakaibang event o custom render."
+          note: "Creative twist spark para sa kakaibang event concept o custom style render."
         }
       ]
     };
@@ -226,31 +240,36 @@
     const dnaBadge = document.getElementById("dnaBadge");
     const conceptTitle = document.getElementById("conceptTitle");
     const conceptDesc = document.getElementById("conceptDesc");
+    const styleNote = document.getElementById("styleNote");
     const moodInput = document.getElementById("moodInput");
     const appLink = document.getElementById("appLink");
     const kofiLink = document.getElementById("kofiLink");
     const gumroadLink = document.getElementById("gumroadLink");
+    const downloadIdeaBtn = document.getElementById("downloadIdeaBtn");
 
     function updateConcept() {
       const cue = moodInput.value.trim();
-      const hasInvite = activeApp.tags.includes("invites") || /invite|party|event|bday|birthday/i.test(cue);
-      const hasPlanner = activeApp.tags.includes("planning") || /plan|reset|routine|daily|schedule/i.test(cue);
+      const hasInvite =
+        activeApp.tags.includes("invites") ||
+        /invite|party|event|bday|birthday|card|letter/i.test(cue);
 
       document.documentElement.style.setProperty("--accent", activeApp.accent);
       dnaBadge.textContent = `DNA: ${activeApp.tags.map((t) => t.toUpperCase()).join(" + ")}`;
 
       conceptTitle.textContent = cue
-        ? `${activeApp.name} — Concept para sa "${cue}"`
-        : `${activeApp.name} — Ready Blueprint Concept`;
+        ? `${activeApp.name} — Idea Spark para sa "${cue}"`
+        : `${activeApp.name} — Ready Idea & Style Spark`;
 
       const suggestedStore = hasInvite
         ? "10 invite letters sa Gumroad"
         : "10 ZIP planners sa Ko-fi";
 
       conceptDesc.textContent =
-        `${activeApp.note} Gamitin ang app bilang blueprint, tapos silipin ang ${suggestedStore}` +
-        (hasInvite && hasPlanner ? " at ang katugmang planner/invite pack" : "") +
-        " para sa sarili mong kopya o custom render.";
+        `${activeApp.note} Gamitin ang app bilang blueprint spark, tapos silipin ang ${suggestedStore} para sa ready copy o custom render.`;
+
+      styleNote.textContent = cue
+        ? `Style / Concept Direction ("${cue}"): Puwedeng i-download ang tugmang pack sa Ko-fi/Gumroad o ipagpatuloy bilang custom style render.`
+        : "Style / Concept Direction: Piliin ang blueprint app sa ibaba o mag-type ng style/vibe para itugma sa ZIP planners (Ko-fi) o invite letters (Gumroad).";
 
       appLink.href = activeApp.url;
       appLink.textContent = `Buksan: ${activeApp.name}`;
@@ -283,6 +302,37 @@
       const nextIndex = (HUB.apps.findIndex((a) => a.id === activeApp.id) + 1) % HUB.apps.length;
       activeApp = HUB.apps[nextIndex];
       updateConcept();
+    });
+
+    downloadIdeaBtn.addEventListener("click", () => {
+      const cue = moodInput.value.trim();
+      const hasInvite =
+        activeApp.tags.includes("invites") ||
+        /invite|party|event|bday|birthday|card|letter/i.test(cue);
+
+      const chosenStoreUrl = hasInvite ? HUB.gumroad : HUB.kofi;
+      const chosenStoreLabel = hasInvite
+        ? "Gumroad (10 Invite Letters / Render)"
+        : "Ko-fi (10 ZIP Planners / Render)";
+
+      const content = [
+        `Blueprint App: ${activeApp.name} (${activeApp.url})`,
+        `DNA: ${activeApp.tags.join(" + ")}`,
+        `Style / Event Cue: ${cue || "Default Spark"}`,
+        `Concept: ${conceptTitle.textContent}`,
+        `Details: ${conceptDesc.textContent}`,
+        `Kunin / I-render dito: ${chosenStoreLabel} -> ${chosenStoreUrl}`
+      ].join("\n");
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${activeApp.id}-idea.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
     updateConcept();
