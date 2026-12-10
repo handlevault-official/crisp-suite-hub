@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<title>33 World Rooms · Room Switcher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090E1A;
+  --panel:#11192D;
+  --panel-2:#17223D;
+  --line:#253559;
+  --fg:#F3F7FF;
+  --mute:#94A6C8;
+  --or:#F97316;
+  --cy:#22D3EE;
+  --gd:#FBBF24;
+  --wall:#16213A;
+  --floor:#4A3426;
+  --s1:#0B1633;
+  --s2:#1C2F5E;
+  --dk:#8A5A2B;
+  --rug:#0E7490;
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="day"]{
+  --bg:#ECEFF4;
+  --panel:#FFFFFF;
+  --panel-2:#F3F6FA;
+  --line:#C9D3E2;
+  --fg:#0F172A;
+  --mute:#475569;
+  --or:#EA580C;
+  --cy:#0891B2;
+  --gd:#D97706;
+  --wall:#DFE9F6;
+  --floor:#C9A47A;
+  --s1:#7DD3FC;
+  --s2:#E0F2FE;
+  --dk:#A5723C;
+  --rug:#0284C7;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:500 14px/1.4 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;transition:background .25s ease,color .25s ease}
+main{max-width:1040px;margin:0 auto;padding:14px 14px 64px;display:flex;flex-direction:column;gap:12px}
+
+/* Compact Sub-Page Header (Not a Main Hub) */
+.subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px}
+.subhead-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.back-btn{border:1.5px solid var(--line);background:var(--panel-2);color:var(--fg);border-radius:999px;padding:7px 13px;font:800 12px/1 inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.back-btn:hover{border-color:var(--cy)}
+.room-title{margin:0;font-size:16px;font-weight:800}
+.room-tag{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;color:var(--gd)}
+.nav-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-btn{border:1px solid var(--line);background:var(--panel-2);color:var(--fg);border-radius:999px;padding:6px 12px;font:700 11.5px/1 inherit;cursor:pointer}
+.nav-btn:hover{border-color:var(--or)}
+.nav-btn.primary{background:var(--or);border-color:var(--or);color:#fff}
+
+/* Animated Stage + Desktop */
+#stage{position:relative;aspect-ratio:16/9;max-height:500px;width:100%;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
+#stage svg{position:absolute;inset:0;width:100%;height:100%}
+
+.pet{position:absolute;transform:translate(-50%,-100%);transition:left 2.6s ease-in-out,top 2.6s ease-in-out;text-align:center;cursor:pointer;width:13%;z-index:4}
+.pet .face{display:inline-block;font-size:clamp(28px,5.5vw,48px);line-height:1;transition:transform .28s}
+.pet.awake .face{animation:bob 1.15s ease-in-out infinite}
+.pet.hop .face{animation:hop .48s ease}
+.pet.sleep .face{transform:rotate(-14deg) scale(.88);filter:saturate(.72) brightness(.86)}
+.pet small{display:block;font-size:clamp(9px,1.3vw,11px);font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px #000c}
+.zz{position:absolute;left:62%;top:-4px;font-weight:900;color:#fff;pointer-events:none;display:none}
+.pet.sleep .zz{display:block}
+.zz i{position:absolute;font-style:normal;font-size:clamp(12px,2vw,18px);opacity:0;animation:z 3s ease-in infinite}
+.zz i:nth-child(2){animation-delay:1s}.zz i:nth-child(3){animation-delay:2s}
+.say{position:absolute;bottom:110%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#0f1b2d;border-radius:10px;padding:3px 9px;font-size:11px;font-weight:800;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+.say.on{opacity:1}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-20px) scale(1.12)}100%{transform:translateY(0)}}
+@keyframes z{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(14px,-32px)}}
+.scr{animation:typing 2.6s steps(6) infinite}.scr:nth-child(2){animation-delay:.4s}.scr:nth-child(3){animation-delay:.9s}
+@keyframes typing{0%{width:10px}100%{width:96px}}
+.lamp{animation:glow 3s ease-in-out infinite alternate}@keyframes glow{from{opacity:.55}to{opacity:.92}}
+@keyframes drift{0%{transform:translateX(0)}50%{transform:translateX(12px)}100%{transform:translateX(0)}}
+.sky-drift{animation:drift 8s ease-in-out infinite}
+@keyframes pulseBeacon{0%,100%{opacity:.35;r:4}50%{opacity:1;r:7}}
+.beacon{animation:pulseBeacon 2.2s ease-in-out infinite}
+
+.vibe-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:9px 14px}
+.vibe-text{margin:0;font-size:12.5px;font-weight:700;color:var(--fg)}
+.apply-hub-btn{border:0;border-radius:999px;padding:8px 14px;background:linear-gradient(135deg,var(--or),var(--cy));color:#fff;font:800 12px/1 inherit;cursor:pointer}
+
+/* 33 Rooms Picker Only */
+.picker{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.picker-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.picker-label{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--line);background:var(--panel-2);color:var(--fg);border-radius:999px;padding:5px 11px;font:700 11.5px/1 inherit;cursor:pointer}
+.filter-btn.active{background:var(--cy);color:#06131A;border-color:var(--cy);font-weight:800}
+
+.rooms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;max-height:290px;overflow-y:auto;padding-right:4px}
+.room-card{border:1.5px solid var(--line);background:var(--panel-2);color:var(--fg);border-radius:13px;padding:8px 10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:transform .14s ease,border-color .14s ease}
+.room-card:hover{transform:translateY(-2px);border-color:var(--cy)}
+.room-card.active{border-color:var(--or);box-shadow:0 0 0 2px rgba(249,115,22,.25);background:var(--panel)}
+.room-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.room-num{font-size:10px;font-weight:800;color:var(--gd)}
+.room-dot{width:13px;height:13px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.room-name{font-size:12px;font-weight:800;line-height:1.2}
+.room-region{font-size:10.5px;color:var(--mute);font-weight:600}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#0F172A;color:#F8FAFC;border:1px solid var(--line);font:700 12.5px/1 inherit;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:50}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<main>
+  <header class="subhead">
+    <div class="subhead-left">
+      <a class="back-btn" id="back" href="./">← Main Hub</a>
+      <h1 class="room-title" id="ttl">#01 · Baguio Pine Loft</h1>
+      <span class="room-tag" id="regionBadge">Asia · 01/33</span>
+    </div>
+    <div class="nav-group">
+      <button type="button" class="nav-btn" id="prevRoomBtn">← Prev</button>
+      <button type="button" class="nav-btn" id="nextRoomBtn">Next →</button>
+      <button type="button" class="nav-btn primary" id="shuffleRoomBtn">Random 33</button>
+    </div>
+  </header>
+
+  <div id="stage" aria-label="Animated room with desktop workstation and pets">
+    <svg viewBox="0 0 800 450" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--s1)"/>
+          <stop offset="1" style="stop-color:var(--s2)"/>
+        </linearGradient>
+        <radialGradient id="lg">
+          <stop offset="0" stop-color="#fbbf24" stop-opacity=".75"/>
+          <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Wall & Trim -->
+      <rect width="800" height="450" style="fill:var(--wall)"/>
+      <rect x="0" y="285" width="800" height="8" fill="#0003"/>
+
+      <!-- World Window -->
+      <rect x="56" y="38" width="270" height="175" rx="12" style="fill:var(--dk)"/>
+      <rect x="68" y="50" width="246" height="151" rx="6" fill="url(#sk)"/>
+      <g id="skyfx"></g>
+      <g id="landmarkFx"></g>
+      <path d="M191 50V201M68 125H314" stroke="#0005" stroke-width="5"/>
+
+      <!-- Shelf, Books & Plant -->
+      <rect x="495" y="96" width="235" height="10" rx="3" style="fill:var(--dk)"/>
+      <rect x="512" y="56" width="14" height="40" fill="#10b981"/>
+      <rect x="529" y="44" width="12" height="52" fill="#fbbf24"/>
+      <rect x="544" y="62" width="16" height="34" fill="#22d3ee"/>
+      <rect x="563" y="50" width="12" height="46" fill="#fb923c"/>
+      <ellipse cx="668" cy="90" rx="26" ry="10" fill="#7a4a22"/>
+      <path d="M668 86C648 56 648 42 658 32M668 86C688 58 694 40 680 28M668 86V36" stroke="#34d399" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+      <!-- Floor & Rug -->
+      <polygon points="0,293 800,293 800,450 0,450" style="fill:var(--floor)"/>
+      <ellipse cx="400" cy="398" rx="275" ry="42" style="fill:var(--rug)" opacity=".55"/>
+      <ellipse cx="400" cy="398" rx="235" ry="30" fill="none" stroke="#22d3EE" stroke-width="3" opacity=".6"/>
+
+      <!-- Desktop Workstation -->
+      <rect x="225" y="264" width="350" height="18" rx="5" style="fill:var(--dk)"/>
+      <rect x="242" y="282" width="14" height="68" style="fill:var(--dk)"/>
+      <rect x="544" y="282" width="14" height="68" style="fill:var(--dk)"/>
+
+      <!-- Monitor -->
+      <rect x="325" y="164" width="155" height="96" rx="8" fill="#0b1220" stroke="#64748b" stroke-width="5"/>
+      <rect x="394" y="260" width="18" height="6" fill="#64748b"/>
+      <svg x="333" y="172" width="139" height="80" viewBox="0 0 139 80">
+        <rect width="139" height="80" fill="#0f1b2d"/>
+        <text id="mlv" x="8" y="16" font-size="11" font-weight="900" fill="#fbbf24" style="font-family:Trebuchet MS,sans-serif">LVL 1 · RM 01</text>
+        <rect x="8" y="24" width="122" height="7" rx="3.5" fill="#25344f"/>
+        <rect id="mxp" x="8" y="24" width="30" height="7" rx="3.5" fill="#fb923c"/>
+        <rect class="scr" x="8" y="42" width="10" height="5" rx="2" fill="#22d3ee"/>
+        <rect class="scr" x="8" y="53" width="10" height="5" rx="2" fill="#34d399"/>
+        <rect class="scr" x="8" y="64" width="10" height="5" rx="2" fill="#fbbf24"/>
+      </svg>
+
+      <!-- Desk Lamp & Mug -->
+      <circle class="lamp" cx="260" cy="230" r="46" fill="url(#lg)"/>
+      <path d="M260 264V230l18-22" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="282" cy="206" rx="16" ry="8" fill="#fb923c"/>
+      <rect x="528" y="244" width="18" height="20" rx="3" fill="#e2e8f0"/>
+      <path d="M546 250h6a5 5 0 0 1 0 10h-6" stroke="#e2e8f0" stroke-width="3" fill="none"/>
+
+      <!-- Pet Cushion -->
+      <ellipse cx="645" cy="404" rx="76" ry="19" fill="#0005"/>
+      <ellipse cx="645" cy="395" rx="72" ry="21" fill="#f59e0b"/>
+      <ellipse cx="645" cy="389" rx="54" ry="13" fill="#fbbf24"/>
+    </svg>
+  </div>
+
+  <div class="vibe-bar">
+    <p class="vibe-text" id="roomVibeText">Crisp mountain pine breeze &amp; morning mist.</p>
+    <button type="button" class="apply-hub-btn" id="applyRoomThemeBtn">Apply Room Theme to Main Hub</button>
+  </div>
+
+  <section class="picker" aria-label="33 World Rooms">
+    <div class="picker-top">
+      <span class="picker-label">Choose from 33 Animated World Rooms</span>
+      <div class="filters" role="group" aria-label="Region Filter">
+        <button type="button" class="filter-btn active" data-region="All">All (33)</button>
+        <button type="button" class="filter-btn" data-region="Asia">Asia</button>
+        <button type="button" class="filter-btn" data-region="Europe">Europe</button>
+        <button type="button" class="filter-btn" data-region="Americas">Americas</button>
+        <button type="button" class="filter-btn" data-region="Nature &amp; Beyond">Nature &amp; Beyond</button>
+      </div>
+    </div>
+    <div class="rooms-grid" id="roomsGrid"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const HUB_KEY = "hv_unified_hub_v1";
+
+const ROOMS_33 = [
+  { id:1,  name:"Baguio Pine Loft",       region:"Asia",            sky:"mist",   vibe:"Crisp mountain pine breeze & morning mist.",            wall:"#162624", floor:"#4A3728", s1:"#13383A", s2:"#2B6668", dk:"#7C5333", rug:"#10B981", or:"#34D399", cy:"#38BDF8", light:false },
+  { id:2,  name:"Tokyo Shibuya Neon",     region:"Asia",            sky:"neon",   vibe:"Electric midnight skyline & rain-slicked reflections.", wall:"#121629", floor:"#2A2F45", s1:"#090D1F", s2:"#1E1B4B", dk:"#475569", rug:"#06B6D4", or:"#F97316", cy:"#22D3EE", light:false },
+  { id:3,  name:"Kyoto Bamboo Tea House", region:"Asia",            sky:"day",    vibe:"Sunlit bamboo grove & quiet tatami warmth.",            wall:"#E8EFE6", floor:"#B89365", s1:"#86EFAC", s2:"#DCFCE7", dk:"#8C6239", rug:"#059669", or:"#16A34A", cy:"#0D9488", light:true },
+  { id:4,  name:"Seoul Hanok Rooftop",    region:"Asia",            sky:"sunset", vibe:"Namsan tower glow under a warm amber dusk.",            wall:"#1F1A24", floor:"#523A28", s1:"#3B1D36", s2:"#9A3412", dk:"#8A5A2B", rug:"#F59E0B", or:"#FB923C", cy:"#38BDF8", light:false },
+  { id:5,  name:"El Nido Lagoon Deck",    region:"Asia",            sky:"day",    vibe:"Turquoise limestone cliffs & clear island breeze.",     wall:"#E0F2FE", floor:"#C7A276", s1:"#0284C7", s2:"#7DD3FC", dk:"#9A6B3B", rug:"#0891B2", or:"#EA580C", cy:"#0284C7", light:true },
+  { id:6,  name:"Singapore Marina Bay",   region:"Asia",            sky:"neon",   vibe:"Supertree lights & calm waterfront bay.",                wall:"#0E1B2B", floor:"#364152", s1:"#081426", s2:"#163859", dk:"#64748B", rug:"#22D3EE", or:"#38BDF8", cy:"#10B981", light:false },
+  { id:7,  name:"Taipei Jiufen Lanterns", region:"Asia",            sky:"sunset", vibe:"Red mountain lanterns glowing in misty hills.",         wall:"#241414", floor:"#4F3224", s1:"#2E1115", s2:"#7C2D12", dk:"#8A4B2B", rug:"#DC2626", or:"#F97316", cy:"#FBBF24", light:false },
+  { id:8,  name:"Bali Ubud Jungle Studio",region:"Asia",            sky:"day",    vibe:"Emerald rice terraces & tropical morning sun.",         wall:"#ECFDF5", floor:"#B5895A", s1:"#34D399", s2:"#A7F3D0", dk:"#855832", rug:"#10B981", or:"#D97706", cy:"#059669", light:true },
+  { id:9,  name:"Mount Fuji Sunrise",     region:"Asia",            sky:"sunset", vibe:"Snow-capped peak catching first dawn light.",           wall:"#151D2E", floor:"#45362B", s1:"#1E293B", s2:"#F97316", dk:"#785338", rug:"#38BDF8", or:"#FB923C", cy:"#38BDF8", light:false },
+  { id:10, name:"Paris Montmartre Attic", region:"Europe",          sky:"sunset", vibe:"Zinc rooftops & golden hour over the Eiffel silhouette.",wall:"#1E1C29", floor:"#573E2C", s1:"#2E2344", s2:"#B45309", dk:"#8C6239", rug:"#D97706", or:"#F59E0B", cy:"#38BDF8", light:false },
+  { id:11, name:"Santorini Caldera",      region:"Europe",          sky:"day",    vibe:"Crisp whitewashed walls & deep Aegean blue sea.",       wall:"#F1F5F9", floor:"#CBD5E1", s1:"#0369A1", s2:"#38BDF8", dk:"#64748B", rug:"#0284C7", or:"#0284C7", cy:"#0EA5E9", light:true },
+  { id:12, name:"Swiss Alps Chalet",      region:"Europe",          sky:"snow",   vibe:"Fresh powder peaks & warm cedar desk comfort.",         wall:"#1B2230", floor:"#5C3D28", s1:"#1E3A5F", s2:"#93C5FD", dk:"#96633B", rug:"#38BDF8", or:"#F97316", cy:"#7DD3FC", light:false },
+  { id:13, name:"Reykjavik Aurora Cabin", region:"Europe",          sky:"aurora", vibe:"Dancing emerald northern lights across arctic skies.",   wall:"#0B1721", floor:"#3A2E28", s1:"#040D14", s2:"#065F46", dk:"#6B4E38", rug:"#10B981", or:"#34D399", cy:"#22D3EE", light:false },
+  { id:14, name:"London Thames Loft",     region:"Europe",          sky:"mist",   vibe:"Moody river fog & warm brass desk lamp glow.",         wall:"#181E29", floor:"#473528", s1:"#1E293B", s2:"#475569", dk:"#785233", rug:"#0E7490", or:"#F59E0B", cy:"#38BDF8", light:false },
+  { id:15, name:"Amalfi Cliff Terrace",   region:"Europe",          sky:"day",    vibe:"Lemon groves & sparkling Mediterranean coastline.",     wall:"#FEFCE8", floor:"#C49A6C", s1:"#0284C7", s2:"#BAE6FD", dk:"#9C6B3B", rug:"#EAB308", or:"#EA580C", cy:"#0284C7", light:true },
+  { id:16, name:"Amsterdam Canal House",  region:"Europe",          sky:"day",    vibe:"Gabled brick reflections along calm morning canals.",   wall:"#EFF6FF", floor:"#B0885A", s1:"#60A5FA", s2:"#DBEAFE", dk:"#855832", rug:"#2563EB", or:"#EA580C", cy:"#0284C7", light:true },
+  { id:17, name:"Scottish Highlands",     region:"Europe",          sky:"mist",   vibe:"Rolling heather hills & peaceful loch waters.",         wall:"#162126", floor:"#46372B", s1:"#1E3A3A", s2:"#4B6B6B", dk:"#755438", rug:"#0D9488", or:"#10B981", cy:"#38BDF8", light:false },
+  { id:18, name:"Prague Old Town Tower",  region:"Europe",          sky:"night",  vibe:"Starlit cobblestones & warm amber lantern windows.",    wall:"#1A1826", floor:"#4D3627", s1:"#0F1021", s2:"#2B2647", dk:"#825634", rug:"#D97706", or:"#FBBF24", cy:"#38BDF8", light:false },
+  { id:19, name:"New York Skyline Studio",region:"Americas",        sky:"neon",   vibe:"High-rise midnight grid & focused city energy.",        wall:"#101522", floor:"#333B4D", s1:"#090D16", s2:"#1E293B", dk:"#64748B", rug:"#38BDF8", or:"#F97316", cy:"#22D3EE", light:false },
+  { id:20, name:"Banff Lake Louise",      region:"Americas",        sky:"snow",   vibe:"Glacial turquoise water framed by snowy pines.",        wall:"#0F2027", floor:"#4A3728", s1:"#0C4A6E", s2:"#7DD3FC", dk:"#7C5333", rug:"#06B6D4", or:"#22D3EE", cy:"#34D399", light:false },
+  { id:21, name:"San Francisco Bay Fog",  region:"Americas",        sky:"mist",   vibe:"Golden bridge towers peeking through coastal mist.",    wall:"#1C2029", floor:"#4D3829", s1:"#334155", s2:"#94A3B8", dk:"#855636", rug:"#EA580C", or:"#F97316", cy:"#38BDF8", light:false },
+  { id:22, name:"Sedona Red Rock Canyon", region:"Americas",        sky:"sunset", vibe:"Warm terracotta sandstone glowing at sundown.",         wall:"#241512", floor:"#5C3824", s1:"#431407", s2:"#C2410C", dk:"#9A5530", rug:"#EA580C", or:"#FB923C", cy:"#FBBF24", light:false },
+  { id:23, name:"Patagonia Fitz Roy",     region:"Americas",        sky:"snow",   vibe:"Jagged granite peaks & crisp southern winds.",          wall:"#121C29", floor:"#3F3733", s1:"#1E3A8A", s2:"#93C5FD", dk:"#64748B", rug:"#0284C7", or:"#38BDF8", cy:"#FBBF24", light:false },
+  { id:24, name:"Machu Picchu Cloud Deck",region:"Americas",        sky:"mist",   vibe:"Ancient stone terraces floating above morning clouds.", wall:"#15241E", floor:"#4D3D2E", s1:"#14532D", s2:"#6EE7B7", dk:"#7C5A38", rug:"#10B981", or:"#34D399", cy:"#FBBF24", light:false },
+  { id:25, name:"Rio Copacabana Sun",     region:"Americas",        sky:"day",    vibe:"Sugarloaf bay breeze & bright Atlantic sunshine.",      wall:"#F0F9FF", floor:"#C9A47A", s1:"#0284C7", s2:"#BAE6FD", dk:"#9C6B3B", rug:"#10B981", or:"#F59E0B", cy:"#0284C7", light:true },
+  { id:26, name:"Vancouver Island Cabin", region:"Americas",        sky:"mist",   vibe:"Cedar rainforest dock & calm Pacific tide.",            wall:"#132124", floor:"#4A3728", s1:"#164E63", s2:"#475569", dk:"#7C5333", rug:"#0D9488", or:"#22D3EE", cy:"#34D399", light:false },
+  { id:27, name:"Sahara Starlight Camp",  region:"Nature & Beyond", sky:"night",  vibe:"Silent golden dunes beneath a crystal Milky Way.",      wall:"#1F1812", floor:"#5C4328", s1:"#090A14", s2:"#1E1B38", dk:"#966D36", rug:"#D97706", or:"#FBBF24", cy:"#38BDF8", light:false },
+  { id:28, name:"Bora Bora Overwater",    region:"Nature & Beyond", sky:"day",    vibe:"Glass-clear coral lagoon right beneath your desk.",     wall:"#ECFEFF", floor:"#C7A276", s1:"#06B6D4", s2:"#CFFAFE", dk:"#9A6B3B", rug:"#06B6D4", or:"#0891B2", cy:"#10B981", light:true },
+  { id:29, name:"Serengeti Acacia Dawn",  region:"Nature & Beyond", sky:"sunset", vibe:"Warm horizon sun rising over wide savanna plains.",     wall:"#241A11", floor:"#593E25", s1:"#7C2D12", s2:"#F59E0B", dk:"#966336", rug:"#D97706", or:"#F59E0B", cy:"#34D399", light:false },
+  { id:30, name:"Antarctica Ice Station", region:"Nature & Beyond", sky:"snow",   vibe:"Blue icebergs & quiet polar research calm.",            wall:"#0E1C29", floor:"#334155", s1:"#0284C7", s2:"#E0F2FE", dk:"#64748B", rug:"#38BDF8", or:"#38BDF8", cy:"#22D3EE", light:false },
+  { id:31, name:"Cappadocia Balloons",    region:"Nature & Beyond", sky:"sunset", vibe:"Hot air balloons drifting over rose-tinted valleys.",   wall:"#24191D", floor:"#573E2E", s1:"#4C1D95", s2:"#FB923C", dk:"#8C6239", rug:"#F97316", or:"#FB923C", cy:"#38BDF8", light:false },
+  { id:32, name:"Bioluminescent Cove",    region:"Nature & Beyond", sky:"aurora", vibe:"Glowing cyan waves lapping a secret night shore.",      wall:"#08171E", floor:"#263842", s1:"#040D14", s2:"#0E7490", dk:"#475569", rug:"#22D3EE", or:"#22D3EE", cy:"#10B981", light:false },
+  { id:33, name:"Orbital Earth View",     region:"Nature & Beyond", sky:"space",  vibe:"Curved blue horizon & silent stars from low orbit.",    wall:"#090D16", floor:"#1E293B", s1:"#02040A", s2:"#0B1938", dk:"#475569", rug:"#38BDF8", or:"#F97316", cy:"#22D3EE", light:false }
+];
+
+let S = {};
+try{ S = JSON.parse(localStorage.getItem(HUB_KEY) || "{}"); }catch(e){}
+
+const urlRoom = Number(new URLSearchParams(location.search).get("room"));
+let currentRoomId = (urlRoom >= 1 && urlRoom <= 33) ? urlRoom : (Number(S.selectedRoomId) || 1);
+let activeRegion = "All";
+
+const need = l => 80 + l * 20;
+const lvl = S.lvl || 1;
+const xp = S.xp || 0;
+
+let toastTimer;
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("on"), 1800);
+}
+
+function renderSkyAndLandmark(room){
+  const fx = $("skyfx");
+  const lm = $("landmarkFx");
+  const t = room.sky;
+
+  if(t === "day"){
+    fx.innerHTML = '<circle cx="268" cy="84" r="20" fill="#fde047"/><g class="sky-drift" fill="#fff" opacity=".9"><ellipse cx="135" cy="95" rx="34" ry="11"/><circle cx="122" cy="86" r="13"/><circle cx="148" cy="84" r="15"/></g>';
+  } else if(t === "sunset"){
+    fx.innerHTML = '<circle cx="191" cy="142" r="28" fill="#fbbf24" opacity=".9"/><ellipse cx="130" cy="88" rx="38" ry="8" fill="#fdba74" opacity=".35"/>';
+  } else if(t === "aurora"){
+    fx.innerHTML = '<path d="M72 95 Q140 60 205 92 T310 78" stroke="#34d399" stroke-width="14" fill="none" opacity=".45" stroke-linecap="round"/><path d="M80 115 Q160 80 230 110 T312 95" stroke="#22d3ee" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round"/><circle cx="110" cy="70" r="2" fill="#fff"/><circle cx="255" cy="68" r="2.2" fill="#fff"/>';
+  } else if(t === "snow"){
+    fx.innerHTML = '<circle cx="262" cy="80" r="16" fill="#f8fafc" opacity=".85"/>' +
+      [[95,75],[135,105],[175,70],[220,112],[285,95],[155,140],[245,145]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#fff" opacity=".85"/>`).join("");
+  } else if(t === "space"){
+    fx.innerHTML = '<circle cx="191" cy="245" r="110" fill="#0284c7"/><circle cx="191" cy="245" r="114" fill="none" stroke="#38bdf8" stroke-width="3" opacity=".6"/>' +
+      [[95,70],[140,95],[235,68],[285,105],[115,130],[265,135]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#fff"/>`).join("");
+  } else if(t === "neon"){
+    fx.innerHTML = '<circle cx="265" cy="78" r="14" fill="#fef3c7" opacity=".8"/><circle class="beacon" cx="128" cy="96" r="4" fill="#f97316"/><circle class="beacon" cx="242" cy="88" r="4" fill="#22d3ee"/>';
+  } else if(t === "mist"){
+    fx.innerHTML = '<g class="sky-drift" fill="#e2e8f0" opacity=".28"><ellipse cx="150" cy="118" rx="68" ry="14"/><ellipse cx="235" cy="142" rx="62" ry="12"/></g>';
+  } else {
+    fx.innerHTML = '<circle cx="258" cy="84" r="18" fill="#fef3c7"/><circle cx="268" cy="78" r="16" fill="var(--s1)"/>' +
+      [[105,76],[145,102],[185,72],[220,115],[125,138]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#fff"/>`).join("");
+  }
+
+  if(room.sky === "space"){
+    lm.innerHTML = "";
+  } else if(room.sky === "neon"){
+    lm.innerHTML = '<rect x="76" y="130" width="26" height="71" fill="#0f172a"/><rect x="108" y="108" width="32" height="93" fill="#1e293b"/><rect x="146" y="138" width="28" height="63" fill="#0f172a"/><rect x="218" y="102" width="34" height="99" fill="#1e293b"/><rect x="258" y="126" width="44" height="75" fill="#0f172a"/>';
+  } else if([5,11,15,25,28,32].includes(room.id)){
+    lm.innerHTML = '<path d="M68 158 Q145 148 210 158 T314 155 L314 201 L68 201 Z" fill="#0284c7" opacity=".65"/><polygon points="74,201 112,126 148,201" fill="#334155" opacity=".75"/>';
+  } else {
+    lm.innerHTML = '<polygon points="68,201 128,128 188,201" fill="#0f172a" opacity=".45"/><polygon points="150,201 224,116 302,201" fill="#0f172a" opacity=".55"/>';
+  }
+}
+
+function applyRoom(roomId){
+  const room = ROOMS_33.find(r => r.id === roomId) || ROOMS_33[0];
+  currentRoomId = room.id;
+  document.documentElement.dataset.theme = room.light ? "day" : "night";
+
+  const root = document.documentElement.style;
+  root.setProperty("--wall", room.wall);
+  root.setProperty("--floor", room.floor);
+  root.setProperty("--s1", room.s1);
+  root.setProperty("--s2", room.s2);
+  root.setProperty("--dk", room.dk);
+  root.setProperty("--rug", room.rug);
+  root.setProperty("--or", room.or);
+  root.setProperty("--cy", room.cy);
+
+  const numStr = String(room.id).padStart(2, "0");
+  $("ttl").textContent = `#${numStr} · ${room.name}`;
+  $("regionBadge").textContent = `${room.region} · ${numStr}/33`;
+  $("roomVibeText").textContent = room.vibe;
+  $("mlv").textContent = `LVL ${lvl} · RM ${numStr}`;
+  $("mxp").setAttribute("width", String(122 * Math.min(1, xp / need(lvl))));
+
+  renderSkyAndLandmark(room);
+
+  document.querySelectorAll(".room-card").forEach(el => {
+    el.classList.toggle("active", Number(el.dataset.roomId) === room.id);
+  });
+
+  try{
+    S.selectedRoomId = room.id;
+    localStorage.setItem(HUB_KEY, JSON.stringify(S));
+  }catch(e){}
+}
+
+function applyRoomThemeToMainHub(){
+  const room = ROOMS_33.find(r => r.id === currentRoomId) || ROOMS_33[0];
+  try{
+    const latest = JSON.parse(localStorage.getItem(HUB_KEY) || "{}");
+    latest.selectedRoomId = room.id;
+    latest.mode = room.light ? "day" : "night";
+    latest.roomThemeOverride = {
+      roomId: room.id,
+      roomName: room.name,
+      mode: room.light ? "day" : "night",
+      wall: room.wall,
+      floor: room.floor,
+      s1: room.s1,
+      s2: room.s2,
+      dk: room.dk,
+      or: room.or,
+      cy: room.cy
+    };
+    localStorage.setItem(HUB_KEY, JSON.stringify(latest));
+    toast(`Applied "${room.name}" theme to Main Hub`);
+  }catch(e){
+    toast("Could not save hub theme");
+  }
+}
+
+function renderRoomsList(){
+  const grid = $("roomsGrid");
+  const filtered = activeRegion === "All"
+    ? ROOMS_33
+    : ROOMS_33.filter(r => r.region === activeRegion);
+
+  grid.innerHTML = filtered.map(r => {
+    const numStr = String(r.id).padStart(2, "0");
+    return `
+      <button type="button" class="room-card ${r.id === currentRoomId ? "active" : ""}" data-room-id="${r.id}">
+        <div class="room-top">
+          <span class="room-num">ROOM #${numStr}</span>
+          <span class="room-dot" style="background:linear-gradient(135deg,${r.or},${r.cy})"></span>
+        </div>
+        <div class="room-name">${r.name}</div>
+        <div class="room-region">${r.region}</div>
+      </button>
+    `;
+  }).join("");
+
+  grid.querySelectorAll(".room-card").forEach(btn => {
+    btn.addEventListener("click", () => applyRoom(Number(btn.dataset.roomId)));
+  });
+}
+
+/* Animated Pets inside Room */
+const ALL_PETS = [
+  { id:"foxy",   n:"Foxy",   e:"🦊", r:"Scout" },
+  { id:"hoot",   n:"Hoot",   e:"🦉", r:"Analyst" },
+  { id:"pip",    n:"Pip",    e:"🐦", r:"Courier" },
+  { id:"bzz",    n:"Bzz",    e:"🐝", r:"Builder" },
+  { id:"gear",   n:"Gear",   e:"🦝", r:"Tinkerer" },
+  { id:"plume",  n:"Plume",  e:"🦚", r:"Planner" },
+  { id:"brutus", n:"Brutus", e:"🐻", r:"Muscle" },
+  { id:"octo",   n:"Octo",   e:"🐙", r:"Multitask" }
+];
+
+let pets = Array.isArray(S.activePetIds) && S.activePetIds.length
+  ? ALL_PETS.filter(p => S.activePetIds.includes(p.id))
+  : [ALL_PETS[0], ALL_PETS[1], ALL_PETS[3]];
+
+const LINES = {
+  Scout:"Scouting this view!",
+  Analyst:"Numbers look solid.",
+  Courier:"Post delivered!",
+  Builder:"Bzz, desk ready!",
+  Tinkerer:"Monitor tuned.",
+  Planner:"Route set.",
+  Muscle:"Sprint lifted!",
+  Multitask:"Eight arms, zero stress."
+};
+
+const BED = [80, 86];
+const stage = $("stage");
+
+const els = pets.map((p, i) => {
+  const d = document.createElement("div");
+  d.className = "pet awake";
+  d.tabIndex = 0;
+  d.setAttribute("role", "button");
+  d.setAttribute("aria-label", p.n);
+  d.innerHTML = `<div class="say"></div><div class="zz"><i>z</i><i>z</i><i>z</i></div><span class="face">${p.e}</span><small>${p.n}</small>`;
+  const x = 18 + ((i * 15) % 62) + Math.random() * 6;
+  const y = 74 + Math.random() * 14;
+  d.style.left = x + "%";
+  d.style.top = y + "%";
+  stage.appendChild(d);
+  return { d, p, x, y, sleep:false, t:0 };
+});
+
+function say(o, t, ms = 2200){
+  const b = o.d.querySelector(".say");
+  b.textContent = t;
+  b.classList.add("on");
+  clearTimeout(o.t);
+  o.t = setTimeout(() => b.classList.remove("on"), ms);
+}
+function sleepNow(o){
+  o.sleep = true;
+  o.d.classList.remove("awake");
+  o.d.classList.add("sleep");
+  o.d.style.left = BED[0] + "%";
+  o.d.style.top = BED[1] + "%";
+  say(o, "zzz…", 3000);
+}
+function wake(o){
+  o.sleep = false;
+  o.d.classList.remove("sleep");
+  o.d.classList.add("awake");
+  say(o, "Back at the desk…", 2000);
+  o.d.style.left = "58%";
+  o.d.style.top = "78%";
+  setTimeout(() => {
+    if(!o.sleep){
+      say(o, "*yawn*", 1200);
+      setTimeout(() => sleepNow(o), 1600);
+    }
+  }, 7500);
+}
+
+if(els.length > 0){
+  const sleeper = els[els.length - 1];
+  setTimeout(() => {
+    say(sleeper, "*yawn*", 1400);
+    setTimeout(() => sleepNow(sleeper), 1600);
+  }, 4500);
+}
+
+els.forEach(o => {
+  const act = () => {
+    if(o.sleep) return wake(o);
+    o.d.classList.remove("hop");
+    void o.d.offsetWidth;
+    o.d.classList.add("hop");
+    say(o, LINES[o.p.r] || "Hi!");
+  };
+  o.d.onclick = act;
+  o.d.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); act(); } };
+});
+
+setInterval(() => els.forEach(o => {
+  if(o.sleep) return;
+  const nx = 15 + Math.random() * 68;
+  const ny = 72 + Math.random() * 16;
+  o.d.querySelector(".face").style.transform = nx < o.x ? "scaleX(-1)" : "scaleX(1)";
+  o.x = nx;
+  o.d.style.left = nx + "%";
+  o.d.style.top = ny + "%";
+}), 3200);
+
+$("prevRoomBtn").onclick = () => applyRoom(currentRoomId <= 1 ? 33 : currentRoomId - 1);
+$("nextRoomBtn").onclick = () => applyRoom(currentRoomId >= 33 ? 1 : currentRoomId + 1);
+$("shuffleRoomBtn").onclick = () => applyRoom(Math.floor(Math.random() * 33) + 1);
+$("applyRoomThemeBtn").onclick = applyRoomThemeToMainHub;
+$("back").onclick = e => {
+  e.preventDefault();
+  history.length > 1 ? history.back() : (location.href = "./");
+};
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeRegion = btn.dataset.region;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderRoomsList();
+  });
+});
+
+renderRoomsList();
+applyRoom(currentRoomId);
+})();
+</script>
+</body>
+</html>
