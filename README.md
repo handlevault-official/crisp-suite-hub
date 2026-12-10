@@ -28,5 +28,5 @@
 - 🚀🧩 **App Store (5-in-1 Notion Profiler & Bio Studio):** `https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/`
 
 ---
-💛 Thanks for hanging out in the **Crisp Suite Vault Store n' Hub**—stay crisp, keep leveling up, and don't forget to give your desk pets a little love! 🐾🌈☕
+💛 Thanks for hanging out in the **HandleVault Digital Atelier and Crisp Suite Hub**—stay crisp, keep leveling up, and don't forget to give your desk pets a little love! 🐾🌈☕
 
