@@ -1,6 +1,6 @@
 # ✨ HandleVault Digital Atelier and Crisp Suite Hub 🐾💼
 
-![HandleVault Penthouse Day to Night](./assets/handlevault-penthouse-day-night.gif)
+<img src="handlevault-store-night.gif" alt="HandleVault Penthouse">
 
 <p align="center">
   <a href="https://handlevault-official.github.io/crisp-suite-hub/">
