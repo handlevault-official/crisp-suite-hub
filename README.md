@@ -29,7 +29,7 @@ crisp-suite-hub/
     ├── handlevault-penthouse-day-night.gif
     └── qrcode.png
 
-## 🖼️ Image Path Guide
+.🖼️ Image Path Guide
 <!-- Kung nasa assets folder -->
 <img src="./assets/handlevault-penthouse-day-night.gif" alt="HandleVault Penthouse">
 
