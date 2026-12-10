@@ -16,7 +16,7 @@
 ## 🛍️✨ What's Inside the Store & Hub
 
 - 🚪🏠 **Rooms & Doors:** Rent (7-day or 14-day options) or unlock permanent rooms and doors where themes and decor are displayed.
-- 🎨🌿 **8 Curated Themes & Decor:** 8 streamlined workspace and room themes plus room/door decor items (such as string lights 💡 and planter/rug sets 🌱🧶) tailored for a clean, modern look.
+- 🎨🌿 **33 Curated Themes & Decor:** 33 workspace and room themes plus room/door decor items (such as string lights 💡 and planter/rug sets 🌱🧶) tailored for clean, modern, and atmospheric setups.
 - 💎⚡ **Daily Gems & Utility Items:** Perks earned or redeemed with daily check-ins, including streak boosters 🔥, room frames 🖼️, charms 🍀, and door pass vouchers 🎟️.
 - ☕💖 **Ko-fi / Supporter Perks:** Supporter-exclusive room themes ✨, a 2x feed boost perk ⚡, a supporter door emblem 🏅, and bonus packs 🎁.
 - 🎮🛠️ **8 Hub & Workspace Actions:** Quick-access controls for daily gems 💎, feeding 🍖, pings 🔔, Ko-fi support ☕, room reset/shuffle 🔄, and direct navigation to the store 🛍️ and studio 💻.
@@ -29,3 +29,4 @@
 
 ---
 💛 Thanks for hanging out in the **Crisp Suite Vault Store n' Hub**—stay crisp, keep leveling up, and don't forget to give your desk pets a little love! 🐾🌈☕
+
