@@ -40,7 +40,6 @@
 
 - 🏠✨ **Main Hub (Open Live View):** `https://handlevault-official.github.io/crisp-suite-hub/`
 - 🚀🧩 **App Store (5-in-1 Notion Profiler & Bio Studio):** `https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/`
-- 🍼✨ **Baby Name Generator:** `https://baby-name-generator-6wqt.bolt.host`
 
 ---
 💛 Thanks for hanging out in the **HandleVault Digital Atelier and Crisp Suite Hub**—stay crisp, keep leveling up, and don't forget to give your desk pets a little love! 🐾🌈☕
