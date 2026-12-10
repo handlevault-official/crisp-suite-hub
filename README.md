@@ -1,4 +1,4 @@
-# Crisp Suite Vault Store
+# Crisp Suite Vault Store n' Hub
 
 ![HandleVault 24/7 Night Store](./assets/handlevault-store-night.gif)
 
