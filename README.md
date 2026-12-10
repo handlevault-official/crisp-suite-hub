@@ -1,4 +1,4 @@
-# Critter Vault Store
+# Crisp Suite Vault Store
 
 ![HandleVault 24/7 Night Store](./assets/handlevault-store-night.gif)
 
