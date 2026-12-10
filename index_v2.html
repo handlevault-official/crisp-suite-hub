@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="clean" data-era="sanzo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HandleVault Store · Rooms & Doors · Themes & Decor · Gems · Ko-fi · 33 Pets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#FFF0F3;
+  --chrome:#FFFDFD;
+  --chrome-ink:#36131B;
+  --line:#FFB8C6;
+  --muted-chrome:#7A3B49;
+  --card:#FFFFFF;
+  --ink:#36131B;
+  --mut:#7A3B49;
+  --soft:#EAF9D4;
+  --acc:#FF3B5C;
+  --yg:#8AE62E;
+  --yg-deep:#56A80E;
+  --kofi:#FF5E5B;
+  --kofi-soft:#FFF0EE;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="dark"]{
+  --page:#1C0F13;
+  --chrome:#29161C;
+  --chrome-ink:#FCEEF1;
+  --line:#572B37;
+  --muted-chrome:#D6B4BD;
+  --card:#331B22;
+  --ink:#FCEEF1;
+  --mut:#D6B4BD;
+  --soft:#243819;
+  --acc:#FF5C77;
+  --yg:#9BE63B;
+  --yg-deep:#76C918;
+  --kofi:#FF726F;
+  --kofi-soft:#3B1B20;
+  color-scheme:dark;
+}
+:root[data-era="v1v2"]{
+  --page:#FFF3F5;
+  --chrome:#FFFFFF;
+  --chrome-ink:#3B1B22;
+  --line:#F5CED6;
+  --muted-chrome:#7D4A54;
+  --card:#FFFFFF;
+  --ink:#3B1B22;
+  --mut:#7D4A54;
+  --soft:#E9F8D4;
+  --acc:#FF3B5C;
+}
+:root[data-era="v1v2"][data-theme="dark"]{
+  --page:#221318;
+  --chrome:#2E1B22;
+  --chrome-ink:#FCEEF1;
+  --line:#52323D;
+  --muted-chrome:#D4B2BC;
+  --card:#38212A;
+  --ink:#FCEEF1;
+  --mut:#D4B2BC;
+  --soft:#283B1D;
+  --acc:#FF6B85;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top right,#FFE8ED 0,var(--page) 52%,#E9F8D2 100%);
+  color:var(--chrome-ink);
+  font:15px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:14px 12px 84px;
+  transition:background .2s ease,color .2s ease;
+}
+:root[data-theme="dark"] body{
+  background:radial-gradient(circle at top right,#2E171D 0,var(--page) 52%,#1B2914 100%);
+}
+main{width:100%;max-width:580px}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0}
+h1{font-size:28px;line-height:1.12}
+h2{font-size:24px;line-height:1.15}
+p{margin:0}
+.mut{color:var(--mut);font-size:13px}
+.small{font-size:12px}
+
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.theme-toggle{display:inline-flex;align-items:center;gap:4px;background:var(--chrome);border:1.5px solid var(--line);border-radius:99px;padding:4px}
+.theme-toggle button{border:0;background:transparent;color:var(--chrome-ink);font:inherit;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;cursor:pointer}
+.theme-toggle button[aria-pressed="true"]{background:#8AE62E;color:#17290A}
+:root[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#9BE63B;color:#141C10}
+
+.wallet-pills{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill-stat{background:var(--chrome);border:1.5px solid var(--line);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700}
+.pill-kofi{background:var(--kofi-soft);border:1.5px solid var(--kofi);color:var(--kofi);border-radius:99px;padding:6px 11px;font-size:12px;font-weight:800}
+.topup-btn{background:linear-gradient(135deg,#8AE62E,#68C215);color:#17290A;border:1.5px solid #56A80E;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(126,211,33,.28)}
+
+/* Store Navigation Tabs (Rooms/Doors, Themes & Decor, Gems Items, Ko-fi/Supporter, Buy A Thing, 33 Pets) */
+.store-main-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  background:var(--chrome);
+  border:1.5px solid var(--line);
+  border-radius:22px;
+  padding:8px;
+  margin-bottom:12px;
+  box-shadow:0 6px 20px rgba(255,59,92,.08);
+}
+.store-main-btn{
+  border:1.5px solid transparent;
+  background:rgba(255,59,92,.06);
+  color:var(--chrome-ink);
+  font:inherit;
+  padding:9px 7px;
+  border-radius:16px;
+  cursor:pointer;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  transition:all .16s ease;
+}
+.store-main-btn strong{font-size:12.5px;font-weight:800;line-height:1.2}
+.store-main-btn span{font-size:10px;color:var(--mut);font-weight:600;line-height:1.25}
+.store-main-btn[aria-selected="true"]{
+  background:linear-gradient(135deg,#FF3B5C 0%,#FF5C77 55%,#8AE62E 100%);
+  color:#FFFFFF;
+  border-color:#8AE62E;
+  box-shadow:0 5px 14px rgba(255,59,92,.25);
+}
+.store-main-btn[aria-selected="true"] span{color:#FFF9E6}
+:root[data-theme="dark"] .store-main-btn[aria-selected="true"]{
+  color:#141C10;
+  background:linear-gradient(135deg,#9BE63B 0%,#FF5C77 100%);
+}
+:root[data-theme="dark"] .store-main-btn[aria-selected="true"] span{color:#141C10}
+
+.store-shell{
+  border-radius:28px;
+  padding:18px 16px 24px;
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid var(--line);
+  box-shadow:0 8px 28px rgba(74,139,20,.08);
+}
+
+/* Summon Stage: Active Room/Door + Theme Backdrop + Decor + Up to 3 Full-Body Pet Workers */
+.summon-stage{
+  border-radius:22px;
+  overflow:hidden;
+  border:2px solid var(--line);
+  background:var(--card);
+  margin:12px 0 14px;
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+.summon-canvas{
+  position:relative;
+  width:100%;
+  height:224px;
+  overflow:hidden;
+}
+.summon-canvas svg.stage-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+.summon-workers-layer{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  align-items:end;
+  padding:8px 10px 6px;
+  gap:6px;
+}
+.worker-slot{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  min-height:162px;
+  position:relative;
+}
+.worker-slot.empty{
+  border:1.5px dashed rgba(255,255,255,.55);
+  border-radius:16px;
+  background:rgba(255,255,255,.16);
+  backdrop-filter:blur(2px);
+  height:126px;
+  align-self:center;
+  justify-content:center;
+  padding:6px;
+  text-align:center;
+  color:#FFFFFF;
+  text-shadow:0 1px 3px rgba(0,0,0,.55);
+  font-size:11px;
+  font-weight:700;
+}
+@keyframes petBob{
+  0%,100%{transform:translateY(0px) rotate(0deg)}
+  50%{transform:translateY(-4px) rotate(0.8deg)}
+}
+.pet-body-anim{
+  animation:petBob 2.6s ease-in-out infinite;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.22));
+}
+.worker-tag-pill{
+  margin-top:2px;
+  background:rgba(255,255,255,.92);
+  color:#261318;
+  border:1px solid rgba(0,0,0,.14);
+  border-radius:99px;
+  padding:2px 8px;
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.worker-dismiss-btn{
+  border:0;
+  background:#FF3B5C;
+  color:#fff;
+  border-radius:99px;
+  width:15px;
+  height:15px;
+  font-size:10px;
+  line-height:1;
+  cursor:pointer;
+  padding:0;
+  display:inline-grid;
+  place-items:center;
+}
+.stage-footer{
+  padding:11px 14px;
+  background:var(--card);
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.stage-badges{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  padding:8px 14px 10px;
+  background:var(--card);
+  border-top:1px dashed var(--line);
+}
+.mini-tag{
+  font-size:10.5px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:99px;
+  background:var(--soft);
+  color:var(--ink);
+  border:1px solid var(--line);
+}
+
+.filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip-btn{
+  border:1px solid rgba(255,59,92,.35);
+  background:#FFE4E9;
+  color:#36131B;
+  font:inherit;
+  font-size:11.5px;
+  font-weight:700;
+  padding:6px 11px;
+  border-radius:99px;
+  cursor:pointer;
+}
+.chip-btn[aria-selected="true"]{
+  background:linear-gradient(135deg,#8AE62E,#68C215);
+  border-color:#56A80E;
+  color:#17290A;
+}
+:root[data-theme="dark"] .chip-btn{background:#3D1E26;border-color:#632E3B;color:#FCEEF1}
+:root[data-theme="dark"] .chip-btn[aria-selected="true"]{background:#9BE63B;color:#141C10}
+
+.catalog-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.item-card{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:0 4px 12px rgba(0,0,0,.04);
+}
+.item-card.active-card{
+  border-color:#FF3B5C;
+  box-shadow:0 0 0 2px rgba(255,59,92,.18);
+}
+.item-card.kofi-card{
+  border-color:var(--kofi);
+}
+.item-preview-svg{
+  display:block;
+  width:100%;
+  height:112px;
+  background:#FFF8F9;
+}
+.item-body{
+  padding:10px 11px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  flex:1;
+  justify-content:space-between;
+}
+.item-num{font-size:10.5px;font-weight:800;color:var(--mut)}
+.item-title{font-size:13.5px;font-weight:800;line-height:1.2}
+.item-desc{font-size:11px;color:var(--mut);line-height:1.35}
+.price-pill{
+  font-size:11px;
+  font-weight:800;
+  color:#D61F42;
+  background:#FFE4E9;
+  border:1px solid #FFB8C6;
+  padding:2px 8px;
+  border-radius:99px;
+  align-self:flex-start;
+}
+.price-pill.kofi-pill{
+  background:var(--kofi-soft);
+  color:var(--kofi);
+  border-color:var(--kofi);
+}
+.price-pill.gems-pill{
+  background:#E7F8CE;
+  color:#1F380C;
+  border-color:#68C215;
+}
+:root[data-theme="dark"] .price-pill{background:#3D1E26;color:#FF7A91;border-color:#632E3B}
+:root[data-theme="dark"] .price-pill.gems-pill{background:#243819;color:#D9F99D;border-color:#76C918}
+
+.btn{
+  border:1.5px solid #56A80E;
+  background:linear-gradient(135deg,#8AE62E,#68C215);
+  color:#17290A !important;
+  font:inherit;
+  font-weight:800;
+  font-size:12px;
+  padding:7px 11px;
+  border-radius:99px;
+  cursor:pointer;
+  text-align:center;
+}
+.btn.alt{
+  background:#FFE4E9 !important;
+  border:1.5px solid #FF3B5C;
+  color:#36131B !important;
+}
+.btn.kofi-btn{
+  background:linear-gradient(135deg,#FF5E5B,#FF3B5C) !important;
+  border:1.5px solid #D61F42;
+  color:#FFFFFF !important;
+}
+:root[data-theme="dark"] .btn.alt{
+  background:#3D1E26 !important;
+  color:#FCEEF1 !important;
+}
+.mini-btn{
+  border:1px solid #68C215;
+  background:#E7F8CE;
+  color:#1F380C;
+  font:inherit;
+  font-size:11px;
+  font-weight:700;
+  padding:5px 10px;
+  border-radius:99px;
+  cursor:pointer;
+}
+:root[data-theme="dark"] .mini-btn{background:#243819;border-color:#76C918;color:#D9F99D}
+
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.btn-row > *{flex:1;min-width:0}
+
+.panel{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  padding:12px 13px;
+  margin-top:12px;
+}
+.fold{margin-top:12px;border:1.5px solid var(--line);border-radius:18px;padding:0 12px 12px;background:var(--card)}
+.fold>summary{cursor:pointer;padding:11px 0;font-weight:800;font-size:13px;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:" +";float:right}
+.fold[open]>summary::after{content:" −"}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,11,22,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal-backdrop.on{display:flex}
+.modal-card{width:100%;max-width:420px;background:var(--chrome);color:var(--chrome-ink);border:1.5px solid var(--line);border-radius:22px;padding:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#26332A;color:#fff;font-size:13px;padding:9px 16px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+
+@media (max-width:430px){
+  .catalog-grid{grid-template-columns:1fr}
+  .store-main-tabs{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top-bar">
+    <div class="theme-toggle" role="group" aria-label="Theme Mode">
+      <button type="button" id="themeCleanBtn" aria-pressed="true">Clean</button>
+      <button type="button" id="themeDarkBtn" aria-pressed="false">Dark</button>
+    </div>
+    <div class="wallet-pills">
+      <span class="pill-stat" id="starsDisplay">60 Stars</span>
+      <span class="pill-stat" id="gemsDisplay">250 Gems</span>
+      <span class="pill-kofi" id="kofiBadgeDisplay">Ko-fi: Free</span>
+      <button type="button" class="topup-btn" id="openTopupBtn">+ Top Up / Ko-fi</button>
+    </div>
+  </div>
+
+  <!-- 6 STORE TABS COVERING ALL REQUESTED STORE SECTIONS + EXISTING 33 CATALOGS -->
+  <nav class="store-main-tabs" aria-label="Store Categories">
+    <button type="button" class="store-main-btn" id="tabRoomsBtn" data-store-tab="rooms" aria-selected="true">
+      <strong>Rooms / Doors</strong>
+      <span>Rent o Unlock Space</span>
+    </button>
+    <button type="button" class="store-main-btn" id="tabThemesBtn" data-store-tab="themes" aria-selected="false">
+      <strong>Themes &amp; Decor</strong>
+      <span>33 Themes + Wallpapers</span>
+    </button>
+    <button type="button" class="store-main-btn" id="tabGemsBtn" data-store-tab="gems" aria-selected="false">
+      <strong>Gems Items</strong>
+      <span>Daily Login Gems Shop</span>
+    </button>
+    <button type="button" class="store-main-btn" id="tabKofiBtn" data-store-tab="kofi" aria-selected="false">
+      <strong>Ko-fi / Supporter</strong>
+      <span>Exclusives &amp; Perks</span>
+    </button>
+    <button type="button" class="store-main-btn" id="tabThingsBtn" data-store-tab="things" aria-selected="false">
+      <strong>33 Buy A Thing</strong>
+      <span>Props, Gear &amp; Treats</span>
+    </button>
+    <button type="button" class="store-main-btn" id="tabPetsBtn" data-store-tab="pets" aria-selected="false">
+      <strong>33 Pets Store</strong>
+      <span>Full-Body Workers (Max 3)</span>
+    </button>
+  </nav>
+
+  <section class="store-shell" aria-label="Store Workspace">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
+      <div>
+        <div class="small" style="font-weight:800;color:var(--acc)">STORE WORKSPACE · ROOMS, THEMES, GEMS &amp; KO-FI</div>
+        <h1 id="storeMainHeading" style="margin-top:2px">Rooms &amp; Doors Store</h1>
+        <p class="mut" id="storeMainSub" style="margin-top:3px">Mag-rent o mag-unlock ng <strong>Room / Door</strong> kung saan ilalagay ang napiling theme at decor.</p>
+      </div>
+      <span class="pill-stat" id="summonedCountBadge">Summoned: 1 / 3 Workers</span>
+    </div>
+
+    <!-- SUMMON STAGE: Active Room/Door + Active Theme + Decor + Up to 3 Full-Body Pet Workers -->
+    <div class="summon-stage" aria-label="Room Door & Pet Worker Preview Stage">
+      <div class="summon-canvas" id="summonCanvas">
+        <svg class="stage-bg" id="summonStageBg" viewBox="0 0 560 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+        <div class="summon-workers-layer" id="summonedWorkersLayer"></div>
+      </div>
+      <div class="stage-footer">
+        <div>
+          <strong id="stageThemeLabel" style="font-size:13.5px;display:block">Room: Starter Nook Door · Theme: #1 · Zen Garden (Free)</strong>
+          <span class="mut small" id="stageWorkersSummary">Equipped Decor &amp; Shop Things: None yet</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button type="button" class="mini-btn" id="summonNextFreeBtn">+ Summon Next Pet</button>
+          <button type="button" class="mini-btn" id="clearAllWorkersBtn">Clear Stage</button>
+        </div>
+      </div>
+      <div class="stage-badges" id="stagePerksRow">
+        <span class="mini-tag" id="roomStatusTag">Space: Starter Nook Door (Permanent)</span>
+        <span class="mini-tag" id="feedPerkTag">Feed Rate: Standard (1.0x)</span>
+      </div>
+    </div>
+
+    <!-- CATEGORY FILTER CHIPS -->
+    <div class="filter-bar" id="subFilterRow"></div>
+
+    <!-- CATALOG GRID -->
+    <div class="catalog-grid" id="catalogGrid"></div>
+
+    <!-- COMPACT LEDGER / RESET FOLD -->
+    <details class="fold" id="storeLedgerFold">
+      <summary>Store Ledger &amp; Demo Controls</summary>
+      <div class="panel" style="margin-top:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="mut small" id="ledgerSummaryText">Ready for main hub connection.</span>
+          <button type="button" class="mini-btn" id="resetStoreBtn">Reset Store Data</button>
+        </div>
+        <div id="ledgerList" style="margin-top:8px;display:grid;gap:5px;max-height:130px;overflow:auto"></div>
+      </div>
+    </details>
+  </section>
+</main>
+
+<!-- TOP-UP & KO-FI SUPPORTER MODAL -->
+<div class="modal-backdrop" id="topupModal" role="dialog" aria-modal="true" aria-label="Top Up Gems, Stars and Ko-fi Supporter">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-size:16px">Gems, Stars &amp; Ko-fi Supporter</strong>
+      <button type="button" class="mini-btn" id="closeTopupBtn">Close</button>
+    </div>
+    <p class="mut small" style="margin-top:6px">Mag-claim ng daily-style Gems para sa Gems Items, o i-toggle ang Ko-fi Supporter status para ma-unlock ang Ko-fi exclusive themes at feed perks.</p>
+    <div class="btn-row" style="margin-top:12px">
+      <button type="button" class="btn" id="addGems150Btn">+150 Gems &amp; +20 Stars</button>
+      <button type="button" class="btn alt" id="addGems400Btn">+400 Gems &amp; +50 Stars</button>
+    </div>
+    <div class="btn-row" style="margin-top:8px">
+      <button type="button" class="btn kofi-btn" id="toggleKofiSupporterBtn">Toggle Ko-fi Supporter</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(s){return document.querySelector(s);};
+var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+var STORAGE_KEY = "hvStoreExpanded_v2";
+
+/* =========================================================
+   0A) ROOMS / DOORS CATALOG (Rent o Unlock para sa Theme)
+   ========================================================= */
+var ROOMS_DOORS = [
+  {id:"rm-01",cat:"door",mode:"permanent",name:"Starter Nook Door",price:0,duration:"Permanent",desc:"Simpleng wooden door & starter room slot kung saan pwede agad ilapat ang theme.",doorCol:"#A47148",trimCol:"#6F4518"},
+  {id:"rm-02",cat:"door",mode:"rental",name:"Cozy Arch Door (7-Day Rent)",price:35,duration:"7 Days Rental",desc:"Arched cottage door rental para sa themed room showcase at extra decor slot.",doorCol:"#D48C70",trimCol:"#7F4F24"},
+  {id:"rm-03",cat:"room",mode:"rental",name:"Glass Sunroom Suite (14-Day Rent)",price:65,duration:"14 Days Rental",desc:"Maliwanag na sunroom rental na nagpapatingkad ng nature at picnic themes.",doorCol:"#72EFDD",trimCol:"#2B9348"},
+  {id:"rm-04",cat:"room",mode:"permanent",name:"Grand Sanctuary Hall",price:120,duration:"Permanent Unlock",desc:"Permanent na malaking room para sa themes, decor pieces, at pet workers.",doorCol:"#FFB703",trimCol:"#FB8500"},
+  {id:"rm-05",cat:"door",mode:"rental",name:"Starlight Airlock Door (7-Day Rent)",price:50,duration:"7 Days Rental",desc:"Sci-fi airlock door rental na bagay sa space at future era themes.",doorCol:"#4CC9F0",trimCol:"#3A0CA3"},
+  {id:"rm-06",cat:"room",mode:"permanent",name:"Gallery Atelier Room",price:140,duration:"Permanent Unlock",desc:"Permanent gallery room para i-display ang themes, wallpapers, at art decor.",doorCol:"#E5989B",trimCol:"#6D597A"}
+];
+
+/* =========================================================
+   0B) WALLPAPERS & ROOM DECOR ITEMS (Applied inside Themes & Decor)
+   ========================================================= */
+var ROOM_DECOR_ITEMS = [
+  {id:"dec-01",cat:"decor",name:"Pastel Stripe Wallpaper",price:25,desc:"Soft wallpaper layer na sumasama sa room/door theme backdrop.",col:"#FF8FA3",motif:"stripe"},
+  {id:"dec-02",cat:"decor",name:"Starry Night Wallpaper",price:30,desc:"Constellation wall accent para sa room stage.",col:"#7209B7",motif:"stars"},
+  {id:"dec-03",cat:"decor",name:"Warm Fairy String Lights",price:28,desc:"String lights na naka-hang sa ibabaw ng room/door view.",col:"#FFB703",motif:"lights"},
+  {id:"dec-04",cat:"decor",name:"Potted Planter & Rug Set",price:32,desc:"Room floor rug at potted greenery sa paanan ng stage.",col:"#52B788",motif:"rug"}
+];
+
+/* =========================================================
+   0C) GEMS ITEMS (Daily Login Gems Shop)
+   ========================================================= */
+var GEMS_ITEMS = [
+  {id:"gm-01",cat:"gems",name:"Daily Login Streak Booster",price:30,desc:"Binili gamit ang naipong daily login gems · +15% bonus gems sa susunod na login.",col:"#8AE62E",perk:"streak"},
+  {id:"gm-02",cat:"gems",name:"Gem-Crafted Window Frame",price:45,desc:"Decor frame na nabibili sa daily login gems para sa iyong room/door.",col:"#48CAE4",perk:"frame"},
+  {id:"gm-03",cat:"gems",name:"Lucky Star & Gem Charm",price:55,desc:"Charm item mula sa daily login gems para sa extra reward drops.",col:"#FFD166",perk:"charm"},
+  {id:"gm-04",cat:"gems",name:"3-Day Door Pass Voucher",price:40,desc:"Gems item na pwedeng pang-extend o pang-rent ng door/room slot.",col:"#9BE63B",perk:"pass"}
+];
+
+/* =========================================================
+   0D) KO-FI / SUPPORTER ITEMS (Exclusive Themes, Bonus Perks, Support Rewards)
+   ========================================================= */
+var KOFI_ITEMS = [
+  {id:"kf-01",cat:"kofi",name:"Ko-fi Exclusive: Velvet Rose Lounge",price:0,kofiRequired:true,desc:"Supporter-only theme para sa iyong room/door na may warm rose & gold glow.",sky:"#4A1525",ground:"#801336",accent:"#FFB3C1",motif:"kofi"},
+  {id:"kf-02",cat:"kofi",name:"Ko-fi Feed Boost Perk (2x Feed)",price:0,kofiRequired:true,desc:"Bonus feed perk para sa Ko-fi supporters · pinapabilis ang feed & interaction loop.",col:"#FF5E5B",perk:"feed2x"},
+  {id:"kf-03",cat:"kofi",name:"Supporter Crown Door Emblem",price:0,kofiRequired:true,desc:"Exclusive support reward badge & door crest para sa mga sumusuporta sa Ko-fi.",col:"#FFD166",perk:"emblem"},
+  {id:"kf-04",cat:"kofi",name:"Ko-fi Golden Tea & Bonus Pack",price:0,kofiRequired:true,desc:"Bonus support reward na nagbibigay ng +100 Gems & +25 Stars kapag na-claim.",col:"#FF726F",perk:"pack"}
+];
+
+/* =========================================================
+   1) 33 THEMES CATALOG
+   ========================================================= */
+var THEMES_33 = [
+  {id:"th-01",cat:"nature",name:"Zen Garden (Free)",price:0,desc:"Raked gravel, moss stones, bamboo spout, at calm sanctuary bench.",sky:"#DCEEE4",ground:"#A3C9A8",accent:"#4A7058",motif:"zen"},
+  {id:"th-02",cat:"cozy",name:"Quiet Library",price:45,desc:"Warm oak bookshelves, reading lamp, at peaceful archive light.",sky:"#F2E5D5",ground:"#CFA67E",accent:"#7D5236",motif:"library"},
+  {id:"th-03",cat:"nature",name:"Cherry Blossom Park",price:55,desc:"Pink sakura canopies, drifting petals, at gentle stream bridge.",sky:"#FCEEF2",ground:"#DDF0E4",accent:"#E06D85",motif:"sakura"},
+  {id:"th-04",cat:"nature",name:"Sunny Dog Park",price:50,desc:"Open emerald lawn, sunny fence, at cheerful meadow path.",sky:"#E3F2FD",ground:"#A5D6A7",accent:"#C89B54",motif:"meadow"},
+  {id:"th-05",cat:"nature",name:"Whisker Cat Park",price:50,desc:"Sunlit garden steps, cat perch, at warm afternoon courtyard.",sky:"#FFF4E6",ground:"#CBE6C8",accent:"#C85A32",motif:"garden"},
+  {id:"th-06",cat:"cozy",name:"Chalkboard Classroom",price:40,desc:"Classic forest chalkboard, sunlit windows, at neat study desk.",sky:"#F7F2E7",ground:"#DFC39B",accent:"#2E5A44",motif:"class"},
+  {id:"th-07",cat:"space",name:"Mars Dune Outpost",price:65,desc:"Rust-red dunes, distant moon glow, at crimson horizon station.",sky:"#3B1A16",ground:"#B84A32",accent:"#FF8A65",motif:"space"},
+  {id:"th-08",cat:"space",name:"Venus Cloud Terrace",price:65,desc:"Golden-amber cloud deck with warm sun halo.",sky:"#FFE3B3",ground:"#F4A261",accent:"#E76F51",motif:"space"},
+  {id:"th-09",cat:"space",name:"Lunar Crater Sanctuary",price:60,desc:"Silver crater hills and Earthrise over a quiet lunar ridge.",sky:"#141B2D",ground:"#6E768B",accent:"#64B5F6",motif:"space"},
+  {id:"th-10",cat:"space",name:"Starlight Constellation Deck",price:70,desc:"Midnight indigo sky with glowing constellations and shooting star.",sky:"#181C3A",ground:"#252B54",accent:"#FFF59D",motif:"space"},
+  {id:"th-11",cat:"space",name:"Deep Galaxy Nebula",price:80,desc:"Violet & teal cosmic clouds with scattered star clusters.",sky:"#19122B",ground:"#2B1E4A",accent:"#7E57C2",motif:"space"},
+  {id:"th-12",cat:"space",name:"Mercury Dawn Ridge",price:60,desc:"Bright morning sun over crisp cratered metallic ridges.",sky:"#1C2230",ground:"#8D96A5",accent:"#FFF176",motif:"space"},
+  {id:"th-13",cat:"space",name:"Jupiter Cloud Overlook",price:75,desc:"Sweeping cream, amber, and terracotta atmospheric bands.",sky:"#F3DEC0",ground:"#E6C399",accent:"#C96A4B",motif:"space"},
+  {id:"th-14",cat:"space",name:"Saturn Ring Horizon",price:80,desc:"Golden twilight sky with wide planetary rings across the horizon.",sky:"#231F36",ground:"#3A3254",accent:"#E5B869",motif:"space"},
+  {id:"th-15",cat:"space",name:"Uranus Cyan Mist Deck",price:75,desc:"Pale aqua mist and calm tilted ring lines.",sky:"#D8F3F5",ground:"#A8DADC",accent:"#48CAE4",motif:"space"},
+  {id:"th-16",cat:"space",name:"Neptune Azure Sanctuary",price:85,desc:"Deep sapphire sky with high-altitude azure wind streaks.",sky:"#162B54",ground:"#1E3A70",accent:"#38BDF8",motif:"space"},
+  {id:"th-17",cat:"nature",name:"Spring Meadow Picnic",price:50,desc:"Fresh spring grass, wildflower dots, and sunny picnic mat.",sky:"#E8F6EC",ground:"#9ED69E",accent:"#68C215",motif:"meadow"},
+  {id:"th-18",cat:"nature",name:"Summer Sun Picnic",price:55,desc:"Golden summer sunbeams over warm breezy lawn.",sky:"#FFF2C6",ground:"#8CC665",accent:"#FF6B6B",motif:"meadow"},
+  {id:"th-19",cat:"nature",name:"Autumn Amber Grove",price:55,desc:"Warm maple & amber leaves under soft afternoon light.",sky:"#FDE8D7",ground:"#D49A6A",accent:"#E76F51",motif:"forest"},
+  {id:"th-20",cat:"nature",name:"Winter Frost Sanctuary",price:60,desc:"Snowy hills, ice-blue sky, and crisp winter calm.",sky:"#DCEEF8",ground:"#F4F9FC",accent:"#64B5F6",motif:"meadow"},
+  {id:"th-21",cat:"cozy",name:"Rainy Lofi Sanctuary",price:55,desc:"Gentle rain streaks, warm lamp glow, and chill study nook.",sky:"#2A263A",ground:"#3B324C",accent:"#FFB74D",motif:"cozy"},
+  {id:"th-22",cat:"nature",name:"Open Sea Shore",price:65,desc:"Rolling turquoise waves and sandy shore breeze.",sky:"#D8F3FF",ground:"#F6E7C1",accent:"#48CAE4",motif:"sea"},
+  {id:"th-23",cat:"nature",name:"Mirror Lake Overlook",price:60,desc:"Calm reflective lake with pine hills on the horizon.",sky:"#E2EFEA",ground:"#89C2D9",accent:"#4A7058",motif:"sea"},
+  {id:"th-24",cat:"nature",name:"Mountain Summit Peak",price:75,desc:"High mountain ridge above a soft sea of clouds.",sky:"#CFE8FF",ground:"#6D8A74",accent:"#FFF4B8",motif:"mountain"},
+  {id:"th-25",cat:"nature",name:"Flower & Fruit Orchard",price:55,desc:"Blooming orchard trees with sweet fruit and garden flowers.",sky:"#EAF7EC",ground:"#A5D6A7",accent:"#FF7043",motif:"garden"},
+  {id:"th-26",cat:"nature",name:"Lush Forest & Gubat",price:60,desc:"Tall gubat trees, mossy ground, and clear stream.",sky:"#DCECE0",ground:"#4E7C53",accent:"#2E7D32",motif:"forest"},
+  {id:"th-27",cat:"era",name:"Inside the Oil Painting",price:75,desc:"Painterly canvas sky, visible brushstrokes, and golden frame.",sky:"#F6E9D2",ground:"#A5D6A7",accent:"#C69C4E",motif:"frame"},
+  {id:"th-28",cat:"era",name:"Past Era · Stone Courtyard",price:70,desc:"Old-world stone courtyard, tiled roof, and warm lantern.",sky:"#F3E5C8",ground:"#D8C3A5",accent:"#8D5B3C",motif:"era"},
+  {id:"th-29",cat:"era",name:"Past Era · Candlelit Study",price:75,desc:"Classic parchment desk and warm candle glow.",sky:"#2E2219",ground:"#6E472B",accent:"#FFB74D",motif:"era"},
+  {id:"th-30",cat:"era",name:"Past Era · Marble Colonnade",price:80,desc:"Classical pillars and sunlit stone walkway.",sky:"#E3F2FD",ground:"#D7CCC8",accent:"#8D6E63",motif:"era"},
+  {id:"th-31",cat:"era",name:"Future Era · Sky Penthouse",price:85,desc:"Modern sky-deck home with wide future horizon view.",sky:"#1B2A4A",ground:"#334155",accent:"#38BDF8",motif:"future"},
+  {id:"th-32",cat:"era",name:"Future Era · Estate & Cars",price:90,desc:"Dream house & lot vision with sleek cruiser on the road.",sky:"#E0F2FE",ground:"#1E293B",accent:"#EF4444",motif:"future"},
+  {id:"th-33",cat:"era",name:"Future Era · Neon Highway",price:85,desc:"Futuristic highway with glowing lane lines and smart cruiser.",sky:"#1E1B4B",ground:"#1E293B",accent:"#22D3EE",motif:"future"}
+];
+
+/* =========================================================
+   2) 33 BUY A THING CATALOG (Props, Gear, Treats, Rides)
+   ========================================================= */
+var THINGS_33 = [
+  {id:"it-01",cat:"gear",name:"Birds Sound Box",price:18,desc:"Morning chirp sound module for your shop counter.",col:"#FF6B81"},
+  {id:"it-02",cat:"gear",name:"Rain & Lofi Cassette",price:20,desc:"Cozy rain & lofi loop player for calm shifts.",col:"#5C8D89"},
+  {id:"it-03",cat:"gear",name:"Bamboo Water Drip",price:15,desc:"Gentle water spout prop for garden & lobby themes.",col:"#68C215"},
+  {id:"it-04",cat:"gear",name:"Forest Wind Chime",price:18,desc:"Soft breeze chime for airy background vibes.",col:"#74A57F"},
+  {id:"it-05",cat:"gear",name:"Night Cricket Jar",price:18,desc:"Evening meadow ambience prop for late shifts.",col:"#4A7058"},
+  {id:"it-06",cat:"gear",name:"Ocean Shell Speaker",price:22,desc:"Calm shoreline wave sound shell.",col:"#48CAE4"},
+  {id:"it-07",cat:"treat",name:"Cozy Cafe Cup",price:20,desc:"Warm roasted brew mug for counter display.",col:"#8D5B3C"},
+  {id:"it-08",cat:"gear",name:"Crackling Hearth Log",price:22,desc:"Warm ember glow prop for cold nights.",col:"#E76F51"},
+  {id:"it-09",cat:"gear",name:"Bamboo Chime Rack",price:20,desc:"Hanging bamboo chimes with soft resonance.",col:"#A3C9A8"},
+  {id:"it-10",cat:"gear",name:"Rail Rhythm Ticket",price:24,desc:"Steady train-glide ambience token.",col:"#384A5E"},
+  {id:"it-11",cat:"gear",name:"Deep Brown Noise Cube",price:16,desc:"Low-frequency focus hum block.",col:"#6E5D53"},
+  {id:"it-12",cat:"gear",name:"Study Flashcard Stack",price:25,desc:"Neat deck of review cards on the shop table.",col:"#FF3B5C"},
+  {id:"it-13",cat:"gear",name:"Cozy Counter Chair",price:35,desc:"Padded shop stool for resting pet workers.",col:"#C89B54"},
+  {id:"it-14",cat:"gear",name:"Pomodoro Desk Clock",price:30,desc:"Round tabletop clock for timed store shifts.",col:"#E07A5F"},
+  {id:"it-15",cat:"treat",name:"Snack & Fruit Basket",price:40,desc:"Woven basket filled with sweet treats & fruit.",col:"#FF7043"},
+  {id:"it-16",cat:"treat",name:"Strawberry Mochi Box",price:24,desc:"Sweet berry mochi pack for worker morale.",col:"#FF3B5C"},
+  {id:"it-17",cat:"treat",name:"Matcha Whisk Set",price:28,desc:"Ceramic bowl and bamboo whisk for tea breaks.",col:"#7ED321"},
+  {id:"it-18",cat:"gear",name:"Tatami Floor Mat",price:24,desc:"Soft woven mat for floor seating & lounge.",col:"#D4C3A3"},
+  {id:"it-19",cat:"gear",name:"Mini Bookrack",price:32,desc:"Compact shelf holding shop guides & notebooks.",col:"#7D5236"},
+  {id:"it-20",cat:"gear",name:"Fountain Ink Pen",price:26,desc:"Classic nib pen for order ledgers & notes.",col:"#384A5E"},
+  {id:"it-21",cat:"gear",name:"Glass Moss Terrarium",price:38,desc:"Mini green ecosystem inside a glass dome.",col:"#4A7058"},
+  {id:"it-22",cat:"gear",name:"Ceramic Scent Burner",price:25,desc:"Gentle aroma holder for calm shop air.",col:"#C85A32"},
+  {id:"it-23",cat:"gear",name:"Retro Vinyl Player",price:48,desc:"Warm turntable spinning chill lofi records.",col:"#B07D56"},
+  {id:"it-24",cat:"gear",name:"Potted Mini Bonsai",price:34,desc:"Trimmed bonsai tree in a stone pot.",col:"#2E7D32"},
+  {id:"it-25",cat:"gear",name:"Leather Ledger Folio",price:27,desc:"Sturdy daily logbook for store items & themes.",col:"#8D5B3C"},
+  {id:"it-26",cat:"gear",name:"Brass Sky Telescope",price:42,desc:"Compact brass scope for star & horizon views.",col:"#C89B54"},
+  {id:"it-27",cat:"gear",name:"Vintage Snap Camera",price:45,desc:"Classic rangefinder camera prop.",col:"#5C6B73"},
+  {id:"it-28",cat:"treat",name:"Honey Milk Bottle",price:19,desc:"Warm honey milk treat for little helpers.",col:"#FFD54F"},
+  {id:"it-29",cat:"treat",name:"Bento Lunch Box",price:32,desc:"Neat packed lunch box for busy shifts.",col:"#FF6B81"},
+  {id:"it-30",cat:"gear",name:"Welcome Signboard",price:21,desc:"Cute shop open sign for the entrance.",col:"#8AE62E"},
+  {id:"it-31",cat:"gear",name:"Lantern String Lamp",price:29,desc:"Warm fairy & lantern lights for evening mood.",col:"#FFB74D"},
+  {id:"it-32",cat:"ride",name:"Wooden River Boat",price:65,desc:"Compact wooden boat for water & lake themes.",col:"#8D5B3C"},
+  {id:"it-33",cat:"ride",name:"Mini Orbit Pod",price:75,desc:"Cute round pod for outer-space & future themes.",col:"#38BDF8"}
+];
+
+/* =========================================================
+   3) 33 PETS STORE (Full-Body Pet Workers · Max 3 Summoned)
+   ========================================================= */
+var PETS_33 = [
+  ["pet-01","canine","Mochi","Matcha & Berry Host",0,"#FFFDF9","#FFE8EE","#8AE62E","#FF3B5C","mochi"],
+  ["pet-02","feline","Sesame","Ledger & Coin Keeper",35,"#4A444B","#736B73","#FF3B5C","#FFB74D","cat"],
+  ["pet-03","canine","Pip","Sunny Shiba Cashier",40,"#E8A85C","#FFF6E5","#7ED321","#C85A32","dog"],
+  ["pet-04","feline","Miso","Cozy Tabby Barista",40,"#F2A663","#FFE4C4","#FF5C77","#4A7058","cat"],
+  ["pet-05","bird","Koko","Snow Owl Archivist",45,"#F5F7FA","#E2E8F0","#384A5E","#C89B54","owl"],
+  ["pet-06","bunny","Taro","Dumpling Bunny Helper",42,"#C9A8E8","#F3E5F5","#8AE62E","#6B5B95","bunny"],
+  ["pet-07","rodent","Boba","Tapioca Hamster Packer",38,"#E6C8A0","#FFF8E7","#FF3B5C","#8D5B3C","hamster"],
+  ["pet-08","bird","Yuzu","Citrus Finch Greeter",36,"#F7D358","#FFFDE7","#68C215","#FF7043","bird"],
+  ["pet-09","exotic","Pebble","Moss Tortoise Timer",45,"#6B8E78","#D8EAD8","#FF5C77","#4A7058","turtle"],
+  ["pet-10","exotic","Dewdrop","Axolotl Calm Host",48,"#F7B2BD","#FFE5EC","#7ED321","#E06D85","axolotl"],
+  ["pet-11","canine","Bramble","Red Panda Forest Guide",50,"#C85A32","#FFFDF9","#8AE62E","#3B2F2A","fox"],
+  ["pet-12","canine","Sol","Golden Corgi Runner",46,"#E5A95C","#FFFDF9","#FF3B5C","#C89B54","dog"],
+  ["pet-13","canine","Nimbus","Cloud Pom Greeter",46,"#FBF8F1","#FFFFFF","#7ED321","#5C6B73","dog"],
+  ["pet-14","bunny","Clover","Orchard Lop Bunny",44,"#D7CCC8","#F5F0EC","#FF5C77","#5A7D66","bunny"],
+  ["pet-15","feline","Ember","Calico Lamp Cat",44,"#F4A261","#FFF5EB","#8AE62E","#C85A32","cat"],
+  ["pet-16","exotic","Coral","Tidepool Otter Helper",50,"#8D6E63","#E6D7CF","#38BDF8","#FF5C77","otter"],
+  ["pet-17","exotic","Summit","Peak Goat Scout",52,"#ECEFF1","#FFFFFF","#68C215","#5C6B73","goat"],
+  ["pet-18","bunny","Nova","Starlight Chinchilla",50,"#CFD8DC","#F1F5F9","#FF3B5C","#7E57C2","bunny"],
+  ["pet-19","canine","Quasar","Nebula Fennec Pilot",55,"#E8B878","#FFF3E0","#7ED321","#7E57C2","fox"],
+  ["pet-20","exotic","Canvas","Painter Chameleon",50,"#66BB6A","#DDF5E0","#FF5C77","#C89B54","chameleon"],
+  ["pet-21","canine","Archive","Vintage Hound Clerk",48,"#A1887F","#EFEBE9","#C89B54","#5D4037","dog"],
+  ["pet-22","exotic","Marble","Colonnade Gecko",48,"#81C784","#E8F5E9","#FF3B5C","#5C6B73","gecko"],
+  ["pet-23","feline","Horizon","Skyline Lynx Planner",55,"#B0BEC5","#ECEFF1","#8AE62E","#384A5E","cat"],
+  ["pet-24","canine","Turbo","Cruiser Husky Driver",55,"#90A4AE","#FFFFFF","#FF3B5C","#22D3EE","dog"],
+  ["pet-25","bird","Quill","Library Swallow Scribe",42,"#384A5E","#FFF8E1","#7ED321","#C85A32","bird"],
+  ["pet-26","rodent","Chalk","Classroom Hedgehog",44,"#8D6E63","#F5E6D3","#FF5C77","#4A7058","hedgehog"],
+  ["pet-27","rodent","Ledger","Squirrel Coin Counter",44,"#C87A4B","#FFF3E0","#8AE62E","#C89B54","squirrel"],
+  ["pet-28","bird","Laurel","Honor Falcon Herald",52,"#5D4037","#FFF8E1","#FF3B5C","#C89B54","bird"],
+  ["pet-29","rodent","Beacon","Lantern Badger Guard",48,"#37474F","#FFFFFF","#7ED321","#FFB74D","badger"],
+  ["pet-30","exotic","Scanner","Page-Flip Lemur",50,"#90A4AE","#FFFFFF","#FF5C77","#4B6378","lemur"],
+  ["pet-31","rodent","Holo","Prism Sugar Glider",52,"#B0BEC5","#FFFDF9","#8AE62E","#7E57C2","glider"],
+  ["pet-32","bird","Sumi","Inkwell Crow Editor",46,"#2A2623","#5C6B73","#FF3B5C","#C85A32","bird"],
+  ["pet-33","exotic","Vault","Anchor Pangolin Guard",56,"#8D7B68","#EADFD3","#7ED321","#384A5E","pangolin"]
+];
+
+/* =========================================================
+   SVG RENDERERS: Room/Door + Theme Backdrop + Full-Body Pet Worker
+   ========================================================= */
+function renderRoomSvg(rm, w, h){
+  var width = w || 260, height = h || 112;
+  var isHall = rm.cat === "room";
+  var doorFrame = isHall
+    ? '<rect x="'+(width*0.18)+'" y="18" width="'+(width*0.64)+'" height="'+(height-24)+'" rx="12" fill="'+rm.trimCol+'33" stroke="'+rm.trimCol+'" stroke-width="3"/>'+
+      '<rect x="'+(width*0.36)+'" y="28" width="'+(width*0.28)+'" height="'+(height-34)+'" rx="6" fill="'+rm.doorCol+'" stroke="#261318" stroke-width="2"/>'
+    : '<path d="M'+(width*0.32)+' '+(height-6)+' L'+(width*0.32)+' 42 Q'+(width*0.5)+' 16 '+(width*0.68)+' 42 L'+(width*0.68)+' '+(height-6)+' Z" fill="'+rm.doorCol+'" stroke="'+rm.trimCol+'" stroke-width="3"/>'+
+      '<circle cx="'+(width*0.61)+'" cy="'+(height*0.62)+'" r="4" fill="#FFD166" stroke="#261318" stroke-width="1.2"/>';
+  return '<svg class="item-preview-svg" viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+    '<rect x="0" y="0" width="'+width+'" height="'+(height*0.76)+'" fill="#FFF3F5"/>'+
+    '<rect x="0" y="'+(height*0.76)+'" width="'+width+'" height="'+(height*0.24)+'" fill="#E9F8D2"/>'+
+    doorFrame+
+  '</svg>';
+}
+
+function renderThemeSvg(th, w, h, activeRoom){
+  var width = w || 420, height = h || 184;
+  var horizonY = Math.round(height * 0.62);
+  var extras = "";
+  if(th.motif === "zen"){
+    extras = '<ellipse cx="'+(width*0.5)+'" cy="'+(height*0.8)+'" rx="'+(width*0.38)+'" ry="16" fill="#EFE7D6"/>'+
+             '<path d="M'+(width*0.18)+' '+(height*0.8)+' Q'+(width*0.5)+' '+(height*0.73)+' '+(width*0.82)+' '+(height*0.8)+'" stroke="#C8BFA8" stroke-width="2" fill="none"/>'+
+             '<rect x="'+(width*0.42)+'" y="'+(horizonY-8)+'" width="56" height="8" rx="3" fill="#8D6748"/>';
+  }else if(th.motif === "sakura" || th.motif === "kofi"){
+    extras = '<circle cx="'+(width*0.16)+'" cy="'+(horizonY*0.45)+'" r="28" fill="#F8BBD0"/>'+
+             '<circle cx="'+(width*0.84)+'" cy="'+(horizonY*0.42)+'" r="30" fill="#F48FB1"/>'+
+             '<path d="M'+(width*0.35)+' '+(height*0.84)+' Q'+(width*0.5)+' '+(height*0.64)+' '+(width*0.65)+' '+(height*0.84)+'" stroke="#9C5A3C" stroke-width="6" fill="none"/>';
+  }else if(th.motif === "space" || th.motif === "future"){
+    extras = '<circle cx="'+(width*0.78)+'" cy="'+(horizonY*0.36)+'" r="18" fill="'+th.accent+'" opacity=".85"/>'+
+             '<circle cx="'+(width*0.22)+'" cy="'+(horizonY*0.3)+'" r="2.2" fill="#FFFFFF" opacity=".85"/>'+
+             '<circle cx="'+(width*0.48)+'" cy="'+(horizonY*0.22)+'" r="1.8" fill="#FFFFFF" opacity=".8"/>'+
+             '<line x1="0" y1="'+(horizonY+26)+'" x2="'+width+'" y2="'+(horizonY+26)+'" stroke="'+th.accent+'" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/>';
+  }else if(th.motif === "frame"){
+    extras = '<rect x="8" y="8" width="'+(width-16)+'" height="'+(height-16)+'" rx="6" fill="none" stroke="'+th.accent+'" stroke-width="6"/>';
+  }else{
+    extras = '<circle cx="'+(width*0.8)+'" cy="'+(horizonY*0.35)+'" r="16" fill="'+th.accent+'" opacity=".65"/>'+
+             '<ellipse cx="'+(width*0.25)+'" cy="'+(horizonY+8)+'" rx="24" ry="10" fill="'+th.accent+'" opacity=".35"/>';
+  }
+  var doorOverlay = "";
+  if(activeRoom){
+    var dx = Math.round(width * 0.05);
+    var dy = Math.round(height * 0.24);
+    var dw = Math.round(width * 0.13);
+    var dh = Math.round(height * 0.52);
+    doorOverlay = '<rect x="'+dx+'" y="'+dy+'" width="'+dw+'" height="'+dh+'" rx="6" fill="'+activeRoom.doorCol+'" fill-opacity=".88" stroke="'+activeRoom.trimCol+'" stroke-width="2.5"/>'+
+                  '<circle cx="'+(dx+dw-7)+'" cy="'+(dy+Math.round(dh*0.56))+'" r="2.5" fill="#FFD166"/>';
+  }
+  return '<svg class="item-preview-svg" viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+    '<rect x="0" y="0" width="'+width+'" height="'+horizonY+'" fill="'+th.sky+'"/>'+
+    '<path d="M0 '+horizonY+' Q'+(width*0.5)+' '+(horizonY-14)+' '+width+' '+horizonY+' L'+width+' '+height+' L0 '+height+' Z" fill="'+th.ground+'"/>'+
+    extras+
+    doorOverlay+
+  '</svg>';
+}
+
+function renderAccentSvg(col, isKofi){
+  var c = col || "#FF3B5C";
+  return '<svg class="item-preview-svg" viewBox="0 0 240 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+    '<rect x="0" y="0" width="240" height="112" fill="'+c+'22"/>'+
+    '<circle cx="120" cy="56" r="38" fill="'+c+'38"/>'+
+    '<rect x="88" y="34" width="64" height="44" rx="14" fill="'+c+'" stroke="#261318" stroke-width="2"/>'+
+    '<circle cx="120" cy="56" r="11" fill="'+(isKofi ? "#FFF0EE" : "#FFFDF9")+'" stroke="#261318" stroke-width="1.6"/>'+
+    '<circle cx="120" cy="56" r="4" fill="'+c+'"/>'+
+  '</svg>';
+}
+
+function renderFullBodyPetSvg(petArr, heightPx){
+  var h = heightPx || 128;
+  var w = Math.round(h * 0.78);
+  var name = petArr[2], fur = petArr[5], belly = petArr[6], apron = petArr[7], acc = petArr[8], sp = petArr[9];
+
+  var tail = '<path d="M22,86 Q6,78 10,64" stroke="'+fur+'" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+             '<path d="M22,86 Q6,78 10,64" stroke="#261318" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+  if(sp === "fox" || sp === "dog" || sp === "cat"){
+    tail = '<path d="M23,86 Q4,76 8,58 Q16,62 24,78 Z" fill="'+acc+'" stroke="#261318" stroke-width="1.6"/>';
+  }else if(sp === "bunny" || sp === "hamster"){
+    tail = '<circle cx="20" cy="88" r="6.5" fill="'+belly+'" stroke="#261318" stroke-width="1.5"/>';
+  }else if(sp === "bird" || sp === "owl"){
+    tail = '<polygon points="34,94 42,107 48,107 45,94" fill="'+acc+'" stroke="#261318" stroke-width="1.5"/>';
+  }
+
+  var feet = '<ellipse cx="34" cy="105" rx="7.5" ry="4.5" fill="'+fur+'" stroke="#261318" stroke-width="1.6"/>'+
+             '<ellipse cx="54" cy="105" rx="7.5" ry="4.5" fill="'+fur+'" stroke="#261318" stroke-width="1.6"/>';
+  if(sp === "bird" || sp === "owl"){
+    feet = '<path d="M35,98 L32,106 M32,106 L28,107 M32,106 L35,107 M53,98 L56,106 M56,106 L53,107 M56,106 L60,107" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" fill="none"/>';
+  }
+
+  var torso = '<ellipse cx="44" cy="82" rx="18" ry="20" fill="'+fur+'" stroke="#261318" stroke-width="1.8"/>'+
+              '<path d="M31,72 Q44,68 57,72 L55,95 Q44,99 33,95 Z" fill="'+apron+'" stroke="#261318" stroke-width="1.6"/>'+
+              '<path d="M34,71 L37,80 M54,71 L51,80" stroke="#261318" stroke-width="1.5"/>'+
+              '<circle cx="44" cy="84" r="3" fill="#FFFDF9"/>'+
+              '<ellipse cx="26" cy="79" rx="5" ry="4" fill="'+fur+'" stroke="#261318" stroke-width="1.5"/>'+
+              '<ellipse cx="62" cy="79" rx="5" ry="4" fill="'+fur+'" stroke="#261318" stroke-width="1.5"/>';
+
+  var ears = '';
+  if(sp === "cat" || sp === "fox"){
+    ears = '<polygon points="26,42 30,23 39,38" fill="'+fur+'" stroke="#261318" stroke-width="1.6"/>'+
+           '<polygon points="62,42 58,23 49,38" fill="'+fur+'" stroke="#261318" stroke-width="1.6"/>'+
+           '<polygon points="29,40 31,28 36,38" fill="'+acc+'"/>'+
+           '<polygon points="59,40 57,28 52,38" fill="'+acc+'"/>';
+  }else if(sp === "bunny"){
+    ears = '<ellipse cx="34" cy="24" rx="5.5" ry="14" fill="'+fur+'" stroke="#261318" stroke-width="1.6"/>'+
+           '<ellipse cx="54" cy="24" rx="5.5" ry="14" fill="'+fur+'" stroke="#261318" stroke-width="1.6"/>'+
+           '<ellipse cx="34" cy="25" rx="2.5" ry="9" fill="'+acc+'"/>'+
+           '<ellipse cx="54" cy="25" rx="2.5" ry="9" fill="'+acc+'"/>';
+  }else if(sp === "dog" || sp === "otter"){
+    ears = '<ellipse cx="24" cy="48" rx="6.5" ry="12" fill="'+acc+'" stroke="#261318" stroke-width="1.6"/>'+
+           '<ellipse cx="64" cy="48" rx="6.5" ry="12" fill="'+acc+'" stroke="#261318" stroke-width="1.6"/>';
+  }else if(sp === "axolotl"){
+    ears = '<path d="M24,42 L15,36 M23,48 L13,48 M24,54 L15,60" stroke="'+acc+'" stroke-width="3" stroke-linecap="round"/>'+
+           '<path d="M64,42 L73,36 M65,48 L75,48 M64,54 L73,60" stroke="'+acc+'" stroke-width="3" stroke-linecap="round"/>';
+  }else if(sp === "turtle" || sp === "pangolin"){
+    ears = '<path d="M25,44 Q44,24 63,44" fill="'+acc+'" stroke="#261318" stroke-width="1.6"/>';
+  }else{
+    ears = '<circle cx="28" cy="34" r="6" fill="'+acc+'" stroke="#261318" stroke-width="1.5"/>'+
+           '<circle cx="60" cy="34" r="6" fill="'+acc+'" stroke="#261318" stroke-width="1.5"/>';
+  }
+
+  var snout = (sp === "bird" || sp === "owl")
+    ? '<polygon points="44,50 40,56 48,56" fill="#F59E0B" stroke="#261318" stroke-width="1.2"/>'
+    : '<ellipse cx="44" cy="51.5" rx="3.4" ry="2.4" fill="#261318"/>';
+
+  return '<svg class="pet-body-anim" width="'+w+'" height="'+h+'" viewBox="0 0 88 112" style="width:'+w+'px;height:'+h+'px;display:block" role="img" aria-label="'+name+' full-body pet worker">'+
+    tail+
+    feet+
+    torso+
+    ears+
+    '<circle cx="44" cy="47" r="19" fill="'+fur+'" stroke="#261318" stroke-width="1.8"/>'+
+    '<circle cx="37" cy="45" r="2.8" fill="#261318"/>'+
+    '<circle cx="51" cy="45" r="2.8" fill="#261318"/>'+
+    '<circle cx="36" cy="44" r="1" fill="#FFFFFF"/>'+
+    '<circle cx="50" cy="44" r="1" fill="#FFFFFF"/>'+
+    '<ellipse cx="31" cy="51" rx="4" ry="2.3" fill="#FF9E87" opacity=".75"/>'+
+    '<ellipse cx="57" cy="51" rx="4" ry="2.3" fill="#FF9E87" opacity=".75"/>'+
+    snout+
+    '<path d="M39,57 Q44,61 49,57" stroke="#261318" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+  '</svg>';
+}
+
+/* =========================================================
+   STATE & PERSISTENCE
+   ========================================================= */
+var DEFAULT_STATE = {
+  theme: "clean",
+  era: "sanzo",
+  stars: 60,
+  gems: 250,
+  kofiSupporter: false,
+  activeTab: "rooms",
+  roomFilter: "all",
+  themeFilter: "all",
+  gemsFilter: "all",
+  kofiFilter: "all",
+  thingFilter: "all",
+  petFilter: "all",
+  activeRoomId: "rm-01",
+  ownedRooms: ["rm-01"],
+  activeThemeId: "th-01",
+  ownedThemes: ["th-01"],
+  ownedDecor: [],
+  equippedDecor: [],
+  ownedGemsItems: [],
+  claimedKofiItems: [],
+  ownedThings: [],
+  equippedThings: [],
+  ownedPets: ["pet-01"],
+  summonedPets: ["pet-01"],
+  ledger: []
+};
+
+var state = {};
+for(var k in DEFAULT_STATE){ state[k] = DEFAULT_STATE[k]; }
+try{
+  var raw = window.localStorage.getItem(STORAGE_KEY);
+  if(raw){
+    var parsed = JSON.parse(raw);
+    if(parsed && typeof parsed === "object"){
+      for(var x in parsed){ state[x] = parsed[x]; }
+    }
+  }
+}catch(e){}
+
+if(!Array.isArray(state.ownedRooms) || state.ownedRooms.indexOf("rm-01") === -1){
+  state.ownedRooms = ["rm-01"].concat(Array.isArray(state.ownedRooms) ? state.ownedRooms : []);
+}
+if(!Array.isArray(state.ownedThemes) || state.ownedThemes.indexOf("th-01") === -1){
+  state.ownedThemes = ["th-01"].concat(Array.isArray(state.ownedThemes) ? state.ownedThemes : []);
+}
+if(!Array.isArray(state.ownedPets) || state.ownedPets.indexOf("pet-01") === -1){
+  state.ownedPets = ["pet-01"].concat(Array.isArray(state.ownedPets) ? state.ownedPets : []);
+}
+if(!Array.isArray(state.summonedPets)){
+  state.summonedPets = ["pet-01"];
+}
+state.summonedPets = state.summonedPets.slice(0, 3);
+
+function showToast(msg){
+  var t = $("#toast");
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add("on");
+  window.clearTimeout(showToast._t);
+  showToast._t = window.setTimeout(function(){ t.classList.remove("on"); }, 1800);
+}
+
+function logLedger(dStars, dGems, note){
+  if(!Array.isArray(state.ledger)) state.ledger = [];
+  state.ledger.unshift({
+    ts: new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),
+    stars: dStars || 0,
+    gems: dGems || 0,
+    note: note || ""
+  });
+  if(state.ledger.length > 30) state.ledger = state.ledger.slice(0, 30);
+}
+
+function save(){
+  try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  if($("#starsDisplay")) $("#starsDisplay").textContent = (state.stars || 0) + " Stars";
+  if($("#gemsDisplay")) $("#gemsDisplay").textContent = (state.gems || 0) + " Gems";
+  if($("#kofiBadgeDisplay")) $("#kofiBadgeDisplay").textContent = state.kofiSupporter ? "Ko-fi: Supporter ✓" : "Ko-fi: Free";
+}
+
+function findRoom(id){
+  for(var i = 0; i < ROOMS_DOORS.length; i++){ if(ROOMS_DOORS[i].id === id) return ROOMS_DOORS[i]; }
+  return ROOMS_DOORS[0];
+}
+function findTheme(id){
+  for(var i = 0; i < THEMES_33.length; i++){ if(THEMES_33[i].id === id) return THEMES_33[i]; }
+  for(var j = 0; j < KOFI_ITEMS.length; j++){ if(KOFI_ITEMS[j].id === id) return KOFI_ITEMS[j]; }
+  return THEMES_33[0];
+}
+function findThing(id){
+  for(var i = 0; i < THINGS_33.length; i++){ if(THINGS_33[i].id === id) return THINGS_33[i]; }
+  return null;
+}
+function findDecor(id){
+  for(var i = 0; i < ROOM_DECOR_ITEMS.length; i++){ if(ROOM_DECOR_ITEMS[i].id === id) return ROOM_DECOR_ITEMS[i]; }
+  return null;
+}
+function findPet(id){
+  for(var i = 0; i < PETS_33.length; i++){ if(PETS_33[i][0] === id) return PETS_33[i]; }
+  return null;
+}
+
+/* =========================================================
+   STAGE & UI RENDERERS
+   ========================================================= */
+function renderSummonStage(){
+  var rm = findRoom(state.activeRoomId);
+  var th = findTheme(state.activeThemeId);
+  var bgSvg = $("#summonStageBg");
+  if(bgSvg){
+    var tmp = renderThemeSvg(th, 560, 224, rm);
+    bgSvg.innerHTML = tmp.replace(/^<svg[^>]*>/i, "").replace(/<\/svg>$/i, "");
+  }
+  if($("#stageThemeLabel")){
+    $("#stageThemeLabel").textContent = "Room/Door: " + rm.name + " · Theme: " + th.name;
+  }
+  if($("#summonedCountBadge")){
+    $("#summonedCountBadge").textContent = "Summoned: " + state.summonedPets.length + " / 3 Workers";
+  }
+  if($("#stageWorkersSummary")){
+    var parts = [];
+    if(state.equippedDecor.length){
+      parts.push("Decor: " + state.equippedDecor.map(function(id){ var d = findDecor(id); return d ? d.name : id; }).join(", "));
+    }
+    if(state.equippedThings.length){
+      parts.push("Things: " + state.equippedThings.map(function(id){ var it = findThing(id); return it ? it.name : id; }).join(", "));
+    }
+    $("#stageWorkersSummary").textContent = parts.length ? parts.join(" · ") : "Equipped Decor & Shop Things: None yet";
+  }
+  if($("#roomStatusTag")){
+    $("#roomStatusTag").textContent = "Space: " + rm.name + " (" + rm.duration + ")";
+  }
+  if($("#feedPerkTag")){
+    var hasFeed2x = state.claimedKofiItems.indexOf("kf-02") !== -1;
+    var hasStreak = state.ownedGemsItems.indexOf("gm-01") !== -1;
+    $("#feedPerkTag").textContent = "Feed & Perks: " + (hasFeed2x ? "2x Ko-fi Feed" : "1.0x Feed") + (hasStreak ? " + Streak Boost" : "");
+  }
+
+  var layer = $("#summonedWorkersLayer");
+  if(!layer) return;
+  var html = "";
+  for(var s = 0; s < 3; s++){
+    var petId = state.summonedPets[s];
+    var pet = petId ? findPet(petId) : null;
+    if(pet){
+      html += '<div class="worker-slot">' +
+        renderFullBodyPetSvg(pet, 126) +
+        '<div class="worker-tag-pill">' +
+          '<span>' + pet[2] + '</span>' +
+          '<button type="button" class="worker-dismiss-btn" data-dismiss-pet="' + pet[0] + '" title="Dismiss worker" aria-label="Dismiss ' + pet[2] + '">×</button>' +
+        '</div>' +
+      '</div>';
+    }else{
+      html += '<div class="worker-slot empty">Slot ' + (s + 1) + '<br><span style="font-size:10px;opacity:.9">Empty</span></div>';
+    }
+  }
+  layer.innerHTML = html;
+
+  $$("[data-dismiss-pet]").forEach(function(btn){
+    btn.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      var pid = btn.getAttribute("data-dismiss-pet");
+      state.summonedPets = state.summonedPets.filter(function(x){ return x !== pid; });
+      save();
+      renderAll();
+      showToast("Dismissed pet worker from stage");
+    });
+  });
+}
+
+function renderFilters(){
+  var row = $("#subFilterRow");
+  if(!row) return;
+  var defs = [];
+  var cur = "all";
+  if(state.activeTab === "rooms"){
+    defs = [["all","All Spaces (6)"],["door","Doors (Rent/Starter)"],["room","Rooms (Suite/Hall)"]];
+    cur = state.roomFilter;
+  }else if(state.activeTab === "themes"){
+    defs = [["all","All (33)"],["decor","Room Decor & Wallpapers (4)"],["nature","Nature & Garden"],["space","Outer Space"],["era","Eras & Painting"],["cozy","Library & Cozy"]];
+    cur = state.themeFilter;
+  }else if(state.activeTab === "gems"){
+    defs = [["all","All Gems Items (4)"],["perk","Streak & Pass Perks"],["decor","Gem Room Accents"]];
+    cur = state.gemsFilter;
+  }else if(state.activeTab === "kofi"){
+    defs = [["all","All Ko-fi Perks (4)"],["theme","Exclusive Room Theme"],["reward","Feed & Bonus Rewards"]];
+    cur = state.kofiFilter;
+  }else if(state.activeTab === "things"){
+    defs = [["all","All (33)"],["gear","Gear & Sound"],["treat","Treats & Food"],["ride","Rides"]];
+    cur = state.thingFilter;
+  }else{
+    defs = [["all","All (33)"],["canine","Dogs & Foxes"],["feline","Cats & Lynx"],["bird","Birds & Owls"],["bunny","Bunnies"],["rodent","Small Pals"],["exotic","Exotic & Sea"]];
+    cur = state.petFilter;
+  }
+  row.innerHTML = defs.map(function(d){
+    return '<button type="button" class="chip-btn" data-sub-filter="' + d[0] + '" aria-selected="' + String(cur === d[0]) + '">' + d[1] + '</button>';
+  }).join("");
+
+  $$("[data-sub-filter]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var val = b.getAttribute("data-sub-filter") || "all";
+      if(state.activeTab === "rooms") state.roomFilter = val;
+      else if(state.activeTab === "themes") state.themeFilter = val;
+      else if(state.activeTab === "gems") state.gemsFilter = val;
+      else if(state.activeTab === "kofi") state.kofiFilter = val;
+      else if(state.activeTab === "things") state.thingFilter = val;
+      else state.petFilter = val;
+      save();
+      renderFilters();
+      renderCatalog();
+    });
+  });
+}
+
+function renderCatalog(){
+  var grid = $("#catalogGrid");
+  var heading = $("#storeMainHeading");
+  var sub = $("#storeMainSub");
+  if(!grid) return;
+
+  if(state.activeTab === "rooms"){
+    if(heading) heading.textContent = "Rooms & Doors Store";
+    if(sub) sub.innerHTML = "Mag-rent o mag-unlock ng <strong>Room / Door</strong> kung saan mo ilalagay at i-display ang iyong theme.";
+    var rList = ROOMS_DOORS.filter(function(r){ return state.roomFilter === "all" || r.cat === state.roomFilter; });
+    grid.innerHTML = rList.map(function(rm, idx){
+      var owned = state.ownedRooms.indexOf(rm.id) !== -1 || rm.price === 0;
+      var active = state.activeRoomId === rm.id;
+      var priceTxt = rm.price === 0 ? "FREE STARTER" : (rm.price + " Gems · " + rm.duration);
+      var btnTxt = active ? "Active Space ✓" : (owned ? "Select Room/Door" : (rm.mode === "rental" ? "Rent (" + rm.price + " Gems)" : "Unlock (" + rm.price + " Gems)"));
+      return '<article class="item-card ' + (active ? "active-card" : "") + '">' +
+        renderRoomSvg(rm, 260, 112) +
+        '<div class="item-body">' +
+          '<div>' +
+            '<div class="item-num">SPACE #' + (idx + 1) + ' · ' + rm.mode.toUpperCase() + '</div>' +
+            '<div class="item-title">' + rm.name + '</div>' +
+            '<div class="item-desc">' + rm.desc + '</div>' +
+          '</div>' +
+          '<span class="price-pill">' + priceTxt + '</span>' +
+          '<button type="button" class="btn ' + (active ? "alt" : "") + '" data-select-room="' + rm.id + '">' + btnTxt + '</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    $$("[data-select-room]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-select-room");
+        var rm = findRoom(id);
+        if(!rm) return;
+        var owned = state.ownedRooms.indexOf(id) !== -1 || rm.price === 0;
+        if(!owned){
+          if((state.gems || 0) < rm.price){
+            showToast("Kulang ang Gems para sa " + rm.name + ".");
+            return;
+          }
+          state.gems -= rm.price;
+          state.ownedRooms.push(id);
+          logLedger(0, -rm.price, (rm.mode === "rental" ? "Rented " : "Unlocked ") + rm.name);
+        }
+        state.activeRoomId = id;
+        save();
+        renderAll();
+        showToast("Active space: " + rm.name);
+      });
+    });
+
+  }else if(state.activeTab === "themes"){
+    if(heading) heading.textContent = "Themes & Decor Store";
+    if(sub) sub.innerHTML = "Pumili ng <strong>Theme</strong> para sa room/door mo o mag-equip ng <strong>Wallpapers &amp; Room Decor</strong>.";
+    var activeRm = findRoom(state.activeRoomId);
+
+    if(state.themeFilter === "decor"){
+      grid.innerHTML = ROOM_DECOR_ITEMS.map(function(dc, idx){
+        var owned = state.ownedDecor.indexOf(dc.id) !== -1;
+        var eq = state.equippedDecor.indexOf(dc.id) !== -1;
+        var btnTxt = !owned ? ("Buy Decor (" + dc.price + " Gems)") : (eq ? "Equipped in Room ✓" : "Apply to Room");
+        return '<article class="item-card ' + (eq ? "active-card" : "") + '">' +
+          renderAccentSvg(dc.col, false) +
+          '<div class="item-body">' +
+            '<div>' +
+              '<div class="item-num">DECOR #' + (idx + 1) + ' · ROOM &amp; DOOR</div>' +
+              '<div class="item-title">' + dc.name + '</div>' +
+              '<div class="item-desc">' + dc.desc + '</div>' +
+            '</div>' +
+            '<span class="price-pill">' + dc.price + ' Gems</span>' +
+            '<button type="button" class="btn ' + (eq ? "alt" : "") + '" data-buy-decor="' + dc.id + '">' + btnTxt + '</button>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+
+      $$("[data-buy-decor]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var id = btn.getAttribute("data-buy-decor");
+          var dc = findDecor(id);
+          if(!dc) return;
+          var owned = state.ownedDecor.indexOf(id) !== -1;
+          if(!owned){
+            if((state.gems || 0) < dc.price){
+              showToast("Kulang ang Gems para sa " + dc.name + ".");
+              return;
+            }
+            state.gems -= dc.price;
+            state.ownedDecor.push(id);
+            if(state.equippedDecor.indexOf(id) === -1) state.equippedDecor.push(id);
+            logLedger(0, -dc.price, "Bought Decor: " + dc.name);
+            showToast("Applied decor to room: " + dc.name);
+          }else{
+            var pos = state.equippedDecor.indexOf(id);
+            if(pos === -1){ state.equippedDecor.push(id); showToast("Equipped decor: " + dc.name); }
+            else{ state.equippedDecor.splice(pos, 1); showToast("Removed decor: " + dc.name); }
+          }
+          save();
+          renderAll();
+        });
+      });
+    }else{
+      var list = THEMES_33.filter(function(t){ return state.themeFilter === "all" || t.cat === state.themeFilter; });
+      grid.innerHTML = list.map(function(th){
+        var idx = THEMES_33.indexOf(th) + 1;
+        var owned = state.ownedThemes.indexOf(th.id) !== -1 || th.price === 0;
+        var active = state.activeThemeId === th.id;
+        var priceTxt = th.price === 0 ? "FREE" : (th.price + " Gems");
+        var btnTxt = active ? "Active in Room" : (owned ? "Apply to Room" : ("Buy (" + th.price + " Gems)"));
+        return '<article class="item-card ' + (active ? "active-card" : "") + '">' +
+          renderThemeSvg(th, 260, 112, activeRm) +
+          '<div class="item-body">' +
+            '<div>' +
+              '<div class="item-num">THEME #' + idx + ' · ' + th.cat.toUpperCase() + '</div>' +
+              '<div class="item-title">' + th.name + '</div>' +
+              '<div class="item-desc">' + th.desc + '</div>' +
+            '</div>' +
+            '<span class="price-pill">' + priceTxt + '</span>' +
+            '<button type="button" class="btn ' + (active ? "alt" : "") + '" data-buy-theme="' + th.id + '">' + btnTxt + '</button>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+
+      $$("[data-buy-theme]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var id = btn.getAttribute("data-buy-theme");
+          var th = findTheme(id);
+          if(!th) return;
+          var owned = state.ownedThemes.indexOf(id) !== -1 || th.price === 0;
+          if(!owned){
+            if((state.gems || 0) < th.price){
+              showToast("Kulang ang Gems. Mag-Top Up muna.");
+              return;
+            }
+            state.gems -= th.price;
+            state.ownedThemes.push(id);
+            logLedger(0, -th.price, "Bought Theme: " + th.name);
+          }
+          state.activeThemeId = id;
+          save();
+          renderAll();
+          showToast("Applied theme to room: " + th.name);
+        });
+      });
+    }
+
+  }else if(state.activeTab === "gems"){
+    if(heading) heading.textContent = "Gems Items Store";
+    if(sub) sub.innerHTML = "Mga items at room accents na pwedeng makuha gamit ang <strong>Daily Login Gems</strong>.";
+    var gList = GEMS_ITEMS.filter(function(g){
+      if(state.gemsFilter === "all") return true;
+      if(state.gemsFilter === "decor") return g.perk === "frame";
+      return g.perk !== "frame";
+    });
+    grid.innerHTML = gList.map(function(gm, idx){
+      var owned = state.ownedGemsItems.indexOf(gm.id) !== -1;
+      return '<article class="item-card ' + (owned ? "active-card" : "") + '">' +
+        renderAccentSvg(gm.col, false) +
+        '<div class="item-body">' +
+          '<div>' +
+            '<div class="item-num">GEMS ITEM #' + (idx + 1) + ' · DAILY GEMS</div>' +
+            '<div class="item-title">' + gm.name + '</div>' +
+            '<div class="item-desc">' + gm.desc + '</div>' +
+          '</div>' +
+          '<span class="price-pill gems-pill">' + gm.price + ' Gems</span>' +
+          '<button type="button" class="btn ' + (owned ? "alt" : "") + '" data-buy-gems-item="' + gm.id + '">' + (owned ? "Owned ✓" : "Redeem (" + gm.price + " Gems)") + '</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    $$("[data-buy-gems-item]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-buy-gems-item");
+        var gm = null;
+        for(var i = 0; i < GEMS_ITEMS.length; i++){ if(GEMS_ITEMS[i].id === id) gm = GEMS_ITEMS[i]; }
+        if(!gm) return;
+        if(state.ownedGemsItems.indexOf(id) !== -1){
+          showToast("Nakuha mo na ang " + gm.name + "!");
+          return;
+        }
+        if((state.gems || 0) < gm.price){
+          showToast("Kulang ang Gems para sa " + gm.name + ".");
+          return;
+        }
+        state.gems -= gm.price;
+        state.ownedGemsItems.push(id);
+        logLedger(0, -gm.price, "Gems Item: " + gm.name);
+        save();
+        renderAll();
+        showToast("Redeemed: " + gm.name);
+      });
+    });
+
+  }else if(state.activeTab === "kofi"){
+    if(heading) heading.textContent = "Ko-fi / Supporter Store";
+    if(sub) sub.innerHTML = "Exclusive themes, bonus feed perks, at support rewards para sa <strong>Ko-fi Supporters</strong>.";
+    var kList = KOFI_ITEMS.filter(function(k){
+      if(state.kofiFilter === "all") return true;
+      if(state.kofiFilter === "theme") return !!k.sky;
+      return !k.sky;
+    });
+    grid.innerHTML = kList.map(function(kf, idx){
+      var claimed = state.claimedKofiItems.indexOf(kf.id) !== -1;
+      var isActiveTheme = kf.sky && state.activeThemeId === kf.id;
+      var btnLabel = !state.kofiSupporter
+        ? "Enable Ko-fi in Top Up"
+        : (isActiveTheme ? "Active Ko-fi Theme ✓" : (claimed ? (kf.sky ? "Apply Ko-fi Theme" : "Claimed ✓") : "Claim Supporter Perk"));
+      return '<article class="item-card kofi-card ' + (claimed || isActiveTheme ? "active-card" : "") + '">' +
+        (kf.sky ? renderThemeSvg(kf, 260, 112, findRoom(state.activeRoomId)) : renderAccentSvg(kf.col, true)) +
+        '<div class="item-body">' +
+          '<div>' +
+            '<div class="item-num" style="color:var(--kofi)">KO-FI EXCLUSIVE #' + (idx + 1) + '</div>' +
+            '<div class="item-title">' + kf.name + '</div>' +
+            '<div class="item-desc">' + kf.desc + '</div>' +
+          '</div>' +
+          '<span class="price-pill kofi-pill">Ko-fi Supporter</span>' +
+          '<button type="button" class="btn kofi-btn" data-kofi-claim="' + kf.id + '">' + btnLabel + '</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    $$("[data-kofi-claim]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(!state.kofiSupporter){
+          if($("#topupModal")) $("#topupModal").classList.add("on");
+          showToast("I-toggle muna ang Ko-fi Supporter status.");
+          return;
+        }
+        var id = btn.getAttribute("data-kofi-claim");
+        var kf = null;
+        for(var i = 0; i < KOFI_ITEMS.length; i++){ if(KOFI_ITEMS[i].id === id) kf = KOFI_ITEMS[i]; }
+        if(!kf) return;
+        if(state.claimedKofiItems.indexOf(id) === -1){
+          state.claimedKofiItems.push(id);
+          if(kf.perk === "pack"){
+            state.gems = (state.gems || 0) + 100;
+            state.stars = (state.stars || 0) + 25;
+            logLedger(25, 100, "Ko-fi Bonus Pack Claimed");
+          }else{
+            logLedger(0, 0, "Ko-fi Perk: " + kf.name);
+          }
+        }
+        if(kf.sky){
+          state.activeThemeId = kf.id;
+        }
+        save();
+        renderAll();
+        showToast("Ko-fi reward active: " + kf.name);
+      });
+    });
+
+  }else if(state.activeTab === "things"){
+    if(heading) heading.textContent = "33 Buy A Thing Store";
+    if(sub) sub.innerHTML = "Bumili at i-equip ang mga shop props, treats, at gear (33 items total).";
+    var tList = THINGS_33.filter(function(it){ return state.thingFilter === "all" || it.cat === state.thingFilter; });
+    grid.innerHTML = tList.map(function(it){
+      var idx = THINGS_33.indexOf(it) + 1;
+      var owned = state.ownedThings.indexOf(it.id) !== -1;
+      var eq = state.equippedThings.indexOf(it.id) !== -1;
+      var btnTxt = !owned ? ("Buy (" + it.price + " Gems)") : (eq ? "Equipped ✓" : "Equip");
+      return '<article class="item-card ' + (eq ? "active-card" : "") + '">' +
+        renderThingSvgFallback(it) +
+        '<div class="item-body">' +
+          '<div>' +
+            '<div class="item-num">THING #' + idx + ' · ' + it.cat.toUpperCase() + '</div>' +
+            '<div class="item-title">' + it.name + '</div>' +
+            '<div class="item-desc">' + it.desc + '</div>' +
+          '</div>' +
+          '<span class="price-pill">' + it.price + ' Gems</span>' +
+          '<button type="button" class="btn ' + (eq ? "alt" : "") + '" data-buy-thing="' + it.id + '">' + btnTxt + '</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    $$("[data-buy-thing]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-buy-thing");
+        var it = findThing(id);
+        if(!it) return;
+        var owned = state.ownedThings.indexOf(id) !== -1;
+        if(!owned){
+          if((state.gems || 0) < it.price){
+            showToast("Kulang ang Gems. Mag-Top Up muna.");
+            return;
+          }
+          state.gems -= it.price;
+          state.ownedThings.push(id);
+          if(state.equippedThings.indexOf(id) === -1) state.equippedThings.push(id);
+          logLedger(0, -it.price, "Bought Thing: " + it.name);
+          showToast("Bought & equipped: " + it.name);
+        }else{
+          var pos = state.equippedThings.indexOf(id);
+          if(pos === -1){ state.equippedThings.push(id); showToast("Equipped: " + it.name); }
+          else{ state.equippedThings.splice(pos, 1); showToast("Unequipped: " + it.name); }
+        }
+        save();
+        renderAll();
+      });
+    });
+
+  }else{
+    if(heading) heading.textContent = "33 Pets Store (Full-Body Workers)";
+    if(sub) sub.innerHTML = "Bawat pet ay may <strong>full-body SVG</strong> at puwedeng i-summon hanggang <strong>3 workers</strong> sa stage.";
+    var pList = PETS_33.filter(function(p){ return state.petFilter === "all" || p[1] === state.petFilter; });
+    grid.innerHTML = pList.map(function(p){
+      var idx = PETS_33.indexOf(p) + 1;
+      var id = p[0], cat = p[1], name = p[2], role = p[3], price = p[4];
+      var owned = state.ownedPets.indexOf(id) !== -1;
+      var summoned = state.summonedPets.indexOf(id) !== -1;
+      var priceTxt = price === 0 ? "FREE STARTER" : (price + " Gems");
+      return '<article class="item-card ' + (summoned ? "active-card" : "") + '">' +
+        '<div style="display:flex;justify-content:center;align-items:center;height:122px;background:var(--soft)">' +
+          renderFullBodyPetSvg(p, 114) +
+        '</div>' +
+        '<div class="item-body">' +
+          '<div>' +
+            '<div class="item-num">PET #' + idx + ' · ' + cat.toUpperCase() + '</div>' +
+            '<div class="item-title">' + name + '</div>' +
+            '<div class="item-desc">' + role + '</div>' +
+          '</div>' +
+          '<span class="price-pill">' + priceTxt + '</span>' +
+          '<div class="btn-row">' +
+            (!owned
+              ? '<button type="button" class="btn" data-adopt-pet="' + id + '">Adopt (' + price + ')</button>'
+              : (summoned
+                  ? '<button type="button" class="btn alt" data-summon-pet="' + id + '">Unsummon</button>'
+                  : '<button type="button" class="btn" data-summon-pet="' + id + '">Summon</button>')) +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    $$("[data-adopt-pet]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-adopt-pet");
+        var p = findPet(id);
+        if(!p) return;
+        if((state.gems || 0) < p[4]){
+          showToast("Kulang ang Gems para kay " + p[2] + ".");
+          return;
+        }
+        state.gems -= p[4];
+        state.ownedPets.push(id);
+        logLedger(0, -p[4], "Adopted Pet Worker: " + p[2]);
+        if(state.summonedPets.length < 3){
+          state.summonedPets.push(id);
+          showToast("Adopted & summoned " + p[2] + "!");
+        }else{
+          showToast("Adopted " + p[2] + "! (Stage full: max 3 workers)");
+        }
+        save();
+        renderAll();
+      });
+    });
+
+    $$("[data-summon-pet]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var id = btn.getAttribute("data-summon-pet");
+        var p = findPet(id);
+        var pos = state.summonedPets.indexOf(id);
+        if(pos !== -1){
+          state.summonedPets.splice(pos, 1);
+          save();
+          renderAll();
+          showToast((p ? p[2] : "Worker") + " returned from stage");
+        }else{
+          if(state.summonedPets.length >= 3){
+            showToast("Max 3 workers lang sa stage! Mag-dismiss muna ng isa.");
+            return;
+          }
+          state.summonedPets.push(id);
+          save();
+          renderAll();
+          showToast("Summoned " + (p ? p[2] : "Worker") + " to stage!");
+        }
+      });
+    });
+  }
+}
+
+function renderThingSvgFallback(it){
+  return renderAccentSvg(it.col, false);
+}
+
+function renderLedger(){
+  var sum = $("#ledgerSummaryText");
+  var list = $("#ledgerList");
+  if(sum){
+    sum.textContent = "Rooms: " + state.ownedRooms.length + "/" + ROOMS_DOORS.length + " · Themes: " + state.ownedThemes.length + "/33 · Gems Items: " + state.ownedGemsItems.length + "/4 · Ko-fi: " + state.claimedKofiItems.length + "/4 · Pets: " + state.ownedPets.length + "/33";
+  }
+  if(!list) return;
+  if(!state.ledger || !state.ledger.length){
+    list.innerHTML = '<div class="mut small">Wala pang store transactions ngayon.</div>';
+    return;
+  }
+  list.innerHTML = state.ledger.slice(0, 8).map(function(e){
+    return '<div class="small" style="display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border:1px solid var(--line);border-radius:10px">' +
+      '<span><strong>' + e.ts + '</strong> · ' + e.note + '</span>' +
+      '<span style="font-weight:700;white-space:nowrap">' + (e.gems >= 0 ? "+" : "") + e.gems + ' Gems</span>' +
+    '</div>';
+  }).join("");
+}
+
+function renderMainTabs(){
+  $$(".store-main-btn").forEach(function(btn){
+    var t = btn.getAttribute("data-store-tab");
+    btn.setAttribute("aria-selected", String(t === state.activeTab));
+  });
+}
+
+function applyTheme(mode){
+  state.theme = (mode === "dark") ? "dark" : "clean";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  if($("#themeCleanBtn")) $("#themeCleanBtn").setAttribute("aria-pressed", String(state.theme === "clean"));
+  if($("#themeDarkBtn")) $("#themeDarkBtn").setAttribute("aria-pressed", String(state.theme === "dark"));
+  save();
+}
+
+function renderAll(){
+  renderMainTabs();
+  renderSummonStage();
+  renderFilters();
+  renderCatalog();
+  renderLedger();
+}
+
+/* =========================================================
+   CONTROLS & EVENTS
+   ========================================================= */
+if($("#themeCleanBtn")) $("#themeCleanBtn").addEventListener("click", function(){ applyTheme("clean"); });
+if($("#themeDarkBtn")) $("#themeDarkBtn").addEventListener("click", function(){ applyTheme("dark"); });
+
+$$(".store-main-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.activeTab = btn.getAttribute("data-store-tab") || "rooms";
+    save();
+    renderAll();
+  });
+});
+
+if($("#summonNextFreeBtn")) $("#summonNextFreeBtn").addEventListener("click", function(){
+  if(state.summonedPets.length >= 3){
+    showToast("Naka-summon na ang 3 workers sa stage!");
+    return;
+  }
+  var candidate = null;
+  for(var i = 0; i < state.ownedPets.length; i++){
+    if(state.summonedPets.indexOf(state.ownedPets[i]) === -1){
+      candidate = state.ownedPets[i];
+      break;
+    }
+  }
+  if(!candidate){
+    for(var j = 0; j < PETS_33.length; j++){
+      if(state.summonedPets.indexOf(PETS_33[j][0]) === -1 && PETS_33[j][4] <= (state.gems || 0)){
+        var p = PETS_33[j];
+        state.gems -= p[4];
+        state.ownedPets.push(p[0]);
+        logLedger(0, -p[4], "Adopted & Summoned: " + p[2]);
+        candidate = p[0];
+        break;
+      }
+    }
+  }
+  if(!candidate){
+    showToast("Wala nang available pet o kulang ang Gems.");
+    return;
+  }
+  state.summonedPets.push(candidate);
+  save();
+  renderAll();
+  var found = findPet(candidate);
+  showToast("Summoned " + (found ? found[2] : "Worker") + "!");
+});
+
+if($("#clearAllWorkersBtn")) $("#clearAllWorkersBtn").addEventListener("click", function(){
+  state.summonedPets = [];
+  save();
+  renderAll();
+  showToast("Cleared summon stage");
+});
+
+if($("#openTopupBtn")) $("#openTopupBtn").addEventListener("click", function(){
+  if($("#topupModal")) $("#topupModal").classList.add("on");
+});
+if($("#closeTopupBtn")) $("#closeTopupBtn").addEventListener("click", function(){
+  if($("#topupModal")) $("#topupModal").classList.remove("on");
+});
+if($("#toggleKofiSupporterBtn")) $("#toggleKofiSupporterBtn").addEventListener("click", function(){
+  state.kofiSupporter = !state.kofiSupporter;
+  logLedger(0, 0, state.kofiSupporter ? "Ko-fi Supporter Enabled" : "Ko-fi Supporter Paused");
+  save();
+  renderAll();
+  showToast(state.kofiSupporter ? "Ko-fi Supporter active!" : "Ko-fi Supporter turned off");
+});
+if($("#addGems150Btn")) $("#addGems150Btn").addEventListener("click", function(){
+  state.gems = (state.gems || 0) + 150;
+  state.stars = (state.stars || 0) + 20;
+  logLedger(20, 150, "Top-Up: +150 Gems & +20 Stars");
+  save();
+  renderLedger();
+  if($("#topupModal")) $("#topupModal").classList.remove("on");
+  showToast("+150 Gems & +20 Stars added!");
+});
+if($("#addGems400Btn")) $("#addGems400Btn").addEventListener("click", function(){
+  state.gems = (state.gems || 0) + 400;
+  state.stars = (state.stars || 0) + 50;
+  logLedger(50, 400, "Top-Up: +400 Gems & +50 Stars");
+  save();
+  renderLedger();
+  if($("#topupModal")) $("#topupModal").classList.remove("on");
+  showToast("+400 Gems & +50 Stars added!");
+});
+
+if($("#resetStoreBtn")) $("#resetStoreBtn").addEventListener("click", function(){
+  try{ window.localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  window.location.reload();
+});
+
+applyTheme(state.theme);
+renderAll();
+})();
+</script>
+</body>
+</html>
