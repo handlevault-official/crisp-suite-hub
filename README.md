@@ -11,9 +11,6 @@
   <a href="https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/">
     <img src="https://img.shields.io/badge/APP%20STORE-f97316?style=for-the-badge&logoColor=white" alt="App Store">
   </a>
-  <a href="https://baby-name-generator-6wqt.bolt.host">
-    <img src="https://img.shields.io/badge/BABY%20NAME%20GEN-ec4899?style=for-the-badge&logoColor=white" alt="Baby Name Generator">
-  </a>
 </p>
 
 > 🌟 **Welcome to the HandleVault Digital Atelier & Crisp Suite Hub!** 🎉 A cozy yet sharp workspace deck where practical tools meet cute desk buddies and a light gamified life loop—designed for busy grown-ups who love clean utility with a sprinkle of play! ☕✨🦊
