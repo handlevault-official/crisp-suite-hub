@@ -24,7 +24,7 @@
 
 ## 🌐🔗 Ecosystem Links
 
-- 🏠✨ **Main Hub (Open Live View):** `https://handlevault-official.github.io/critter-vault/`
+- 🏠✨ **Main Hub (Open Live View):** `https://handlevault-official.github.io/crisp-suite-hub/`
 - 🚀🧩 **App Store (5-in-1 Notion Profiler & Bio Studio):** `https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/`
 
 ---
