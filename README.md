@@ -3,7 +3,7 @@
 ![HandleVault 24/7 Night Store](./assets/handlevault-store-night.gif)
 
 <p align="center">
-  <a href="https://handlevault-official.github.io/critter-vault/">
+  <a href="https://handlevault-official.github.io/crisp-suite-hub/">
     <img src="https://img.shields.io/badge/OPEN%20LIVE%20VIEW-06b6d4?style=for-the-badge&logoColor=white" alt="Open Live View">
   </a>
   <a href="https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/">
