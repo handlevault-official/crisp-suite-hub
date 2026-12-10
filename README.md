@@ -42,8 +42,9 @@ crisp-suite-hub/
 <a href="/crisp-suite-hub/assets/handlevault-penthouse-day-night.html">Open HandleVault Penthouse</a>
 📱☕ How to Use & Send Support 🚀✨
 <p align="center">
-<img src="./assets/qrcode.png" alt="Ko-fi QR Code for Support" width="220">
+<img src="./assets/qrcode.png" alt="Ko-fi QR Code for Support" width="700">
 </p>
+
 📱 QR / Ko-fi: Scan the QR code above or open Ko-fi to send support when active.
 🌐 Web App: Open the link in your browser to start using the app right away.
 💳 Alternative Support: Ask if you need other ways to confirm your support when PayPal or Ko-fi is unavailable.
