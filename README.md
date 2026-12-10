@@ -13,6 +13,17 @@
 
 > 🌟 **Welcome to the HandleVault Digital Atelier & Crisp Suite Hub!** 🎉 A cozy yet sharp workspace deck where practical tools meet cute desk buddies and a light gamified life loop—designed for busy grown-ups who love clean utility with a sprinkle of play! ☕✨🦊
 
+## 📱☕ How to Use & Send Support 🚀✨
+
+<p align="center">
+  <img src="./assets/qrcode.png" alt="Ko-fi QR Code for Support" width="220">
+</p>
+
+- 📱 **Scan or Open QR / Ko-fi First:** Scan the QR code above or open our Ko-fi page to send a tip or support (when the payment option there is connected and active).
+- 🌐 **Open the Web App:** Click or paste the link in your browser to start using the app right away (no wallet or payment account needed when access is free/open).
+- 💳 **No PayPal or Ko-fi?** You can try the available access first or ask about other ways to confirm your support.
+- 🔒 **Reminder:** For personal use only — no reselling or redistribution.
+
 ## 🛍️✨ What's Inside the Store & Hub
 
 - 🚪🏠 **Rooms & Doors:** Rent (7-day or 14-day options) or unlock permanent rooms and doors where themes and decor are displayed.
@@ -29,4 +40,3 @@
 
 ---
 💛 Thanks for hanging out in the **HandleVault Digital Atelier and Crisp Suite Hub**—stay crisp, keep leveling up, and don't forget to give your desk pets a little love! 🐾🌈☕
-
