@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://handlevault-official.github.io/crisp-suite-hub/">
-    <img src="assets/handlevault-study-lobby-night.gif" alt="HANDLEVAULT Study Lobby at night" width="600">
+    <img src="assets/handlevault-workspace-lobby-night.gif" alt="HANDLEVAULT Study Lobby at night" width="600">
   </a>
 <p align="center">
   <a href="https://handlevault-official.github.io/crisp-suite-hub/">
