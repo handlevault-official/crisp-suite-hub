@@ -1,4 +1,4 @@
-# ✨ Crisp Suite Vault Store n' Hub 🐾💼
+# ✨ HandleVault Digital Atelier and Crisp Suite Hub 🐾💼
 
 ![HandleVault 24/7 Night Store](./assets/handlevault-store-night.gif)
 
@@ -11,7 +11,7 @@
   </a>
 </p>
 
-> 🌟 **Welcome to the HandleVault Store & Crisp Suite Hub!** 🎉 A cozy yet sharp workspace deck where practical tools meet cute desk buddies and a light gamified life loop—designed for busy grown-ups who love clean utility with a sprinkle of play! ☕✨🦊
+> 🌟 **Welcome to the HandleVault Digital Atelier & Crisp Suite Hub!** 🎉 A cozy yet sharp workspace deck where practical tools meet cute desk buddies and a light gamified life loop—designed for busy grown-ups who love clean utility with a sprinkle of play! ☕✨🦊
 
 ## 🛍️✨ What's Inside the Store & Hub
 
