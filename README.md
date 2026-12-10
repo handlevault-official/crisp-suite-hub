@@ -1,6 +1,6 @@
 # ✨ HandleVault Digital Atelier and Crisp Suite Hub 🐾💼
 
-![HandleVault Penthouse Day to Night](https://github.com/user-attachments/assets/handlevault-penthouse-day-night.html)
+![HandleVault Penthouse Day to Night](./assets/handlevault-penthouse-day-night.gif)
 
 <p align="center">
   <a href="https://handlevault-official.github.io/crisp-suite-hub/">
@@ -8,6 +8,9 @@
   </a>
   <a href="https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/">
     <img src="https://img.shields.io/badge/APP%20STORE-f97316?style=for-the-badge&logoColor=white" alt="App Store">
+  </a>
+  <a href="https://baby-name-generator-6wqt.bolt.host">
+    <img src="https://img.shields.io/badge/BABY%20NAME%20GEN-ec4899?style=for-the-badge&logoColor=white" alt="Baby Name Generator">
   </a>
 </p>
 
@@ -32,11 +35,13 @@
 - ☕💖 **Ko-fi / Supporter Perks:** Supporter-exclusive room themes ✨, a 2x feed boost perk ⚡, a supporter door emblem 🏅, and bonus packs 🎁.
 - 🎮🛠️ **8 Hub & Workspace Actions:** Quick-access controls for daily gems 💎, feeding 🍖, pings 🔔, Ko-fi support ☕, room reset/shuffle 🔄, and direct navigation to the store 🛍️ and studio 💻.
 - 🐾💼 **8 Pets Roster:** 8 cute pet workers (🦊🦉🐦🐝🦝🦚🐻🐙) you can toggle into your animated workspace room and interact with anytime 💬✨.
+- 🍼📄 **Baby Name Generator & $5 Printable Pack:** Explore baby names online and pair your shortlist with the 3-page Baby Name Shortlist & Keepsake Printable Pack on Ko-fi (Personal Use Only).
 
 ## 🌐🔗 Ecosystem Links
 
 - 🏠✨ **Main Hub (Open Live View):** `https://handlevault-official.github.io/crisp-suite-hub/`
 - 🚀🧩 **App Store (5-in-1 Notion Profiler & Bio Studio):** `https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/`
+- 🍼✨ **Baby Name Generator:** `https://baby-name-generator-6wqt.bolt.host`
 
 ---
 💛 Thanks for hanging out in the **HandleVault Digital Atelier and Crisp Suite Hub**—stay crisp, keep leveling up, and don't forget to give your desk pets a little love! 🐾🌈☕
