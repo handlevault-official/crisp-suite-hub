@@ -4,10 +4,10 @@
 
 <p align="center">
   <a href="https://handlevault-official.github.io/critter-vault/">
-    <img src="https://img.shields.io/badge/OPEN%20CRITTER%20VAULT-06b6d4?style=for-the-badge&logoColor=white" alt="Open Critter Vault">
+    <img src="https://img.shields.io/badge/OPEN%20LIVE%20VIEW-06b6d4?style=for-the-badge&logoColor=white" alt="Open Live View">
   </a>
-  <a href="https://handlevault-official.github.io/handlevault/">
-    <img src="https://img.shields.io/badge/WORKSPACE%20HUB-f97316?style=for-the-badge&logoColor=white" alt="Workspace Hub">
+  <a href="https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/">
+    <img src="https://img.shields.io/badge/APP%20STORE-f97316?style=for-the-badge&logoColor=white" alt="App Store">
   </a>
 </p>
 
@@ -24,7 +24,6 @@ Centralized store and workspace deck companion for **HandleVault**—built with 
 
 ## Ecosystem Links
 
-- **Main Workspace Hub:** `https://handlevault-official.github.io/handlevault/`
-- **Critter Vault Store:** `https://handlevault-official.github.io/critter-vault/`
-- **5-in-1 Notion Profiler & Bio Studio:** `https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/`
+- **Main Hub (Open Live View):** `https://handlevault-official.github.io/critter-vault/`
+- **App Store (5-in-1 Notion Profiler & Bio Studio):** `https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/`
 - 
