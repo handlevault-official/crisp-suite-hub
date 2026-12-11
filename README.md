@@ -2,8 +2,10 @@
 
 <p align="center">
   <a href="https://handlevault-official.github.io/crisp-suite-hub/">
-    <img src="assets/handlevault-workspace-lobby-night.gif" alt="HANDLEVAULT Workspace Lobby at night" width="600">
+    <img src="assets/handlevault-workspace-lobby-night.gif" alt="HandleVault Workspace Lobby at night" width="600">
   </a>
+</p>
+
 <p align="center">
   <a href="https://handlevault-official.github.io/crisp-suite-hub/">
     <img src="https://img.shields.io/badge/OPEN%20LIVE%20VIEW-06b6d4?style=for-the-badge&logoColor=white" alt="Open Live View">
@@ -11,9 +13,12 @@
   <a href="https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/">
     <img src="https://img.shields.io/badge/APP%20STORE-f97316?style=for-the-badge&logoColor=white" alt="App Store">
   </a>
+  <a href="https://ko-fi.com/handlevaultofficial">
+    <img src="https://img.shields.io/badge/KO--FI-FF5E5B?style=for-the-badge&logoColor=white" alt="Support on Ko-fi">
+  </a>
 </p>
 
-> 🌟 **Welcome to the HandleVault Digital Atelier & Crisp Suite Hub!** 🎉 A cozy yet sharp workspace deck where practical tools meet cute desk buddies and a light gamified life loop—designed for busy grown-ups who love clean utility with a sprinkle of play! ☕✨🦊
+> 🌟 **Welcome to the HandleVault Digital Atelier & Crisp Suite Hub!** 🎉 A cozy and clean digital workspace hub connecting practical tools, baby name resources, and soothing lullaby content from **Tiny Love Songs**. ☕✨🦊
 
 ## 📱☕ How to Use & Send Support 🚀✨
 
@@ -21,25 +26,18 @@
   <img src="./assets/qrcode.png" alt="Ko-fi QR Code for Support" width="220">
 </p>
 
-- 📱 **Scan or Open QR / Ko-fi First:** Scan the QR code above or open our Ko-fi page to send a tip or support (when the payment option there is connected and active).
-- 🌐 **Open the Web App:** Click or paste the link in your browser to start using the app right away (no wallet or payment account needed when access is free/open).
-- 💳 **No PayPal or Ko-fi?** You can try the available access first or ask about other ways to confirm your support.
-- 🔒 **Reminder:** For personal use only — no reselling or redistribution.
-
-## 🛍️✨ What's Inside the Store & Hub
-
-- 🚪🏠 **Rooms & Doors:** Rent (7-day or 14-day options) or unlock permanent rooms and doors where themes and decor are displayed.
-- 🎨🌿 **33 Curated Themes & Decor:** 33 workspace and room themes plus room/door decor items (such as string lights 💡 and planter/rug sets 🌱🧶) tailored for clean, modern, and atmospheric setups.
-- 💎⚡ **Daily Gems & Utility Items:** Perks earned or redeemed with daily check-ins, including streak boosters 🔥, room frames 🖼️, charms 🍀, and door pass vouchers 🎟️.
-- ☕💖 **Ko-fi / Supporter Perks:** Supporter-exclusive room themes ✨, a 2x feed boost perk ⚡, a supporter door emblem 🏅, and bonus packs 🎁.
-- 🎮🛠️ **8 Hub & Workspace Actions:** Quick-access controls for daily gems 💎, feeding 🍖, pings 🔔, Ko-fi support ☕, room reset/shuffle 🔄, and direct navigation to the store 🛍️ and studio 💻.
-- 🐾💼 **8 Pets Roster:** 8 cute pet workers (🦊🦉🐦🐝🦝🦚🐻🐙) you can toggle into your animated workspace room and interact with anytime 💬✨.
-- 🍼📄 **Baby Name Generator & $5 Printable Pack:** Explore baby names online and pair your shortlist with the 3-page Baby Name Shortlist & Keepsake Printable Pack on Ko-fi (Personal Use Only).
+- 🌐 **Open the Web App:** Click **Open Live View** to try the hub directly in your browser.
+- 🍼📄 **Baby Name Generator & $5 Printable Pack:** Explore baby names online and check out the **$5 Baby Name Shortlist & Keepsake Printable Pack** on Ko-fi (`https://ko-fi.com/s/8368910f71`).
+- ☕💖 **Support on Ko-fi:** Visit `https://ko-fi.com/handlevaultofficial` or scan the QR code above to send support.
+- ✉️ **Support Email:** Need help or have questions? Reach out at `handlevault.digital@proton.me`.
+- 🤖✨ **AI Disclosure & Usage:** Digital items and printables are for personal use only (no reselling or redistribution). AI assistance may be used in select visuals or audio and is disclosed where applicable.
 
 ## 🌐🔗 Ecosystem Links
 
 - 🏠✨ **Main Hub (Open Live View):** `https://handlevault-official.github.io/crisp-suite-hub/`
 - 🚀🧩 **App Store (5-in-1 Notion Profiler & Bio Studio):** `https://handlevault-official.github.io/5in1-notion-profiler-bio-studio/`
+- ☕ **Ko-fi Page:** `https://ko-fi.com/handlevaultofficial`
+- 🎁 **$5 Keepsake Printable Pack:** `https://ko-fi.com/s/8368910f71`
 
 ---
 💛 Thanks for hanging out in the **HandleVault Digital Atelier and Crisp Suite Hub**—stay crisp, keep leveling up, and don't forget to give your desk pets a little love! 🐾🌈☕
